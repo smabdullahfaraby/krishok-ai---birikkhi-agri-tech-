@@ -1,0 +1,882 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="color-scheme" content="light" />
+  <title>Krishok AI | Virtual Field Lab v5</title>
+  <style>
+:root{--pine:#0a4436;--deep:#073e33;--leaf:#188b64;--lime:#bce8c3;--bg:#f5f8f6;--paper:#fff;--ink:#16322b;--muted:#70827a;--line:#e1eae4;--shadow:0 5px 22px rgba(13,54,35,.045);
+  --clear:#188b64;--hold:#c98a00;--lock:#d1452f;--ready:#0b7a4b;--test:#0d3f66;--rel:#137853;--rej:#8f1020;
+  font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--ink)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg)}button,select{font:inherit}button{cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #7cc3a7;outline-offset:2px}
+.site-bar{background:#083f34;color:white;min-height:59px;display:flex;align-items:center;justify-content:space-between;padding:9px max(26px,calc((100vw - 1290px)/2));gap:10px}
+.brand{font-size:18px;letter-spacing:1.4px;font-weight:800;display:flex;align-items:center;gap:4px;white-space:nowrap}.brand strong{color:#bbf6bd}.brand-icon{font-size:29px;color:#9ef1a0;line-height:20px;margin-right:7px}.brand small{font-weight:400;font-size:10px;letter-spacing:.1px;color:#b9ddd2;margin-left:12px}
+.bar-note{font-size:11px;letter-spacing:1px;color:#b9dcd1}.bar-break{padding:0 10px;color:#789b8d}
+.live-dot{display:inline-block;background:#3ce394;width:8px;height:8px;border-radius:50%;margin-right:6px;box-shadow:0 0 0 3px rgba(62,205,136,.15)}
+.page{max-width:1320px;padding:29px 24px 50px;margin:auto}
+.page-header{display:flex;justify-content:space-between;gap:25px;align-items:start;margin-bottom:26px}
+.eyebrow{font-size:11px;letter-spacing:2px;color:#238763;font-weight:800}.eyebrow span{padding:0 8px;color:#9fae9e}
+h1{font-size:clamp(29px,3.1vw,43px);letter-spacing:-1.6px;line-height:1.14;margin:13px 0 11px;color:#123c31}
+h2{font-size:21px;letter-spacing:-.5px;margin:0 0 4px}h3{margin:0;font-size:16px;letter-spacing:-.2px}p{line-height:1.5}
+.page-header p{max-width:820px;font-size:14px;line-height:1.65;color:#687d72;margin:0}
+.header-side{text-align:right;flex-shrink:0;padding-top:8px}
+.time-label,.stat-heading,.muted-label{font-size:10px;letter-spacing:1.3px;color:#788e81;font-weight:800}
+.time{font-size:23px;font-weight:750;margin:7px 0;color:#164c3e}
+.sim-label{background:#e8f0e9;border:1px solid #d4e3d7;color:#4e7462;display:inline-block;padding:5px 9px;font-size:10px;letter-spacing:.5px;border-radius:15px;font-weight:750}
+.workflow{display:flex;align-items:stretch;gap:8px;margin:0 0 20px}
+.workflow-stage{background:#edf5ef;border:1px solid #dbece0;border-radius:12px;padding:13px 14px;display:flex;flex:1;gap:12px;align-items:center;min-width:0}
+.workflow-stage.key{background:#fff7e3;border-color:#f0dc9f}.workflow-stage.key .step-num{background:#f6e2a6;color:#8a6510}
+.workflow-stage .step-num{display:grid;place-items:center;background:#d3ecdd;color:#217e52;font-size:13px;font-weight:800;border-radius:9px;width:36px;height:36px;flex-shrink:0}
+.workflow-stage b{display:block;font-size:13.5px;color:#164b36;margin-bottom:5px}.workflow-stage small{font-size:11px;color:#6c8c7c}
+.workflow-arrow{align-self:center;font-size:22px;color:#6dad8b}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:13px;box-shadow:var(--shadow)}
+.controls{padding:16px 19px 10px;display:flex;flex-wrap:wrap;gap:15px;align-items:end;margin-bottom:18px}
+.control-block{display:flex;flex-direction:column;gap:8px}.control-block label{font-weight:750;font-size:11px;color:#4e6c5c}
+.scenario-block{min-width:265px;flex:1}
+select{background:#f9fcf9;border:1px solid #d3e1d7;border-radius:8px;padding:10px;color:#274639;width:100%;font-size:13px;min-height:42px}
+.actions{display:flex;flex-wrap:wrap;gap:7px;flex:2;justify-content:flex-end}
+.btn{background:#fff;border:1px solid #d6e4db;border-radius:8px;color:#3b6951;padding:11px 13px;font-size:12px;font-weight:750;min-height:42px}
+.btn:hover{background:#f0f7f2}.btn.primary{background:#137853;border-color:#137853;color:white}.btn.primary:hover{background:#0c6444}
+.btn.warn{background:#fff6e5;border-color:#efd59a;color:#8a6510}.btn.warn:hover{background:#fdefd0}
+.btn.danger{background:#fff0ee;border-color:#f1c3bb;color:#a33a26}.btn.danger:hover{background:#fde3df}
+.btn.small{font-size:11px;min-height:auto;padding:9px 12px}.btn:disabled{opacity:.45;cursor:not-allowed}
+.control-footer{display:flex;align-items:center;gap:24px;border-top:1px solid #edf3ef;padding:11px 0 3px;width:100%;font-size:11px;color:#748c7b}
+.control-footer .live-dot{width:7px;height:7px}
+.switch-row{display:flex;gap:6px;align-items:center;color:#576f5f;cursor:pointer}.switch-row input{accent-color:#137853}
+.text-button{border:none;background:none;color:#718678;font-size:11px;text-decoration:underline;margin-left:auto}
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.stat{background:white;border:1px solid var(--line);padding:17px 18px;border-radius:11px;box-shadow:var(--shadow);min-height:115px}
+.stat strong{display:block;font-weight:800;font-size:28px;letter-spacing:-.8px;margin:9px 0 1px;color:#174b3b}.stat>span:last-child{font-size:11px;color:#8a9b90}
+.stat.lockstat strong{font-size:24px}
+.section-heading{display:flex;gap:13px;align-items:center;margin:31px 0 16px}
+.section-number{background:#d9f0df;color:#197551;display:grid;place-items:center;border-radius:10px;font-size:14px;font-weight:800;width:40px;height:40px;flex-shrink:0}
+.section-number.key{background:#f6e2a6;color:#8a6510}
+.section-heading p{font-size:12px;color:#7b8c7f;margin:0}
+.input-grid,.output-grid,.lock-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:17px}
+.camera-panel,.sensors-panel,.alert-panel,.chart-panel,.lock-panel,.lot-panel{padding:18px}
+.panel-heading{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:16px}.panel-heading small{display:block;color:#8b9a8f;margin-top:5px;font-size:11px}
+.pill{border:1px solid #d6e4dc;background:#f6f9f7;color:#5b7a65;font-size:9px;font-weight:800;padding:6px 9px;border-radius:30px;letter-spacing:.5px;white-space:nowrap}
+.pill.simulated{background:#f4f0df;border-color:#ede7c4;color:#9c7f20}.pill.exp{background:#fff0e9;border-color:#f6d2c0;color:#b3542a}
+.camera-scene{background:radial-gradient(circle at center,#1c614f,#0e4036 85%);position:relative;border-radius:10px;min-height:275px;display:grid;place-items:center;overflow:hidden}
+.camera-scene:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(to bottom,transparent 0,transparent 17px,rgba(255,255,255,.015) 18px);pointer-events:none}
+.camera-scene canvas{display:block;max-width:100%;max-height:280px}
+.camera-overlay{position:absolute;z-index:1;color:#c4e9d1;font-size:10px;font-family:ui-monospace,Consolas,monospace}.camera-overlay.left{top:12px;left:13px}.camera-overlay.left span{color:#eea386;margin-left:9px}.camera-overlay.bottom{bottom:10px;left:13px;color:#b4d3c0}
+.vision-result{display:flex;justify-content:space-between;align-items:center;margin:15px 0 11px}.vision-label strong{display:block;margin:4px 0 0;font-size:16px;color:#2c4f3d}.confidence{font-size:15px;font-weight:800;color:#148662}
+.vision-meters{display:grid;grid-template-columns:1fr 1fr;gap:10px}.vision-meters>div{display:flex;justify-content:space-between;background:#f6faf6;padding:11px;border-radius:8px;font-size:11px;color:#779283}.vision-meters b{color:#294e38}
+.fine-print{font-size:10.5px;line-height:1.55;color:#819083;margin:11px 0 0}
+.sensor-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.sensor-tile{border:1px solid #e4eee6;background:#fbfdfb;padding:14px;border-radius:9px;min-height:86px}
+.sensor-tile small{color:#769082;font-size:10.5px;display:block;margin-bottom:10px}
+.sensor-tile strong{font-size:24px;color:#2a513d;letter-spacing:-.7px;display:block}.sensor-tile strong em{font-size:11px;font-style:normal;font-weight:550;color:#839787;letter-spacing:0}
+.sensor-tile.large{grid-column:span 2;background:#eef7f0;display:flex;align-items:center;justify-content:space-between;min-height:72px}.sensor-tile.large small{margin:0}.sensor-tile.large strong{font-size:21px}
+.sensor-tile.witness{background:#fff9ec;border-color:#f1e2b8}.sensor-tile.witness.alert{background:#fff0e9;border-color:#f3c7b1}
+.sensor-meta{border-top:1px solid #e7eee8;margin-top:15px;padding-top:12px;display:flex;justify-content:space-between;gap:12px}.sensor-meta div{display:flex;flex-direction:column;gap:5px}.sensor-meta span{font-size:10px;color:#94a499}.sensor-meta strong{font-size:10px;letter-spacing:.2px;color:#6b886f}
+/* Safe-Harvest Lock */
+.state-rail{display:flex;gap:6px;align-items:stretch;margin-bottom:14px}
+.state-chip{flex:1;border-radius:9px;padding:10px 8px;text-align:center;background:#f1f4f2;color:#9aaa9f;border:2px solid transparent;font-size:10px;line-height:1.35;transition:all .2s}
+.state-chip b{display:block;font-size:12.5px;letter-spacing:.6px;margin-bottom:2px}
+.state-chip.on{color:#fff;box-shadow:0 6px 16px rgba(0,0,0,.12);transform:translateY(-1px)}
+.state-chip.on.CLEAR{background:var(--clear)}.state-chip.on.HOLD{background:var(--hold)}.state-chip.on.LOCKED{background:var(--lock)}.state-chip.on.READY{background:var(--ready)}
+.lock-status{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#f6faf7;border-radius:10px;padding:13px 15px;margin-bottom:14px}
+.lock-status h3{font-size:18px;color:#184b36;margin:3px 0 0}.lock-status p{margin:4px 0 0;font-size:12px;color:#6c8a7a}
+.countdown{text-align:right;font-weight:800;color:#a33a26;font-size:15px;white-space:nowrap}.countdown small{display:block;font-size:10px;color:#8a9b90;font-weight:600;letter-spacing:.4px}
+.pick-status{display:flex;align-items:center;gap:10px;border:1px dashed #cfe0d4;border-radius:10px;padding:11px 13px;font-size:12px;color:#466a55;margin-bottom:14px}
+.pick-status .dot{width:11px;height:11px;border-radius:50%;flex-shrink:0}.pick-status.ok .dot{background:#2bb673}.pick-status.no .dot{background:#d1452f}
+.btn-group{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:10px}
+.group-label{font-size:10px;letter-spacing:1.2px;color:#7d9284;font-weight:800;margin:6px 0 7px}
+.log-row{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-bottom:10px}.log-row select{flex:1;min-width:220px}
+.witness-box{background:#fffaf0;border:1px solid #f1e3bd;border-radius:10px;padding:12px 14px;margin-top:8px;font-size:12px;color:#6b5a2a}
+.witness-box b{color:#7b5c0e}
+.mini-table{border-collapse:collapse;width:100%;font-size:11.5px}.mini-table th{color:#92a097;font-size:9.5px;text-transform:uppercase;letter-spacing:1px;text-align:left;padding:8px 7px;border-bottom:1px solid #e8efeb}
+.mini-table td{color:#4c6757;padding:8px 7px;border-bottom:1px solid #f0f3f0;vertical-align:top}.mini-table tr:last-child td{border-bottom:none}
+.badge{display:inline-block;border-radius:20px;padding:3px 8px;font-size:9.5px;font-weight:800;letter-spacing:.4px;color:#fff;white-space:nowrap}
+.badge.PICKED{background:#5b7a65}.badge.LAB_PENDING{background:var(--test)}.badge.RELEASED{background:var(--rel)}.badge.REJECTED{background:var(--rej)}
+.qr-card{display:grid;grid-template-columns:86px 1fr;gap:14px;background:linear-gradient(120deg,#f3faf5,#eef6f2);border-radius:11px;padding:15px;margin-top:14px}
+.qr{width:86px;height:86px;border-radius:8px;background:#fff;border:1px solid #d9e6dd;display:grid;grid-template-columns:repeat(7,1fr);gap:2px;padding:6px}.qr i{background:#163d31;border-radius:1px}.qr i.w{background:transparent}
+.qr-card dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:11.5px}.qr-card dt{color:#7d9284;font-weight:700}.qr-card dd{margin:0;color:#2e5240}
+.empty-note{font-size:12px;color:#94a59a;text-align:center;padding:16px}
+.engine-panel{padding:21px}.engine-top{display:flex;align-items:flex-start;gap:18px;justify-content:space-between}.engine-top h3{margin:8px 0 8px;font-size:20px;color:#184b36}.engine-top p{font-size:12px;color:#789082;margin:0}
+.status-pill{border-radius:25px;padding:8px 12px;font-size:10px;font-weight:850;letter-spacing:.5px;white-space:nowrap}.status-pill.neutral{background:#edf2ef;color:#789080}.status-pill.normal{background:#e6f6e9;color:#207448}.status-pill.attention{background:#fff0e9;color:#bd6433}.status-pill.review{background:#fff6da;color:#966f1a}
+.engine-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:17px 0}.engine-grid>div{border:1px solid #e5eee7;background:#fafcfa;border-radius:8px;padding:14px}.engine-grid strong{font-size:14px;display:block;margin-top:9px;color:#345b46}
+.findings{background:#f5f9f6;border-radius:9px;padding:15px 16px}.findings ul{margin:10px 0 0;padding-left:22px;color:#476a54;font-size:12px;line-height:1.6}
+.disclaimer{font-size:11px;color:#798b7f;margin-bottom:0;line-height:1.5}
+.alert-body{background:linear-gradient(110deg,#f1faf2,#e8f5ef);border-radius:11px;min-height:188px;padding:20px;display:flex;align-items:flex-start;gap:15px}
+.alert-body.hold{background:linear-gradient(110deg,#fff8e6,#fff1d6)}.alert-body.locked{background:linear-gradient(110deg,#fff1ee,#ffe6e0)}
+.alert-icon{width:44px;height:44px;border-radius:12px;background:#d6edda;display:grid;place-items:center;font-size:19px;flex-shrink:0}
+.alert-overline{font-size:10px;letter-spacing:1.2px;color:#3b8b5c;font-weight:850}
+.alert-body p[lang=bn]{font-size:19px;line-height:1.65;font-family:"Noto Sans Bengali","Hind Siliguri",Vrinda,system-ui,sans-serif;color:#14573a;margin:11px 0 8px;font-weight:600}
+.alert-body .translation{font-size:12px;color:#6c8e7b;margin:10px 0 0}.alert-actions{display:flex;gap:8px;margin-top:16px}
+.chart-area{height:252px}.chart-area canvas{display:block;width:100%;height:252px}
+.chart-footer{display:flex;justify-content:space-between;color:#8aa092;font-size:11px;margin-top:5px}
+.legend{width:10px;height:10px;border-radius:50%;display:inline-block;vertical-align:middle;margin-right:5px}
+.events-panel{padding:19px;margin-top:20px}.export-actions{display:flex;gap:8px;flex-wrap:wrap}
+.event-table-wrap{overflow:auto}.event-table{border-collapse:collapse;width:100%;margin-top:5px}
+.event-table th{color:#92a097;font-size:10px;text-transform:uppercase;letter-spacing:1px;text-align:left;padding:12px 9px;border-bottom:1px solid #e8efeb}
+.event-table td{font-size:12px;color:#4c6757;padding:12px 9px;border-bottom:1px solid #f0f3f0}.event-table tr:last-child td{border-bottom:none}.event-table td:nth-child(2){font-weight:750;color:#386b53}
+.empty-table{color:#94a59a!important;text-align:center;padding:30px!important}
+footer{margin-top:27px;border-top:1px solid #e4ece6;padding:19px 0;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;color:#9aa99c;font-size:10px}footer b{color:#6c8975}
+#speechState.warning{color:#a45d33}
+@media(max-width:1020px){.input-grid,.output-grid,.lock-grid{grid-template-columns:1fr}.stat-grid{grid-template-columns:repeat(2,1fr)}.workflow{flex-wrap:wrap}.workflow-arrow{display:none}.workflow-stage{flex:1 1 45%}.actions{justify-content:flex-start}.controls{align-items:start}.header-side{display:none}.engine-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:680px){.page{padding:22px 13px}.site-bar{padding:10px 12px;flex-wrap:wrap}.brand small{display:none}.bar-note{font-size:9px}.page-header{margin-bottom:17px}.workflow{flex-direction:column;gap:6px}.workflow-stage{padding:10px 12px}.stat{min-height:101px;padding:13px}.stat strong{font-size:22px}.stat.lockstat strong{font-size:19px}.stat-heading{font-size:9px}.section-heading{margin-top:26px}.section-heading p{font-size:11px}.sensor-tile strong{font-size:20px}.controls{padding:15px}.btn{padding:10px;font-size:11px}.control-footer{gap:8px;flex-wrap:wrap}.text-button{margin-left:0}.engine-grid{grid-template-columns:1fr}.engine-top{flex-direction:column}.panel-heading{flex-wrap:wrap}.alert-body p[lang=bn]{font-size:16px}.state-rail{flex-wrap:wrap}.state-chip{flex:1 1 40%}.lock-status{flex-direction:column;align-items:flex-start}.countdown{text-align:left}.qr-card{grid-template-columns:1fr}footer{flex-direction:column}}
+</style>
+</head>
+<body>
+  <div class="site-bar"><span class="brand"><span class="brand-icon">✳</span> KRISHOK <strong>AI</strong><small>by Birikkhi Agri Tech</small></span><span class="bar-note"><a href="../" style="color:#bbf6bd;text-decoration:none;font-weight:700;margin-right:14px">← Document room</a><span class="live-dot"></span> SOFTWARE-ONLY SIMULATOR <span class="bar-break">/</span> No physical camera, sensor or pesticide test</span></div>
+  <main class="page">
+    <div role="note" style="background:#f6c343;color:#1b1400;border-radius:10px;padding:12px 16px;margin:0 0 18px;font-weight:700;font-size:14px;line-height:1.45;display:flex;gap:12px;align-items:flex-start"><span style="background:#1b1400;color:#f6c343;border-radius:6px;padding:3px 8px;font-size:12px;letter-spacing:1px;white-space:nowrap">SIMULATION ONLY</span><span>Not connected to real equipment. All sensor values, images and test results are synthetic; no Krishok AI field unit is installed yet.</span></div>
+    <header class="page-header">
+      <div><div class="eyebrow">VIRTUAL FIELD LAB v5 <span>•</span> KFP-3 CONCEPT <span>•</span> SAFE-HARVEST LOCK</div><h1>One tomato field. Four stages, from sensors to a safe box.</h1><p>A transparent proof-of-concept: a synthetic leaf image and sensor data, the spray witness and Safe-Harvest Lock, an explainable decision engine, and the farmer and buyer views with Bangla alerts. Every input and result is synthetic.</p></div>
+      <div class="header-side"><div class="time-label">SIMULATED FIELD CLOCK</div><div id="clock" class="time">24 Nov · 08:00</div><span class="sim-label">ALL INPUTS ARE SYNTHETIC</span></div>
+    </header>
+
+    <section class="workflow" aria-label="Four-stage architecture">
+      <div class="workflow-stage"><span class="step-num">01</span><span><b>Camera AI + sensors</b><small>Virtual image, 7 measurements</small></span></div>
+      <span class="workflow-arrow">→</span>
+      <div class="workflow-stage key"><span class="step-num">02</span><span><b>Spray witness + lock</b><small>Spray log, HOLD, LOCKED, READY</small></span></div>
+      <span class="workflow-arrow">→</span>
+      <div class="workflow-stage"><span class="step-num">03</span><span><b>Sensor-aware decision</b><small>Fusion, freshness, evidence</small></span></div>
+      <span class="workflow-arrow">→</span>
+      <div class="workflow-stage"><span class="step-num">04</span><span><b>Farmer + buyer views</b><small>Bangla alert, hub screen, QR record</small></span></div>
+    </section>
+
+    <section class="controls panel" aria-label="Simulation controls">
+      <div class="control-block scenario-block"><label for="scenario">Select a field scenario</label><select id="scenario">
+        <option value="normal">Healthy-looking plot</option>
+        <option value="dry">Dry soil / possible water stress</option>
+        <option value="leaf_spots">Visible leaf spots + humid air (blight-like, not diagnosed)</option>
+        <option value="hot">Hot conditions / yellowing</option>
+        <option value="combined">Low moisture + visible leaf spots</option>
+        <option value="stale">Sensor data unavailable / stale</option>
+      </select></div>
+      <div class="actions"><button class="btn primary" id="scanBtn"><span>✦</span> Run camera scan + fusion</button><button class="btn" id="stepBtn">+15 min sample</button><button class="btn" id="dayBtn">Simulate 24 hours</button><button class="btn" id="autoBtn" aria-pressed="false">▶ Auto-run</button><button class="btn warn" id="cesBtn">★ Run CES demo story</button></div>
+      <div class="control-footer"><span><span id="netDot" class="live-dot"></span> <span id="networkState">Virtual cloud connected</span></span><label class="switch-row" for="offline"><input type="checkbox" id="offline" /> Simulate network outage</label><button class="text-button" id="resetBtn">Reset data</button></div>
+    </section>
+
+    <div class="stat-grid" aria-label="Overview metrics">
+      <div class="stat"><span class="stat-heading">SIMULATED SOIL MOISTURE</span><strong id="statMoisture">—</strong><span id="statMoistureNote">Waiting for reading</span></div>
+      <div class="stat"><span class="stat-heading">IMAGE ANALYSIS</span><strong id="statVision">—</strong><span id="statConfidence">No scan yet</span></div>
+      <div class="stat"><span class="stat-heading">DECISION STATUS</span><strong id="statStatus">—</strong><span id="statQueue">0 queued events</span></div>
+      <div class="stat lockstat"><span class="stat-heading">FIELD LOCK STATE</span><strong id="statLock">—</strong><span id="statLockNote">—</span></div>
+    </div>
+
+    <section class="section-heading"><span class="section-number">01</span><div><h2>Simulated inputs</h2><p>The “camera” draws a synthetic tomato leaf; an explicit pixel-rule analyzer reads it. Sensor values are generated independently.</p></div></section>
+    <div class="input-grid">
+      <article class="panel camera-panel">
+        <div class="panel-heading"><div><h3>Virtual crop camera</h3><small>Tomato · Plot 17 · Narsingdi pilot · Synthetic frame</small></div><span class="pill simulated">SYNTHETIC IMAGE</span></div>
+        <div class="camera-scene"><div class="camera-overlay left">KFP-VIRTUAL-001 <span>◉ REC SIM</span></div><canvas id="leafCanvas" width="480" height="280" aria-label="Synthetic illustration of a leaf showing simulated visual features"></canvas><div class="camera-overlay bottom" id="cameraTimestamp">Waiting for camera scan</div></div>
+        <div class="vision-result"><div class="vision-label"><span class="muted-label">PIXEL-BASED VIRTUAL CLASSIFIER</span><strong id="visionTitle">No scan yet</strong></div><span class="confidence" id="visionConfidence">—</span></div>
+        <div class="vision-meters"><div><span>Spot-like pixels</span><b id="spotsPct">—</b></div><div><span>Yellow pixels</span><b id="yellowPct">—</b></div></div>
+        <p class="fine-print">This is <strong>not a trained ML model</strong>, a real crop photograph or a diagnosis. The planned model checks tomato leaf blight and answers “uncertain” when unsure; here, pixel rules stand in for it.</p>
+      </article>
+      <article class="panel sensors-panel">
+        <div class="panel-heading"><div><h3>Virtual sensor node</h3><small>Sampling every 15 simulated minutes</small></div><span class="pill simulated">7 CHANNELS + SPRAY WITNESS</span></div>
+        <div class="sensor-grid" id="sensorGrid"></div>
+        <div class="sensor-meta"><div><span>Data origin</span><strong>SIMULATED · UNCALIBRATED</strong></div><div><span>Last sample</span><strong id="lastSensor">—</strong></div></div>
+        <p class="fine-print">*EC is shown in <em>illustrative</em> dS/m. The VOC index and leaf wetness are the experimental spray witness: they notice a <em>probable</em> spray, they do not measure pesticide.</p>
+      </article>
+    </div>
+
+    <section class="section-heading"><span class="section-number key">02</span><div><h2>Spray witness and Safe-Harvest Lock</h2><p>A field is not picked until its last spray’s waiting period has passed, and a lot is not sold until it passes the hub screen.</p></div></section>
+    <div class="lock-grid">
+      <article class="panel lock-panel">
+        <div class="panel-heading"><div><h3>Field state · Plot 17</h3><small>Layer 1 spray log · Layer 2 spray witness</small></div><span class="pill exp">WITNESS EXPERIMENTAL</span></div>
+        <div class="state-rail" id="stateRail">
+          <div class="state-chip CLEAR" data-s="CLEAR"><b>CLEAR</b>No spray in waiting period</div>
+          <div class="state-chip HOLD" data-s="HOLD"><b>HOLD</b>Spray suspected, not logged</div>
+          <div class="state-chip LOCKED" data-s="LOCKED"><b>LOCKED</b>Spray logged, countdown</div>
+          <div class="state-chip READY" data-s="READY"><b>READY</b>Waiting period passed</div>
+        </div>
+        <div class="lock-status"><div><span class="muted-label">CURRENT STATE</span><h3 id="lockHeadline">CLEAR</h3><p id="lockDetail">No spray recorded inside a waiting period.</p></div><div class="countdown" id="lockCountdown"></div></div>
+        <div class="pick-status ok" id="pickStatus"><span class="dot"></span><span id="pickText">Tomorrow’s pick list: Plot 17 can be included.</span></div>
+        <div class="group-label">IN THE FIELD</div>
+        <div class="btn-group">
+          <button class="btn warn" id="unloggedBtn">Unlogged spray (mist + vapour)</button>
+          <button class="btn" id="rainBtn">Rain / dew (leaf wet only)</button>
+          <button class="btn" id="advanceDayBtn">+1 day</button>
+        </div>
+        <div class="group-label">FARMER’S SPRAY LOG (LAYER 1)</div>
+        <div class="log-row"><select id="productSel" aria-label="Product sprayed"></select><button class="btn primary" id="logBtn">Log spray (label photo)</button></div>
+        <div class="btn-group">
+          <button class="btn" id="sprayLogBtn">Spray now and log it</button>
+          <button class="btn" id="denyBtn">Farmer says “no spray”</button>
+          <button class="btn" id="clearBtn">Agronomist releases HOLD</button>
+        </div>
+        <div class="witness-box" id="witnessBox"><b>Spray-witness rule:</b> VOC index well above baseline for 2 samples, a wet leaf, daytime, and humidity that does not look like rain or dew.</div>
+        <p class="fine-print">Waiting periods here are illustrative demo values. Real values come from each product’s label and the agronomist’s list. Banned products are refused.</p>
+      </article>
+      <article class="panel lot-panel">
+        <div class="panel-heading"><div><h3>Hub · lots and buyer record</h3><small>Layer 3: screen every lot, lab-test positives and a monthly sample</small></div><span class="pill simulated">SIMULATED RESULTS</span></div>
+        <div class="btn-group">
+          <button class="btn primary" id="pickBtn">Pick lot into sealed crates</button>
+          <button class="btn" id="screenPassBtn">Hub screen: pass</button>
+          <button class="btn danger" id="screenPosBtn">Hub screen: positive</button>
+        </div>
+        <div class="btn-group">
+          <button class="btn" id="labPassBtn">Lab: within limit</button>
+          <button class="btn danger" id="labFailBtn">Lab: above limit</button>
+        </div>
+        <div class="event-table-wrap"><table class="mini-table"><thead><tr><th>Lot</th><th>Picked</th><th>Crate seal</th><th>Status</th></tr></thead><tbody id="lotRows"><tr><td colspan="4" class="empty-note">No lots yet. Pick a lot when the field is CLEAR or READY.</td></tr></tbody></table></div>
+        <div class="qr-card" id="qrCard"><div class="qr" id="qrArt" aria-hidden="true"></div><div><div class="muted-label">WHAT THE BUYER SEES ON THE QR CODE (SIMULATION)</div><dl id="qrList"><dt>Lot</dt><dd>—</dd></dl></div></div>
+        <div class="group-label" style="margin-top:14px">SPRAY LOG</div>
+        <div class="event-table-wrap"><table class="mini-table"><thead><tr><th>Sprayed</th><th>Product</th><th>Waiting</th><th>Locked until</th></tr></thead><tbody id="sprayRows"><tr><td colspan="4" class="empty-note">No sprays logged.</td></tr></tbody></table></div>
+      </article>
+    </div>
+
+    <section class="section-heading"><span class="section-number">03</span><div><h2>Sensor-aware decision engine</h2><p>Time-align inputs, check sensor freshness, and explain each observation. Illustration-only boundaries are not irrigation recommendations.</p></div></section>
+    <article class="panel engine-panel">
+      <div class="engine-top"><div><div class="muted-label">FUSION RESULT</div><h3 id="engineHeadline">Awaiting first scan</h3><p id="engineDetail">Run a camera scan to combine a synthetic image and recent sensor data.</p></div><span id="engineBadge" class="status-pill neutral">NO ASSESSMENT</span></div>
+      <div class="engine-grid"><div><div class="muted-label">IMAGE OBSERVATION</div><strong id="engineImage">—</strong></div><div><div class="muted-label">SENSOR DATA AGE</div><strong id="engineFreshness">—</strong></div><div><div class="muted-label">FIELD LOCK</div><strong id="engineLock">—</strong></div><div><div class="muted-label">DATA PROVENANCE</div><strong>Simulation only</strong></div></div>
+      <div class="findings"><div class="muted-label">EVIDENCE & FLAGS</div><ul id="evidenceList"><li>No analysis yet.</li></ul></div>
+      <p class="disclaimer">Demo boundaries: soil moisture &lt;25% VWC, air temperature &gt;35°C, humidity context &gt;80%. These values are arbitrary training scenarios, <strong>not validated crop-specific agronomic thresholds</strong>. No disease, pesticide residue or harvest fitness is certified; the probe never detects pesticide.</p>
+    </article>
+
+    <section class="section-heading"><span class="section-number">04</span><div><h2>Farmer dashboard & Bangla alerts</h2><p>See the simulated field condition and lock, review the event stream, and present a Bangla-language message.</p></div></section>
+    <div class="output-grid">
+      <article class="panel alert-panel"><div class="panel-heading"><div><h3>Farmer notification</h3><small>Bangla + English · Plot 17</small></div><span class="pill simulated">DEMO ONLY</span></div><div class="alert-body" id="alertBody"><div class="alert-icon" id="alertIcon">🔔</div><div><div class="alert-overline" id="alertOverline">BANGLA ALERT</div><p id="banglaText" lang="bn">প্রথমে একটি সিমুলেশন চালু করুন।</p><p id="englishText" class="translation">Run the simulation to generate an alert.</p></div></div><div class="alert-actions"><button class="btn primary" id="speakBtn">◖)) Speak Bangla</button><button class="btn" id="copyBtn">Copy message</button></div><p id="speechState" class="fine-print" role="status">Speech playback depends on a Bangla voice installed in your browser or operating system. No phone call or SMS is sent.</p></article>
+      <article class="panel chart-panel"><div class="panel-heading"><div><h3>Moisture and spray-witness history</h3><small>Last 24 simulated hours</small></div><span class="pill">SIMULATION</span></div><div class="chart-area"><canvas id="historyCanvas" width="580" height="255" aria-label="Graph of simulated soil moisture and VOC index over time"></canvas></div><div class="chart-footer"><span><i class="legend" style="background:#2d9b6e"></i> Soil moisture (%) &nbsp; <i class="legend" style="background:#d98a12"></i> VOC index (÷5)</span><span id="chartCount">0 readings</span></div></article>
+    </div>
+
+    <section class="panel events-panel"><div class="panel-heading"><div><h3>Simulation event log</h3><small>All four stages; exports available for developers and investor demos</small></div><div class="export-actions"><button class="btn small" id="exportJson">↓ Export JSON</button><button class="btn small" id="exportCsv">↓ Export CSV</button></div></div><div class="event-table-wrap"><table class="event-table"><thead><tr><th>Simulation time</th><th>Stage</th><th>Event</th><th>Source</th></tr></thead><tbody id="eventRows"><tr><td colspan="4" class="empty-table">Run a simulation to populate the event log.</td></tr></tbody></table></div></section>
+
+    <footer><b>Krishok AI • Software concept demonstration · v5</b><span>Hardware 0 · Live sensors 0 · Trained diagnostic models 0 · Real pesticide tests 0 · External alerts 0</span><span>All data, leaf illustrations and test results are synthetic. For architecture and UX validation, not agricultural or food-safety decisions.</span></footer>
+  </main>
+  <script>
+/* Krishok AI — transparent synthetic-data simulation core (v5).
+ * NOT a trained plant-disease model, NOT a pesticide detector, NOT an agronomic decision system.
+ * Dependency-free; runs in Node and browsers.
+ */
+(function (root, factory) {
+  const api = factory();
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  root.KrishokCore = api;
+})(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+  'use strict';
+
+  const CHANNELS = [
+    { key:'soil_moisture_pct', title:'Soil moisture', unit:'% VWC', digits:1 },
+    { key:'soil_temp_c', title:'Soil temperature', unit:'°C', digits:1 },
+    { key:'soil_ec', title:'Soil EC', unit:'dS/m*', digits:2 },
+    { key:'soil_ph', title:'Soil pH', unit:'pH', digits:2 },
+    { key:'air_temp_c', title:'Air temperature', unit:'°C', digits:1 },
+    { key:'air_rh_pct', title:'Relative humidity', unit:'%', digits:0 },
+    { key:'lux', title:'Illuminance', unit:'lux', digits:0 }
+  ];
+  const WITNESS = [
+    { key:'voc_index', title:'VOC index (spray witness)', unit:'index', digits:0 },
+    { key:'leaf_wet_pct', title:'Leaf wetness (spray witness)', unit:'%', digits:0 }
+  ];
+  const SCENARIOS = {
+    normal:     { name:'Healthy-looking plot', soil_moisture_pct:38, soil_temp_c:27, soil_ec:1.3, soil_ph:6.4, air_temp_c:29, air_rh_pct:66, lux:45000, spots:1, yellow:0 },
+    dry:        { name:'Dry soil / possible water stress', soil_moisture_pct:16, soil_temp_c:32, soil_ec:2.0, soil_ph:6.4, air_temp_c:34, air_rh_pct:44, lux:72000, spots:1, yellow:14 },
+    leaf_spots: { name:'Visible leaf spots + humid air', soil_moisture_pct:43, soil_temp_c:28, soil_ec:1.1, soil_ph:6.5, air_temp_c:28, air_rh_pct:91, lux:21000, spots:29, yellow:4 },
+    hot:        { name:'Hot conditions / yellowing', soil_moisture_pct:29, soil_temp_c:36, soil_ec:1.8, soil_ph:6.7, air_temp_c:39, air_rh_pct:39, lux:86000, spots:0, yellow:25 },
+    combined:   { name:'Low moisture + visible leaf spots', soil_moisture_pct:14, soil_temp_c:34, soil_ec:2.3, soil_ph:6.3, air_temp_c:37, air_rh_pct:84, lux:58000, spots:24, yellow:13 },
+    stale:      { name:'Sensor data unavailable / stale', soil_moisture_pct:37, soil_temp_c:28, soil_ec:1.4, soil_ph:6.1, air_temp_c:29, air_rh_pct:68, lux:38000, spots:8, yellow:3, stale:true }
+  };
+  /* Illustrative demo products. Real waiting periods come from each label and the agronomist's list. */
+  const PRODUCTS = [
+    { id:'demo-a', name:'Demo insecticide A (organophosphate group)', phi_days:7, banned:false },
+    { id:'demo-b', name:'Demo insecticide B (pyrethroid group)', phi_days:5, banned:false },
+    { id:'demo-c', name:'Demo fungicide C', phi_days:3, banned:false },
+    { id:'demo-x', name:'Demo banned product X', phi_days:null, banned:true }
+  ];
+  const PICKABLE = ['CLEAR','READY'];
+  const DAY = 86400000;
+
+  function clamp(v, lo, hi) { return Math.min(hi, Math.max(lo, v)); }
+  function rnd(seed) { let x = (seed >>> 0) || 1; return function () { x = (1664525 * x + 1013904223) >>> 0; return x / 4294967296; }; }
+
+  /* overlay: 'spray' (solvent vapour + wet leaf), 'rain' (wet leaf + very humid air) or none */
+  function sampleSensors({ scenario='normal', timestamp, sequence=0, device='KFP-VIRTUAL-001', plot='plot-17', overlay=null }={}) {
+    const s = SCENARIOS[scenario] || SCENARIOS.normal;
+    const rng = rnd(7421 + sequence * 117 + scenario.length * 19);
+    const jitter = (span) => (rng() - 0.5) * span;
+    const values = {
+      soil_moisture_pct: clamp(s.soil_moisture_pct + jitter(3), 0, 100),
+      soil_temp_c: s.soil_temp_c + jitter(1.2),
+      soil_ec: Math.max(0, s.soil_ec + jitter(.2)),
+      soil_ph: clamp(s.soil_ph + jitter(.15), 0, 14),
+      air_temp_c: s.air_temp_c + jitter(1.5),
+      air_rh_pct: clamp(s.air_rh_pct + jitter(7), 0, 100),
+      lux: Math.max(0, Math.round(s.lux + jitter(2500))),
+      voc_index: clamp(100 + jitter(16), 0, 500),
+      leaf_wet_pct: clamp(5 + jitter(6), 0, 100)
+    };
+    if (overlay === 'spray') { values.voc_index = clamp(330 + jitter(60), 0, 500); values.leaf_wet_pct = clamp(86 + jitter(10), 0, 100); }
+    if (overlay === 'rain')  { values.leaf_wet_pct = clamp(92 + jitter(6), 0, 100); values.air_rh_pct = clamp(97 + jitter(2), 0, 100); values.lux = Math.round(values.lux * 0.35); }
+    Object.keys(values).forEach(k => values[k] = Number(values[k].toFixed(k === 'soil_ec' || k === 'soil_ph' ? 2 : (k === 'voc_index' || k === 'leaf_wet_pct' ? 0 : 1))));
+    const date = new Date(timestamp || '2026-11-24T08:00:00.000Z');
+    const ts = new Date(date.getTime() - (s.stale ? 75*60000 : 0)).toISOString();
+    return { id:`sns-${device}-${sequence}`, kind:'sensor', device, plot, ts, received_at:date.toISOString(), source:'simulation', calibration_status:'simulated_unverified', scenario, overlay:overlay||'none', readings:values };
+  }
+
+  /* Spray witness: needs two recent samples. Returns {suspected, evidence[], verdict}. */
+  function detectSpray(samples) {
+    const recent = samples.slice(-2);
+    const older = samples.slice(0, -2).slice(-96).map(s => s.readings.voc_index).sort((a,b)=>a-b);
+    const baseline = older.length ? older[Math.floor(older.length/2)] : 100;
+    if (recent.length < 2) return { suspected:false, baseline, verdict:'Not enough samples', evidence:[] };
+    const hour = new Date(recent[1].ts).getUTCHours();
+    const vocHigh = recent.every(s => s.readings.voc_index > Math.max(180, baseline * 1.8));
+    const leafWet = recent.some(s => s.readings.leaf_wet_pct > 60);
+    const daytime = hour >= 6 && hour < 18;
+    const rainLike = recent.some(s => s.readings.air_rh_pct >= 95);
+    const evidence = [
+      `VOC index ${recent.map(s=>s.readings.voc_index).join(' → ')} against a baseline of ${baseline} (${vocHigh ? 'well above' : 'normal'})`,
+      `Leaf wetness ${recent.map(s=>s.readings.leaf_wet_pct).join(' → ')}% (${leafWet ? 'wet' : 'dry'})`,
+      `Time ${String(hour).padStart(2,'0')}:00 (${daytime ? 'daytime' : 'night'}); humidity ${recent[1].readings.air_rh_pct}%${rainLike ? ' (rain or dew likely)' : ''}`
+    ];
+    const suspected = vocHigh && leafWet && daytime && !rainLike;
+    let verdict = 'No spray signature';
+    if (suspected) verdict = 'Spray signature: VOC up + wet leaf + daytime';
+    else if (leafWet && !vocHigh) verdict = rainLike ? 'Wet leaf with normal VOC and very humid air: treated as rain or dew' : 'Wet leaf with normal VOC: not treated as a spray';
+    else if (vocHigh && !leafWet) verdict = 'VOC up without a wet leaf: logged for review, no HOLD';
+    return { suspected, baseline, verdict, evidence };
+  }
+
+  function newLock() { return { state:'CLEAR', locked_until:null, hold_reason:null, detected_at:null, sprays:[], lots:[], next_lot_requires_lab:false, lotSeq:0, sealSeq:4100 }; }
+
+  /* Pure reducer for the field lock. Returns {lock, event, alert} — never mutates its input. */
+  function lockReduce(prev, action) {
+    const L = JSON.parse(JSON.stringify(prev));
+    const now = new Date(action.now).getTime();
+    const iso = new Date(now).toISOString();
+    let event = null, alert = null;
+    const fmt = (t) => new Date(t).toISOString();
+    switch (action.type) {
+      case 'detect': {
+        const matched = L.sprays.some(s => Math.abs(new Date(s.sprayed_at).getTime() - now) <= 2*3600000);
+        if (matched) { event = 'Spray witness matched a logged spray; no HOLD'; break; }
+        L.state = 'HOLD'; L.hold_reason = 'suspected_unlogged_spray'; L.detected_at = iso;
+        event = 'Suspected spray with no log: field on HOLD'; alert = 'hold';
+        break;
+      }
+      case 'log': {
+        const p = PRODUCTS.find(x => x.id === action.productId);
+        if (!p) throw Error('Unknown product');
+        if (p.banned) { L.state = 'HOLD'; L.hold_reason = 'banned_product'; event = `${p.name} refused (banned): field on HOLD`; alert = 'banned'; break; }
+        const sprayedAt = (L.state === 'HOLD' && L.hold_reason === 'suspected_unlogged_spray' && L.detected_at) ? new Date(L.detected_at).getTime() : now;
+        const until = sprayedAt + p.phi_days * DAY;
+        L.sprays.push({ product:p.name, product_id:p.id, phi_days:p.phi_days, sprayed_at:fmt(sprayedAt), locked_until:fmt(until), logged_at:iso });
+        const latest = Math.max(until, L.locked_until ? new Date(L.locked_until).getTime() : 0);
+        L.locked_until = fmt(latest); L.state = latest > now ? 'LOCKED' : 'READY'; L.hold_reason = null; L.detected_at = null;
+        event = `Spray logged: ${p.name}; locked for ${p.phi_days} days`; alert = 'locked';
+        break;
+      }
+      case 'deny': {
+        if (L.state !== 'HOLD') break;
+        L.hold_reason = 'farmer_denies_spray'; L.next_lot_requires_lab = true;
+        event = 'Farmer says no spray: agronomist reviews photos; next lot needs screen + lab'; alert = 'deny';
+        break;
+      }
+      case 'release': {
+        if (L.state !== 'HOLD') break;
+        L.state = 'CLEAR'; L.hold_reason = null; L.detected_at = null; L.next_lot_requires_lab = true;
+        event = 'Agronomist released HOLD with conditions: next lot needs screen + lab'; alert = 'release';
+        break;
+      }
+      case 'tick': {
+        if (L.state === 'LOCKED' && L.locked_until && now >= new Date(L.locked_until).getTime()) { L.state = 'READY'; event = 'Waiting period passed: field READY'; alert = 'ready'; }
+        break;
+      }
+      case 'pick': {
+        if (!PICKABLE.includes(L.state)) { event = `Pick refused: field is ${L.state}`; alert = 'refused'; break; }
+        L.lotSeq++; L.sealSeq += 3;
+        const d = new Date(now);
+        const id = `LOT-17-${d.getUTCFullYear()}${String(d.getUTCMonth()+1).padStart(2,'0')}${String(d.getUTCDate()).padStart(2,'0')}-${L.lotSeq}`;
+        L.lots.push({ id, picked_at:iso, seals:`S-${L.sealSeq-2}…S-${L.sealSeq}`, status:'PICKED', requires_lab:L.next_lot_requires_lab, screen:null, lab:null });
+        event = `Lot ${id} picked into sealed crates`;
+        break;
+      }
+      case 'screen': {
+        const lot = [...L.lots].reverse().find(l => l.status === 'PICKED');
+        if (!lot) { event = 'No picked lot waiting for a screen'; break; }
+        lot.screen = action.result;
+        if (action.result === 'pass') {
+          if (lot.requires_lab) { lot.status = 'LAB_PENDING'; event = `${lot.id}: screen passed; lab test required before release`; alert = 'lab'; }
+          else { lot.status = 'RELEASED'; event = `${lot.id}: screen passed; released for packing`; alert = 'released'; }
+        } else {
+          lot.status = 'LAB_PENDING'; L.state = 'HOLD'; L.hold_reason = 'positive_screen';
+          event = `${lot.id}: screen positive; lot held, lab test ordered, field on HOLD`; alert = 'positive';
+        }
+        break;
+      }
+      case 'lab': {
+        const lot = [...L.lots].reverse().find(l => l.status === 'LAB_PENDING');
+        if (!lot) { event = 'No lot waiting for a lab result'; break; }
+        lot.lab = action.result;
+        if (action.result === 'within') { lot.status = 'RELEASED'; L.next_lot_requires_lab = false; event = `${lot.id}: lab within limit; released`; alert = 'released'; }
+        else { lot.status = 'REJECTED'; L.state = 'HOLD'; L.hold_reason = 'lab_above_limit'; event = `${lot.id}: lab above limit; lot destroyed, farmer penalised, field on HOLD`; alert = 'rejected'; }
+        break;
+      }
+      default: throw Error('Unknown action ' + action.type);
+    }
+    return { lock:L, event, alert };
+  }
+
+  function bnDigits(x) { return String(x).replace(/[0-9]/g, d => '০১২৩৪৫৬৭৮৯'[d]); }
+  function lockMessage(kind, lock, now) {
+    const intro = 'প্লট ১৭: ';
+    const last = lock.sprays[lock.sprays.length - 1];
+    const daysLeft = lock.locked_until ? Math.max(0, Math.ceil((new Date(lock.locked_until).getTime() - new Date(now).getTime()) / DAY)) : 0;
+    const M = {
+      hold:    [intro+'সম্ভাব্য স্প্রে শনাক্ত হয়েছে, কিন্তু কোনো স্প্রে লগ নেই। স্প্রে করে থাকলে অ্যাপে কীটনাশকের লেবেলের ছবি দিন। ততক্ষণ জমিটি হোল্ডে থাকবে। এটি সিমুলেশন।', 'A probable spray was detected but none is logged. If you sprayed, add a photo of the label in the app. Until then the field is on HOLD. Simulation only.'],
+      banned:  [intro+'এই কীটনাশকটি অনুমোদিত তালিকায় নেই। জমিটি হোল্ডে রাখা হলো; এগ্রোনমিস্ট আপনার সাথে যোগাযোগ করবেন। এটি সিমুলেশন।', 'This product is not on the approved list. The field is on HOLD and the agronomist will contact you. Simulation only.'],
+      locked:  [intro+'স্প্রে লগ হয়েছে। অপেক্ষার সময় শেষ না হওয়া পর্যন্ত ফসল তোলা যাবে না: আরও '+bnDigits(daysLeft)+' দিন। এটি সিমুলেশন।', `Spray logged${last ? ' ('+last.product+')' : ''}. Do not harvest until the waiting period ends: ${daysLeft} more day(s). Simulation only.`],
+      deny:    [intro+'ধন্যবাদ। এগ্রোনমিস্ট ছবি ও তথ্য যাচাই করবেন। পরের লট হাবে ও ল্যাবে পরীক্ষা হবে। এটি সিমুলেশন।', 'Thank you. The agronomist will review the photos and data. The next lot will be screened at the hub and tested in the lab. Simulation only.'],
+      release: [intro+'হোল্ড তুলে নেওয়া হয়েছে। পরের লট হাবে ও ল্যাবে পরীক্ষার পর বিক্রি হবে। এটি সিমুলেশন।', 'HOLD released. The next lot will be sold only after the hub screen and a lab test. Simulation only.'],
+      ready:   [intro+'অপেক্ষার সময় শেষ। জমিটি এখন অর্ডারের ফসল তোলার জন্য প্রস্তুত। এটি সিমুলেশন।', 'The waiting period has passed. The field is now READY for ordered harvest. Simulation only.'],
+      refused: [intro+'জমিটি এখন '+(lock.state==='HOLD'?'হোল্ডে':'লক করা')+' আছে, তাই ফসল তোলার তালিকায় নেই। এটি সিমুলেশন।', `The field is ${lock.state}, so it is not on the pick list. Simulation only.`],
+      lab:     [intro+'লট হাবের পরীক্ষায় উত্তীর্ণ হয়েছে; ল্যাবের ফলাফলের পর বিক্রি হবে। এটি সিমুলেশন।', 'The lot passed the hub screen and will be sold after the lab result. Simulation only.'],
+      released:[intro+'লট পরীক্ষায় উত্তীর্ণ হয়েছে এবং প্যাক করা হচ্ছে। ধন্যবাদ, ক্লিন-লট বোনাস যোগ হলো। এটি সিমুলেশন।', 'The lot passed and is being packed. Thank you; a clean-lot bonus is added. Simulation only.'],
+      positive:[intro+'লটের পরীক্ষায় সন্দেহজনক ফল এসেছে। লটটি আটকে রেখে ল্যাবে পাঠানো হচ্ছে এবং জমিটি হোল্ডে রাখা হলো। এটি সিমুলেশন।', 'The lot screen was positive. The lot is held and sent to the lab, and the field is on HOLD. Simulation only.'],
+      rejected:[intro+'ল্যাব পরীক্ষায় মাত্রা সীমার বেশি পাওয়া গেছে। লটটি বাতিল এবং জমিটি হোল্ডে রাখা হলো। এটি সিমুলেশন।', 'The lab found residue above the limit. The lot is rejected and the field is on HOLD. Simulation only.']
+    };
+    const m = M[kind]; return m ? { bn:m[0], en:m[1] } : null;
+  }
+
+  function classifyPixels(data, width, height) {
+    if (!data || !Number.isInteger(width) || !Number.isInteger(height) || data.length < width*height*4) throw Error('Invalid image data');
+    let count=0,brown=0,yellow=0;
+    for (let i=0; i<width*height*4; i+=4) {
+      const r=data[i],g=data[i+1],b=data[i+2],a=data[i+3];
+      if (a<110) continue;
+      count++;
+      if (r > 95 && r > g * 1.23 && g > b * 1.07) brown++;
+      else if (r > 152 && g > 111 && b < 155 && r > g*1.04) yellow++;
+    }
+    if (count < 600) return { label:'uncertain', confidence:0, spots_pct:0, yellow_pct:0, inspected_pixels:count, review_required:true };
+    const br=brown/count*100, yr=yellow/count*100;
+    let label='healthy_looking', confidence=.88;
+    if (br >= 3.0) { label='visible_spots'; confidence=clamp(.65 + br * .018, .66, .97); }
+    else if (yr >= 7) { label='yellowing'; confidence=clamp(.65+yr*.012,.67,.95); }
+    else if (br>=1.5 || yr>=4.5) { label='uncertain'; confidence=.57; }
+    return { label, confidence:Number(confidence.toFixed(2)), spots_pct:Number(br.toFixed(1)), yellow_pct:Number(yr.toFixed(1)), inspected_pixels:count, review_required:label!=='healthy_looking' };
+  }
+  function makeVision({scenario='normal',timestamp,sequence=0, device='KFP-VIRTUAL-001',plot='plot-17',classification}={}) {
+    return { id:`vis-${device}-${sequence}`,kind:'vision',device,plot,ts:new Date(timestamp||Date.now()).toISOString(),source:'synthetic_illustration_pixel_rules',model:'not_a_trained_ai_model',crop:'tomato',scenario,prediction:classification||{label:'uncertain',confidence:0,spots_pct:0,yellow_pct:0,review_required:true} };
+  }
+  const LABELS={ healthy_looking:'Healthy-looking leaf', visible_spots:'Visible leaf spots', yellowing:'Visible yellowing', uncertain:'Uncertain image' };
+
+  function fuse(sensor, vision, now, lockState) {
+    if (!vision || vision.kind!=='vision') throw Error('Vision event required');
+    if (sensor && (sensor.device!==vision.device || sensor.plot!==vision.plot)) throw Error('Sensor and camera must belong to the same device/plot');
+    const checkAt = new Date(now||vision.ts).getTime();
+    const sensorTime=sensor ? new Date(sensor.ts).getTime() : NaN;
+    const sensorAge=(checkAt-sensorTime)/60000;
+    const fresh=Boolean(sensor && Number.isFinite(sensorAge) && sensorAge>=0 && sensorAge<=30);
+    const v=sensor && sensor.readings || {};
+    const issues=[], evidence=[], flags=[];
+    const pred=vision.prediction||{};
+    if (!fresh) { flags.push('Data-quality warning'); issues.push('Sensor reading missing, future-dated or older than 30 simulated minutes'); }
+    if (pred.label==='visible_spots') { flags.push('Possible leaf symptoms'); evidence.push('Synthetic image has visible spot-like pixels; this is not a blight diagnosis.'); }
+    if (pred.label==='yellowing') { flags.push('Visible yellowing'); evidence.push('Synthetic image has yellow pixels; the cause is unknown.'); }
+    if (pred.label==='uncertain') { flags.push('Image review needed'); evidence.push('Synthetic image classification is uncertain.'); }
+    if (pred.label==='healthy_looking') evidence.push('Synthetic image shows no large visible spot/yellowing pattern.');
+    if (fresh) {
+      if (Number.isFinite(v.soil_moisture_pct) && v.soil_moisture_pct<25) { flags.push('Low simulated soil moisture'); evidence.push('Moisture is below the illustrative 25% demonstration boundary.'); }
+      if (Number.isFinite(v.air_temp_c) && v.air_temp_c>35) { flags.push('High simulated air temperature'); evidence.push('Air temperature is above the illustrative 35 °C demonstration boundary.'); }
+      if (Number.isFinite(v.air_rh_pct) && v.air_rh_pct>80 && pred.label==='visible_spots') { flags.push('Humid conditions with spotted leaf'); evidence.push('Elevated humidity co-occurs with image spots; this does not prove blight.'); }
+    }
+    if (lockState === 'HOLD') { flags.push('Field on HOLD'); evidence.push('The Safe-Harvest Lock has the field on HOLD; it cannot go on a pick list.'); }
+    if (lockState === 'LOCKED') { flags.push('Field LOCKED'); evidence.push('A logged spray is inside its waiting period; harvest is blocked.'); }
+    const risk=flags.length===0 ? 'normal' : flags.some(f=>['Possible leaf symptoms','Low simulated soil moisture','High simulated air temperature','Field on HOLD','Field LOCKED'].includes(f)) ? 'attention' : 'review';
+    const intro='প্লট ১৭: ';
+    let bn, en;
+    if (!fresh) { bn=intro+'সেন্সর ডেটা পুরোনো বা অনুপস্থিত। নতুন পরিমাপ যাচাই করুন। এটি কেবল সিমুলেশন।'; en='Sensor readings are old or missing. Please verify fresh measurements. Simulation only.'; }
+    else if (pred.label==='visible_spots') { bn=intro+'কৃত্রিম টমেটো পাতার ছবিতে দাগের মতো চিহ্ন দেখা যাচ্ছে। রোগ নিশ্চিত নয়; এগ্রোনমিস্টের পরামর্শ নিন। এটি সিমুলেশন।'; en='Spot-like marks appear in the synthetic tomato leaf image. No disease is confirmed; ask the agronomist. Simulation only.'; }
+    else if (v.soil_moisture_pct<25) { bn=intro+'কৃত্রিম সেন্সর ডেটায় মাটির আর্দ্রতা কম দেখা যাচ্ছে। সেচ দেওয়ার আগে বাস্তব পরিস্থিতি যাচাই করুন। এটি সিমুলেশন।'; en='Simulated soil moisture is below a demonstration boundary. Verify real conditions before irrigation. Simulation only.'; }
+    else if (v.air_temp_c>35) { bn=intro+'কৃত্রিম সেন্সর ডেটায় তাপমাত্রা বেশি দেখা যাচ্ছে। বাস্তব মাঠের তথ্য যাচাই করুন। এটি সিমুলেশন।'; en='Simulated air temperature is above a demonstration boundary. Verify actual field data. Simulation only.'; }
+    else if (pred.label==='yellowing') { bn=intro+'কৃত্রিম পাতার ছবিতে হলদে ভাব দেখা যাচ্ছে। কারণ জানা যায়নি; যাচাই করা দরকার। এটি সিমুলেশন।'; en='Yellowing appears in the synthetic image. Cause is unknown and needs review. Simulation only.'; }
+    else { bn=intro+'কৃত্রিম সেন্সর ও পাতার ছবিতে আপাতত বড় সতর্কতা নেই। এটি সিমুলেশন, বাস্তব স্বাস্থ্যসনদ নয়।'; en='No major demonstration alerts in the synthetic readings or image. This is not a real crop-health certificate.'; }
+    return {
+      id:`fusion-${vision.id}`,kind:'assessment',ts:new Date(now||vision.ts).toISOString(),device:vision.device,plot:vision.plot,
+      status:risk,needs_review:flags.length>0, data_quality:fresh?'current_simulated':'stale_or_missing',sensor_age_minutes:fresh?Number(sensorAge.toFixed(1)):null,
+      image_label:pred.label, image_confidence:pred.confidence, sensor_id:sensor&&sensor.id,vision_id:vision.id, field_state:lockState||'CLEAR',
+      flags:[...new Set(flags)], evidence, issues,
+      demo_boundaries:{soil_moisture_pct_low:25,air_temp_c_high:35,air_rh_pct_context:80},
+      agronomic_thresholds_validated:false, trained_multimodal_model:false, diagnosis_verified:false, pesticide_detected_by_probe:false,
+      bangla_message:bn,english_message:en
+    };
+  }
+  function csvEscape(s) { let v=String(s===null||s===undefined?'':s);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v; }
+  function eventsCSV(events) {
+    const head=['time','kind','scenario','plot','soil_moisture_pct','soil_temp_c','soil_ec','soil_ph','air_temp_c','air_rh_pct','lux','voc_index','leaf_wet_pct','image_label','image_confidence','status','field_state','event','flags','bangla_message'];
+    const lines=[head.join(',')];
+    events.forEach(e => {
+      const v=e.readings||{};
+      lines.push([e.ts,e.kind,e.scenario||'',e.plot||'',...CHANNELS.map(c=>v[c.key]??''),v.voc_index??'',v.leaf_wet_pct??'',e.prediction?.label??e.image_label??'',e.prediction?.confidence??e.image_confidence??'',e.status||'',e.field_state||'',e.event||'',(e.flags||[]).join(' | '),e.bangla_message||''].map(csvEscape).join(','));
+    });
+    return lines.join('\n')+'\n';
+  }
+  return {CHANNELS,WITNESS,SCENARIOS,PRODUCTS,PICKABLE,LABELS,rnd,clamp,sampleSensors,detectSpray,newLock,lockReduce,lockMessage,bnDigits,classifyPixels,makeVision,fuse,eventsCSV};
+});
+</script>
+  <script>
+/* Browser UI for Krishok AI's offline, zero-hardware simulation (v5).
+   No external data is sent. Any voice is generated by the browser locally/OS. */
+(function(){
+  'use strict';
+  const Core = window.KrishokCore;
+  const $ = id => document.getElementById(id);
+  const state = {
+    time:new Date('2026-11-24T08:00:00.000Z'), sequence:0, scanNumber:0,
+    scenario:'normal', events:[], samples:[], history:[], queue:[], offline:false,
+    sensor:null, vision:null, assessment:null, interval:null,
+    lock:Core.newLock(), witness:null, alert:null, busy:false
+  };
+  const MAX_EVENTS=1500;
+  function virtualTime(ts){ return new Date(ts).toLocaleString('en-GB',{timeZone:'UTC',day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit',hour12:false}); }
+  function iso(){return state.time.toISOString();}
+  function round1(n){return Number(n).toFixed(1);}
+  function push(event){
+    event.sync=state.offline?'queued':'virtual-cloud';
+    if(state.offline) state.queue.push(event.id);
+    state.events.push(event);
+    if(state.events.length>MAX_EVENTS)state.events.splice(0,state.events.length-MAX_EVENTS);
+  }
+  let lockEventSeq=0;
+  function dispatch(action){
+    const res=Core.lockReduce(state.lock,{...action,now:iso()});
+    state.lock=res.lock;
+    if(res.event){
+      push({id:`lock-${++lockEventSeq}`,kind:'lock',ts:iso(),plot:'plot-17',field_state:state.lock.state,event:res.event});
+    }
+    if(res.alert){
+      const m=Core.lockMessage(res.alert,state.lock,iso());
+      if(m) state.alert={...m,kind:res.alert};
+    }
+    return res;
+  }
+  function drawLeaf(scenario, sequence){
+    const cfg=Core.SCENARIOS[scenario]||Core.SCENARIOS.normal;
+    const c=$('leafCanvas'),ctx=c.getContext('2d',{willReadFrequently:true}), w=c.width,h=c.height;
+    ctx.clearRect(0,0,w,h);
+    const rng=Core.rnd(1187+sequence*11+scenario.length*27);
+    // Compound tomato-style leaf: one terminal leaflet and two pairs of side leaflets (synthetic illustration).
+    const leaflets=[[240,70,62,44,0],[160,132,50,32,-0.55],[320,132,50,32,0.55],[178,196,42,27,-0.35],[302,196,42,27,0.35]];
+    function leafletPath(x,y,rx,ry,rot){ctx.beginPath();ctx.ellipse(x,y,rx,ry,rot,0,Math.PI*2);}
+    ctx.save();
+    ctx.strokeStyle='rgba(197,235,164,.75)';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(240,262);ctx.lineTo(240,82);ctx.stroke();
+    ctx.beginPath();leaflets.forEach(([x,y,rx,ry,r])=>{ctx.moveTo(x+rx*Math.cos(r),y+rx*Math.sin(r));ctx.ellipse(x,y,rx,ry,r,0,Math.PI*2);});
+    ctx.fillStyle='#4f9a56';ctx.fill();ctx.clip();
+    const grad=ctx.createLinearGradient(80,25,380,255);
+    grad.addColorStop(0,'rgba(167,227,123,.33)');grad.addColorStop(.55,'rgba(47,107,53,.12)');grad.addColorStop(1,'rgba(19,59,29,.16)');
+    ctx.fillStyle=grad;ctx.fillRect(40,0,400,280);
+    function patch(x,y,rx,ry,color){ctx.fillStyle=color;ctx.beginPath();ctx.ellipse(x,y,rx,ry,rng()*.9,0,Math.PI*2);ctx.fill();}
+    function onLeaf(){const L=leaflets[Math.floor(rng()*leaflets.length)];return [L[0]+(rng()-.5)*L[2]*1.2,L[1]+(rng()-.5)*L[3]*1.2];}
+    for(let i=0;i<cfg.yellow;i++){const [x,y]=onLeaf();patch(x,y,5+rng()*14,4+rng()*10,'rgba(222,188,80,.95)');}
+    for(let i=0;i<cfg.spots;i++){const [x,y]=onLeaf();const rx=3.5+rng()*8,ry=3+rng()*7;patch(x,y,rx+2,ry+2,'rgba(224,185,85,.85)');patch(x,y,rx,ry,'rgba(140,78,42,.96)');}
+    ctx.restore();
+    ctx.save();ctx.strokeStyle='rgba(197,235,164,.55)';ctx.lineWidth=1.5;
+    leaflets.forEach(([x,y,rx,ry,r])=>{ctx.beginPath();ctx.moveTo(x-rx*.8*Math.cos(r),y-rx*.8*Math.sin(r));ctx.lineTo(x+rx*.8*Math.cos(r),y+rx*.8*Math.sin(r));ctx.stroke();});
+    ctx.restore();
+    const image=ctx.getImageData(0,0,w,h);
+    return Core.classifyPixels(image.data,w,h);
+  }
+  function collectSensor(advance, overlay){
+    if(advance)state.time=new Date(state.time.getTime()+15*60000);
+    state.sequence++;
+    const sensor=Core.sampleSensors({scenario:state.scenario,timestamp:iso(),sequence:state.sequence,overlay});
+    state.sensor=sensor; push(sensor);
+    state.samples.push(sensor); if(state.samples.length>200) state.samples.splice(0,state.samples.length-200);
+    state.history.push({ts:sensor.received_at,v:sensor.readings.soil_moisture_pct,voc:sensor.readings.voc_index});
+    if(state.history.length>1500)state.history.splice(0,300);
+    dispatch({type:'tick'});
+    return sensor;
+  }
+  function runWitness(){
+    const w=Core.detectSpray(state.samples);
+    w.seq=state.sequence; w.ts=iso();
+    state.witness=w;
+    push({id:`wit-${state.sequence}`,kind:'witness',ts:iso(),plot:'plot-17',field_state:state.lock.state,event:w.verdict});
+    if(w.suspected) dispatch({type:'detect'});
+    return w;
+  }
+  function runScan(){
+    if(!state.sensor)collectSensor(false);
+    state.scanNumber++;
+    const classification=drawLeaf(state.scenario,state.scanNumber);
+    const vision=Core.makeVision({scenario:state.scenario,timestamp:iso(),sequence:state.scanNumber,classification});
+    state.vision=vision;push(vision);
+    const assessment=Core.fuse(state.sensor,vision,iso(),state.lock.state);
+    state.assessment=assessment;push(assessment);
+    state.alert={bn:assessment.bangla_message,en:assessment.english_message,kind:'fusion'};
+    render();
+  }
+  function step(){ collectSensor(true); if((state.sequence-1)%16===0)runScan(); else render(); }
+  function advanceHours(hours){
+    for(let i=0;i<hours*4;i++){
+      collectSensor(true);
+      if((state.sequence-1)%16===0){
+        state.scanNumber++;
+        const prediction=drawLeaf(state.scenario,state.scanNumber);
+        const v=Core.makeVision({scenario:state.scenario,timestamp:iso(),sequence:state.scanNumber,classification:prediction});
+        state.vision=v;push(v);
+        state.assessment=Core.fuse(state.sensor,v,iso(),state.lock.state);push(state.assessment);
+      }
+    }
+  }
+  function day(){ stopAuto(); advanceHours(24); render(); }
+  function ensureDaytime(){
+    const h=state.time.getUTCHours();
+    if(h<7||h>=17){ const t=new Date(state.time); if(h>=17) t.setUTCDate(t.getUTCDate()+1); t.setUTCHours(9,0,0,0); state.time=t; }
+  }
+  function unloggedSpray(){ stopAuto(); ensureDaytime(); collectSensor(true,'spray'); collectSensor(true,'spray'); runWitness(); render(); }
+  function rainEvent(){ stopAuto(); collectSensor(true,'rain'); collectSensor(true,'rain'); runWitness(); render(); }
+  function logSpray(){ stopAuto(); dispatch({type:'log',productId:$('productSel').value}); refreshFusion(); render(); }
+  function sprayAndLog(){ stopAuto(); ensureDaytime(); dispatch({type:'log',productId:$('productSel').value}); collectSensor(true,'spray'); collectSensor(true,'spray'); runWitness(); refreshFusion(); render(); }
+  function refreshFusion(){ if(state.vision){ state.assessment=Core.fuse(state.sensor,state.vision,iso(),state.lock.state); } }
+  function act(type,extra){ stopAuto(); dispatch({type,...(extra||{})}); refreshFusion(); render(); }
+  function startAuto(){
+    if(state.interval){stopAuto();return;}
+    $('autoBtn').textContent='⏸ Pause'; $('autoBtn').setAttribute('aria-pressed','true');
+    state.interval=setInterval(step,850);
+  }
+  function stopAuto(){ if(state.interval)clearInterval(state.interval); state.interval=null; $('autoBtn').textContent='▶ Auto-run';$('autoBtn').setAttribute('aria-pressed','false'); }
+  function reset(){
+    stopAuto();
+    state.time=new Date('2026-11-24T08:00:00.000Z');state.sequence=0;state.scanNumber=0;
+    state.events=[];state.samples=[];state.history=[];state.queue=[];state.sensor=null;state.vision=null;state.assessment=null;
+    state.lock=Core.newLock();state.witness=null;state.alert=null;
+    state.offline=false;$('offline').checked=false;
+    for(let i=0;i<8;i++) collectSensor(i>0);
+    runScan();
+  }
+  function setScenario(next){ state.scenario=next;collectSensor(true);runScan(); }
+  function setOffline(next){
+    state.offline=Boolean(next);
+    if(!state.offline){
+      const had=state.queue.length;
+      state.events.forEach(e=>{if(state.queue.includes(e.id))e.sync='virtual-cloud';});
+      state.queue=[];
+      if(had) $('speechState').textContent=`${had} queued virtual events released on reconnection, each sent once. No internet requests were made.`;
+    }
+    render();
+  }
+  /* The CES booth story, step by step, with pauses so visitors can follow. */
+  async function cesStory(){
+    if(state.busy) return; state.busy=true; stopAuto(); $('cesBtn').disabled=true;
+    const wait=ms=>new Promise(r=>setTimeout(r,ms));
+    try{
+      reset(); await wait(900);
+      unloggedSpray(); await wait(2200);
+      $('productSel').value='demo-a'; logSpray(); await wait(2200);
+      for(let d=0;d<7;d++){ advanceHours(24); render(); await wait(350); }
+      await wait(900);
+      act('pick'); await wait(1400);
+      act('screen',{result:'pass'}); await wait(400);
+    } finally { state.busy=false; $('cesBtn').disabled=false; render(); }
+  }
+  function renderSensors(){
+    const grid=$('sensorGrid');grid.replaceChildren();
+    const r=state.sensor?.readings||{};
+    const add=(channel,cls)=>{
+      const tile=document.createElement('div');tile.className='sensor-tile'+(cls?' '+cls:'');
+      const label=document.createElement('small');label.textContent=channel.title;
+      const value=document.createElement('strong');
+      const v=r[channel.key];
+      value.textContent=v===undefined?'—':Number(v).toLocaleString('en-GB',{maximumFractionDigits:channel.digits,minimumFractionDigits:channel.digits});
+      const unit=document.createElement('em');unit.textContent=' '+channel.unit;value.appendChild(unit);
+      tile.append(label,value);grid.appendChild(tile);
+    };
+    Core.CHANNELS.forEach((c,i)=>add(c,i===6?'large':''));
+    const hot=Boolean(state.witness&&state.witness.suspected&&state.witness.seq===state.sequence);
+    Core.WITNESS.forEach(c=>add(c,'witness'+(hot?' alert':'')));
+    $('lastSensor').textContent=state.sensor?virtualTime(state.sensor.ts):'—';
+  }
+  function renderLock(){
+    const L=state.lock, now=state.time.getTime();
+    document.querySelectorAll('#stateRail .state-chip').forEach(ch=>ch.classList.toggle('on',ch.dataset.s===L.state));
+    const reasons={suspected_unlogged_spray:'A probable spray was detected and nobody logged it.',banned_product:'A banned product was logged and refused.',farmer_denies_spray:'The farmer says there was no spray; the agronomist is reviewing the photos.',positive_screen:'A lot screened positive; waiting for the lab.',lab_above_limit:'The lab found residue above the limit; the lot was rejected.'};
+    const detail={CLEAR:'No spray recorded inside a waiting period.'+(L.next_lot_requires_lab?' Condition: the next lot needs a hub screen and a lab test.':''),HOLD:reasons[L.hold_reason]||'Field on HOLD.',LOCKED:'A logged spray is inside its waiting period. Harvest is blocked.',READY:'The waiting period has passed. The field can go on a pick list.'+(L.next_lot_requires_lab?' The next lot needs a lab test.':'')};
+    $('lockHeadline').textContent=L.state; $('lockDetail').textContent=detail[L.state];
+    if(L.state==='LOCKED'&&L.locked_until){
+      const ms=new Date(L.locked_until).getTime()-now, d=Math.floor(ms/86400000), h=Math.floor((ms%86400000)/3600000);
+      $('lockCountdown').innerHTML=`${d} d ${h} h left<small>LOCKED UNTIL ${virtualTime(L.locked_until).toUpperCase()}</small>`;
+    } else $('lockCountdown').textContent='';
+    const ok=Core.PICKABLE.includes(L.state);
+    $('pickStatus').className='pick-status '+(ok?'ok':'no');
+    $('pickText').textContent=ok?'Tomorrow’s pick list: Plot 17 can be included.':`Tomorrow’s pick list: Plot 17 is blocked (${L.state}).`;
+    $('statLock').textContent=L.state; $('statLockNote').textContent=ok?'Can be picked':'Harvest blocked';
+    $('engineLock').textContent=L.state;
+    const w=state.witness;
+    $('witnessBox').innerHTML='<b>Spray-witness rule:</b> VOC index well above baseline for 2 samples, a wet leaf, daytime, and humidity that does not look like rain or dew.'+(w?`<br><b>Last check (${virtualTime(w.ts)}):</b> ${w.verdict}.<br>`+w.evidence.map(e=>'· '+e).join('<br>'):'');
+    // buttons
+    $('pickBtn').disabled=!ok;
+    const picked=L.lots.some(l=>l.status==='PICKED'), pending=L.lots.some(l=>l.status==='LAB_PENDING');
+    $('screenPassBtn').disabled=!picked; $('screenPosBtn').disabled=!picked;
+    $('labPassBtn').disabled=!pending; $('labFailBtn').disabled=!pending;
+    $('denyBtn').disabled=!(L.state==='HOLD'&&L.hold_reason==='suspected_unlogged_spray');
+    $('clearBtn').disabled=L.state!=='HOLD';
+    // lots
+    const lb=$('lotRows'); lb.replaceChildren();
+    if(!L.lots.length){ const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=4;td.className='empty-note';td.textContent='No lots yet. Pick a lot when the field is CLEAR or READY.';tr.appendChild(td);lb.appendChild(tr); }
+    [...L.lots].reverse().slice(0,6).forEach(l=>{
+      const tr=document.createElement('tr');
+      [l.id,virtualTime(l.picked_at),l.seals].forEach(t=>{const td=document.createElement('td');td.textContent=t;tr.appendChild(td);});
+      const td=document.createElement('td'),b=document.createElement('span');b.className='badge '+l.status;b.textContent=l.status.replace('_',' ');td.appendChild(b);tr.appendChild(td);lb.appendChild(tr);
+    });
+    // sprays
+    const sb=$('sprayRows'); sb.replaceChildren();
+    if(!L.sprays.length){ const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=4;td.className='empty-note';td.textContent='No sprays logged.';tr.appendChild(td);sb.appendChild(tr); }
+    [...L.sprays].reverse().slice(0,6).forEach(s=>{
+      const tr=document.createElement('tr');
+      [virtualTime(s.sprayed_at),s.product,s.phi_days+' days',virtualTime(s.locked_until)].forEach(t=>{const td=document.createElement('td');td.textContent=t;tr.appendChild(td);});
+      sb.appendChild(tr);
+    });
+    // QR record of the latest lot
+    const lot=L.lots[L.lots.length-1], dl=$('qrList'); dl.replaceChildren();
+    const rows=lot?[
+      ['Lot',lot.id],['Field','Plot 17 · tomato · Narsingdi (simulated)'],['Picked',virtualTime(lot.picked_at)+' · seals '+lot.seals],
+      ['Sprays',L.sprays.length?L.sprays.slice(-3).map(s=>`${s.product} on ${virtualTime(s.sprayed_at)}`).join('; '):'None logged'],
+      ['Lock',L.sprays.length?'Picked after the waiting period ended ('+virtualTime(L.sprays[L.sprays.length-1].locked_until)+')':'No lock needed'],
+      ['Hub screen',lot.screen?(lot.screen==='pass'?'Passed (OP/carbamate screen)':'Positive, sent to lab'):'Waiting'],
+      ['Lab',lot.lab?(lot.lab==='within'?'Within limit':'Above limit, rejected'):(lot.requires_lab||lot.status==='LAB_PENDING'?'Waiting':'Not sampled this time')],
+      ['Status',lot.status.replace('_',' ')]
+    ]:[['Lot','No lot yet']];
+    rows.forEach(([k,v])=>{const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=k;dd.textContent=v;dl.append(dt,dd);});
+  }
+  function drawQR(){
+    const box=$('qrArt'); if(box.children.length) return;
+    const rng=Core.rnd(2027);
+    for(let i=0;i<49;i++){ const r=Math.floor(i/7),c=i%7; const finder=(r<2&&c<2)||(r<2&&c>4)||(r>4&&c<2); const el=document.createElement('i'); if(!finder&&rng()<.45) el.className='w'; box.appendChild(el); }
+  }
+  function renderChart(){
+    const canvas=$('historyCanvas'),ctx=canvas.getContext('2d');
+    const rect=canvas.getBoundingClientRect(),dpr=Math.max(1,window.devicePixelRatio||1);
+    const width=Math.max(280,Math.round(rect.width*dpr)),height=Math.max(170,Math.round(252*dpr));
+    if(canvas.width!==width||canvas.height!==height){canvas.width=width;canvas.height=height;}
+    ctx.clearRect(0,0,width,height);
+    const pad={left:47*dpr,right:12*dpr,top:16*dpr,bottom:31*dpr};
+    const plotW=width-pad.left-pad.right,plotH=height-pad.top-pad.bottom;
+    ctx.textAlign='right';ctx.font=`${10*dpr}px system-ui`;ctx.fillStyle='#94a99c';
+    for(let p=0;p<=100;p+=25){const y=pad.top+(100-p)/100*plotH;ctx.strokeStyle='#e4eee7';ctx.lineWidth=dpr;ctx.beginPath();ctx.moveTo(pad.left,y);ctx.lineTo(width-pad.right,y);ctx.stroke();ctx.fillText(`${p}`,pad.left-9*dpr,y+4*dpr);}
+    const now=state.time.getTime(),minTs=now-24*60*60000;
+    const points=state.history.filter(p=>new Date(p.ts).getTime()>=minTs);
+    if(!points.length)return;
+    const X=p=>pad.left+(new Date(p.ts).getTime()-minTs)/(now-minTs||1)*plotW;
+    function line(key,scale,color){
+      ctx.strokeStyle=color;ctx.lineWidth=2.3*dpr;ctx.beginPath();
+      points.forEach((p,i)=>{const y=pad.top+(100-clampV(p[key]/scale))/100*plotH;if(i===0)ctx.moveTo(X(p),y);else ctx.lineTo(X(p),y);});ctx.stroke();
+    }
+    function clampV(v){return Math.max(0,Math.min(100,v));}
+    line('voc',5,'#d98a12'); line('v',1,'#2a9f70');
+    const cur=points[points.length-1];ctx.fillStyle='#2a9f70';ctx.beginPath();ctx.arc(X(cur),pad.top+(100-cur.v)/100*plotH,4*dpr,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle='#91a498';ctx.textAlign='left';ctx.fillText('−24 h',pad.left,height-8*dpr);ctx.textAlign='right';ctx.fillText('Now',width-pad.right,height-8*dpr);
+    $('chartCount').textContent=`${points.length} readings`;
+  }
+  function renderEvents(){
+    const body=$('eventRows');body.replaceChildren();
+    state.events.slice(-16).reverse().forEach(ev=>{
+      const tr=document.createElement('tr');
+      let stage,detail;
+      if(ev.kind==='sensor'){stage='01 · Sensor';detail='7 measurements + spray witness'+(ev.overlay&&ev.overlay!=='none'?` (${ev.overlay} signature)`:'');}
+      else if(ev.kind==='vision'){stage='01 · Camera';detail=Core.LABELS[ev.prediction?.label]||'Image scan';}
+      else if(ev.kind==='witness'){stage='02 · Spray witness';detail=ev.event;}
+      else if(ev.kind==='lock'){stage='02 · Lock → '+ev.field_state;detail=ev.event;}
+      else {stage='03 → 04 · Assessment';detail=(ev.flags.length?ev.flags.join(', '):'No significant demo flags');}
+      [virtualTime(ev.ts),stage,detail,ev.sync==='queued'?'Queued (offline)':'Virtual cloud'].forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.appendChild(td);});
+      body.appendChild(tr);
+    });
+  }
+  function render(){
+    $('clock').textContent=virtualTime(iso())+' (virtual)';
+    $('scenario').value=state.scenario;
+    $('networkState').textContent=state.offline?'Network offline · local queue':'Virtual cloud connected';
+    $('netDot').style.background=state.offline?'#e1a44b':'#3ce394';
+    const v=state.sensor?.readings||{},a=state.assessment,vision=state.vision?.prediction;
+    $('statMoisture').textContent=v.soil_moisture_pct===undefined?'—':round1(v.soil_moisture_pct)+'%';
+    $('statMoistureNote').textContent='Simulated VWC';
+    $('statVision').textContent=vision?(vision.label==='visible_spots'?'Spotted':vision.label==='healthy_looking'?'Healthy-looking':vision.label==='yellowing'?'Yellowing':'Uncertain'):'—';
+    $('statConfidence').textContent=vision?Math.round(vision.confidence*100)+'% synthetic pixel-rule score':'No scan';
+    $('statStatus').textContent=a?(a.status==='normal'?'Normal':a.status==='attention'?'Attention':'Review'):'—';
+    $('statQueue').textContent=state.queue.length+' queued events';
+    $('visionTitle').textContent=vision?Core.LABELS[vision.label]:'No scan yet';
+    $('visionConfidence').textContent=vision?Math.round(vision.confidence*100)+'% score':'—';
+    $('spotsPct').textContent=vision?vision.spots_pct+'%':'—';
+    $('yellowPct').textContent=vision?vision.yellow_pct+'%':'—';
+    $('cameraTimestamp').textContent=state.vision?virtualTime(state.vision.ts)+' · SYNTHETIC FRAME':'Waiting for camera scan';
+    renderSensors(); renderLock();
+    if(a){
+      const labels={normal:'No major demonstration flags',attention:'Field conditions need attention',review:'Human / data review required'};
+      $('engineHeadline').textContent=labels[a.status];
+      $('engineDetail').textContent=a.needs_review?'One or more observations need review; no crop diagnosis is made.':'No prominent demonstration flags. The inputs are still synthetic and uncalibrated.';
+      $('engineBadge').className='status-pill '+a.status;
+      $('engineBadge').textContent=a.status==='normal'?'NO DEMO FLAG':a.status==='attention'?'ATTENTION':'REVIEW';
+      $('engineImage').textContent=Core.LABELS[a.image_label]||a.image_label;
+      $('engineFreshness').textContent=a.data_quality==='current_simulated'?a.sensor_age_minutes+' min · fresh':'STALE / MISSING';
+      const el=$('evidenceList');el.replaceChildren();
+      [...a.evidence,...a.issues].forEach(note=>{const li=document.createElement('li');li.textContent=note;el.appendChild(li);});
+      if(!el.children.length){const li=document.createElement('li');li.textContent='No demo flags';el.appendChild(li);}
+    }
+    const al=state.alert;
+    if(al){
+      $('banglaText').textContent=al.bn; $('englishText').textContent=al.en;
+      const lockKinds={hold:'hold',banned:'hold',deny:'hold',positive:'hold',refused:'hold',locked:'locked',rejected:'locked'};
+      $('alertBody').className='alert-body'+(lockKinds[al.kind]?' '+lockKinds[al.kind]:'');
+      $('alertOverline').textContent=al.kind==='fusion'?'BANGLA ALERT · FIELD CONDITION':'BANGLA ALERT · SAFE-HARVEST LOCK';
+      $('alertIcon').textContent=al.kind==='fusion'?'🔔':(lockKinds[al.kind]==='locked'?'🔒':(lockKinds[al.kind]==='hold'?'⏸':'✅'));
+    }
+    renderChart();renderEvents();
+  }
+  function download(name,content,mime){
+    const blob=new Blob([content],{type:mime}),url=URL.createObjectURL(blob),a=document.createElement('a');
+    a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  }
+  function copyMsg(){
+    const text=state.alert?.bn||''; if(!text)return;
+    if(navigator.clipboard?.writeText){navigator.clipboard.writeText(text).then(()=>{$('speechState').textContent='Bangla alert copied (simulation only).';}).catch(()=>fallbackCopy(text));}
+    else fallbackCopy(text);
+  }
+  function fallbackCopy(text){
+    const box=document.createElement('textarea');box.value=text;document.body.appendChild(box);box.select();try{document.execCommand('copy');$('speechState').textContent='Bangla message copied.';}catch(e){$('speechState').textContent='Copy is unavailable; select the Bangla message manually.';}box.remove();
+  }
+  function speak(){
+    if(!state.alert)return;
+    if(!('speechSynthesis' in window)){$('speechState').textContent='Speech synthesis unavailable in this browser; the Bangla alert text remains visible.';$('speechState').className='fine-print warning';return;}
+    window.speechSynthesis.cancel();
+    const utterance=new SpeechSynthesisUtterance(state.alert.bn);
+    utterance.lang='bn-BD';utterance.rate=.87;
+    const voice=window.speechSynthesis.getVoices().find(v=>v.lang.toLowerCase().startsWith('bn'));
+    if(!voice){$('speechState').textContent='No Bangla speech voice detected. Audio may use an unsuitable fallback voice; use the on-screen Bangla text.';$('speechState').className='fine-print warning';}
+    else {$('speechState').textContent='Playing Bangla voice via your device; no network notification was sent.';$('speechState').className='fine-print';utterance.voice=voice;}
+    window.speechSynthesis.speak(utterance);
+  }
+  // product list
+  Core.PRODUCTS.forEach(p=>{const o=document.createElement('option');o.value=p.id;o.textContent=p.banned?`${p.name} · banned`:`${p.name} · wait ${p.phi_days} days`;$('productSel').appendChild(o);});
+  drawQR();
+  $('scanBtn').addEventListener('click',runScan);
+  $('stepBtn').addEventListener('click',step);
+  $('dayBtn').addEventListener('click',day);
+  $('autoBtn').addEventListener('click',startAuto);
+  $('cesBtn').addEventListener('click',cesStory);
+  $('scenario').addEventListener('change',e=>setScenario(e.target.value));
+  $('offline').addEventListener('change',e=>setOffline(e.target.checked));
+  $('resetBtn').addEventListener('click',reset);
+  $('unloggedBtn').addEventListener('click',unloggedSpray);
+  $('rainBtn').addEventListener('click',rainEvent);
+  $('advanceDayBtn').addEventListener('click',day);
+  $('logBtn').addEventListener('click',logSpray);
+  $('sprayLogBtn').addEventListener('click',sprayAndLog);
+  $('denyBtn').addEventListener('click',()=>act('deny'));
+  $('clearBtn').addEventListener('click',()=>act('release'));
+  $('pickBtn').addEventListener('click',()=>act('pick'));
+  $('screenPassBtn').addEventListener('click',()=>act('screen',{result:'pass'}));
+  $('screenPosBtn').addEventListener('click',()=>act('screen',{result:'positive'}));
+  $('labPassBtn').addEventListener('click',()=>act('lab',{result:'within'}));
+  $('labFailBtn').addEventListener('click',()=>act('lab',{result:'above'}));
+  $('exportJson').addEventListener('click',()=>download('krishok-synthetic-events.json',JSON.stringify({simulation:true,generated_at:new Date().toISOString(),lock:state.lock,events:state.events},null,2),'application/json'));
+  $('exportCsv').addEventListener('click',()=>download('krishok-synthetic-events.csv',Core.eventsCSV(state.events),'text/csv;charset=utf-8'));
+  $('copyBtn').addEventListener('click',copyMsg);
+  $('speakBtn').addEventListener('click',speak);
+  window.addEventListener('resize',()=>renderChart());
+  window.addEventListener('beforeunload',()=>stopAuto());
+  reset();
+  window.KrishokTest={getSnapshot:()=>({scenario:state.scenario,events:state.events.length,counts:state.events.reduce((acc,e)=>(acc[e.kind]=(acc[e.kind]||0)+1,acc),{}),queue:state.queue.length,now:iso(),sensors:state.sensor,vision:state.vision,assessment:state.assessment,lock:state.lock,witness:state.witness,alert:state.alert})};
+})();
+</script>
+</body>
+</html>

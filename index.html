@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Krishok AI · Document Room · Birikkhi Agri Tech</title>
+<meta name="description" content="Krishok AI by Birikkhi Agri Tech: project brief, prototype plan and the Virtual Field Lab. Selected for the Bangladesh Innovates pavilion at CES 2027.">
+<link rel="icon" href="assets/img/krishok_ai_mark.png">
+<style>
+@font-face{font-family:"Barlow";font-weight:400;src:url("assets/fonts/barlow-latin-400-normal.woff2") format("woff2");font-display:swap}
+@font-face{font-family:"Barlow";font-weight:600;src:url("assets/fonts/barlow-latin-600-normal.woff2") format("woff2");font-display:swap}
+@font-face{font-family:"Montserrat";font-weight:700;src:url("assets/fonts/montserrat-latin-700-normal.woff2") format("woff2");font-display:swap}
+@font-face{font-family:"Montserrat";font-weight:800;src:url("assets/fonts/montserrat-latin-800-normal.woff2") format("woff2");font-display:swap}
+:root{--deep:#003128;--green:#006a4e;--leaf:#188b64;--sun:#f6b92b;--red:#f42a41;--ink:#0e2a21;--mist:#eef6f2;--line:#d6e4dc;--muted:#5a6b64;--bg:#f7faf8}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:#1d2f28;font-family:"Barlow",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-size:17px;line-height:1.55}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+header.top{background:#fff;border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px}
+header.top img{height:38px;display:block}
+nav a{font-family:"Montserrat";font-weight:700;font-size:13px;letter-spacing:.4px;text-decoration:none;color:var(--green);margin-left:18px}
+nav a:hover{color:var(--ink)}
+.hero{background:linear-gradient(160deg,var(--deep) 0%,#00322f 55%,#002540 100%);color:#fff;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-120px;top:40px;width:340px;height:340px;border-radius:50%;background:var(--red);opacity:.9}
+.hero .wrap{position:relative;z-index:1;padding-top:58px;padding-bottom:58px}
+.kicker{font-family:"Montserrat";font-weight:700;font-size:12px;letter-spacing:2.2px;text-transform:uppercase;color:var(--sun)}
+h1{font-family:"Montserrat";font-weight:800;font-size:clamp(30px,4.4vw,50px);line-height:1.1;margin:14px 0 16px;max-width:760px;letter-spacing:-.5px}
+.hero p{max-width:640px;color:#d9e6e1;font-size:18px;margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.chip{font-family:"Montserrat";font-weight:700;font-size:11px;letter-spacing:1.2px;text-transform:uppercase;border:1px solid #57c8ee;color:#57c8ee;border-radius:20px;padding:6px 12px}
+.chip.gold{background:var(--sun);border-color:var(--sun);color:var(--deep)}
+section{padding:54px 0 8px}
+.label{display:flex;align-items:center;gap:10px;font-family:"Montserrat";font-weight:700;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--green)}
+.label:before{content:"";width:24px;height:3px;background:var(--red);border-radius:2px}
+h2{font-family:"Montserrat";font-weight:800;font-size:clamp(23px,3vw,30px);line-height:1.18;color:var(--ink);margin:10px 0 8px}
+.lead{color:var(--muted);max-width:760px;margin:0 0 24px}
+.film{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 6px 22px rgba(0,49,40,.05)}
+.film video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#06251a}
+.film .body{padding:16px 20px 20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.film .body p{margin:0;color:var(--muted);font-size:15px;max-width:640px}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 6px 22px rgba(0,49,40,.05)}
+.card .thumb{display:block;aspect-ratio:4/3;background:var(--mist);overflow:hidden;border-bottom:1px solid var(--line)}
+.card .thumb img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;transition:transform .3s}
+.card:hover .thumb img{transform:scale(1.03)}
+.card .body{padding:18px 18px 20px;display:flex;flex-direction:column;flex:1}
+.tag{font-family:"Montserrat";font-weight:700;font-size:10.5px;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted)}
+.card h3{font-family:"Montserrat";font-weight:800;font-size:19px;color:var(--ink);margin:6px 0 6px}
+.card p{font-size:15.5px;color:#41544c;margin:0 0 16px;flex:1}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;font-family:"Montserrat";font-weight:700;font-size:13px;text-decoration:none;border-radius:9px;padding:11px 15px;border:1px solid var(--green);color:var(--green);background:#fff;min-height:44px}
+.btn:hover{background:var(--mist)}
+.btn.solid{background:var(--green);color:#fff}
+.btn.solid:hover{background:#00553f}
+.btn.gold{background:var(--sun);border-color:var(--sun);color:var(--deep)}
+.btn.gold:hover{background:#eaa91a}
+.request{display:grid;grid-template-columns:1.3fr 1fr;gap:20px;align-items:stretch}
+.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px}
+.panel.dark{background:var(--deep);color:#dbe8e3;border-color:var(--deep)}
+.panel.dark h3{color:#fff}
+.panel h3{font-family:"Montserrat";font-weight:800;font-size:19px;margin:0 0 8px;color:var(--ink)}
+.panel ul{margin:10px 0 18px;padding-left:20px}
+.panel li{margin:6px 0}
+.lock{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:8px}
+.lock div{background:var(--mist);border-radius:12px;padding:16px;border-top:3px solid var(--green)}
+.lock div.mid{background:var(--deep);color:#dbe8e3;border-top-color:var(--sun)}
+.lock b{display:block;font-family:"Montserrat";font-weight:800;font-size:16px;color:var(--ink);margin:4px 0 4px}
+.lock .mid b{color:#fff}
+.lock small{font-family:"Montserrat";font-weight:700;font-size:10.5px;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted)}
+.lock .mid small{color:var(--sun)}
+.note{font-size:14px;color:var(--muted);margin-top:14px}
+.partners{background:var(--deep);border-radius:14px;padding:22px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-around;gap:18px;margin-top:20px}
+.partners img{height:48px;width:auto;display:block}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.fact{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px}
+.fact b{display:block;font-family:"Montserrat";font-weight:800;font-size:22px;color:var(--green);line-height:1.1}
+.fact span{font-size:14.5px;color:#41544c}
+footer{margin-top:56px;background:#fff;border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;padding-top:24px;padding-bottom:28px;font-size:14px;color:var(--muted)}
+footer img{height:32px;display:block}
+@media(max-width:900px){.cards{grid-template-columns:1fr 1fr}.request{grid-template-columns:1fr}.facts{grid-template-columns:1fr 1fr}.lock{grid-template-columns:1fr}}
+@media(max-width:600px){body{font-size:16px}.wrap{padding:0 16px}nav{display:none}header.top img{height:32px}.cards{grid-template-columns:1fr}.hero .wrap{padding-top:40px;padding-bottom:44px}.hero:after{width:200px;height:200px;right:-90px;top:auto;bottom:-60px}.facts{grid-template-columns:1fr}.partners img{height:38px}section{padding-top:42px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a href="https://www.birikkhiagri.tech/" aria-label="Birikkhi Agri Tech home"><img src="assets/img/krishok_ai_logo.png" alt="Krishok AI by Birikkhi"></a>
+    <nav aria-label="Sections"><a href="#film">Video</a><a href="#documents">Documents</a><a href="#lock">Safe-Harvest Lock</a><a href="#investors">Investors</a><a href="#contact">Contact</a></nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div class="kicker">Document room · Krishok AI by Birikkhi Agri Tech</div>
+    <h1>Safe vegetables, ordered before harvest.</h1>
+    <p>Families order before the harvest. Fields stay locked until the waiting period after their last spray has passed, and every lot is screened before it is sold. Everything you need to understand Krishok AI is on this page.</p>
+    <div class="chips"><span class="chip gold">Bangladesh Innovates · CES 2027</span><span class="chip">Las Vegas · 6–9 January 2027</span><span class="chip">Updated December 2026</span></div>
+  </div>
+</div>
+
+<main>
+  <section id="film">
+    <div class="wrap">
+      <div class="label">Video</div>
+      <h2>Krishok AI in 90 seconds.</h2>
+      <p class="lead">The problem, the founders, our KFP-3 field probe design and the Safe-Harvest Lock, step by step. Narrated in English, with English and Bangla subtitles.</p>
+      <div class="film">
+        <video controls playsinline preload="metadata" poster="assets/img/video_poster.jpg" aria-label="Krishok AI CES 2027 film, 90 seconds">
+          <source src="video/Krishok_AI_CES2027_film.mp4" type="video/mp4">
+          Your browser cannot play this video. <a href="video/Krishok_AI_CES2027_film.mp4">Download it</a> instead.
+        </video>
+        <div class="body">
+          <p>MP4 · 1280×720 · 90 s · 13 MB. The probe is shown as a design (not yet built), and the lab scenes are a software simulation with synthetic data.</p>
+          <div class="btns"><a class="btn" href="video/Krishok_AI_CES2027_film.mp4" download>Download the video</a></div>
+        </div>
+      </div>
+      <h3 id="probe-film" style="margin:34px 0 6px">The KFP-3 probe in 3D, part by part.</h3>
+      <p class="lead">The probe opens up to show each part: head pod and AI camera, solar wings, air sleeve, spine module, battery, spray witness and soil node. Then it stands in a vegetable field, and a buyer scans a pack to see the field's record.</p>
+      <div class="film">
+        <video controls playsinline preload="metadata" poster="assets/img/video_poster_3d_revG.jpg" aria-label="KFP-3 probe 3D film, 36 seconds">
+          <source src="video/Krishok_AI_KFP-3_probe_3D_RevG.mp4" type="video/mp4">
+          Your browser cannot play this video. <a href="video/Krishok_AI_KFP-3_probe_3D_RevG.mp4">Download it</a> instead.
+        </video>
+        <div class="body">
+          <p>MP4 · 1280×720 · 36 s · 5 MB. A 3D design render of the Rev G design: the KFP-3 is not built yet, and the phone shows a sample record.</p>
+          <div class="btns"><a class="btn" href="video/Krishok_AI_KFP-3_probe_3D_RevG.mp4" download>Download the video</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="documents">
+    <div class="wrap">
+      <div class="label">Documents</div>
+      <h2>Read the plan, then try the system.</h2>
+      <p class="lead">Three short documents and an interactive simulator. They open in your browser; nothing needs to be installed.</p>
+      <div class="cards">
+        <article class="card">
+          <a class="thumb" href="docs/Krishok_AI_Project_Brief_v6.pdf" target="_blank" rel="noopener"><img src="assets/img/prev_brief-1.jpg" alt="Cover of the Krishok AI project brief" loading="lazy"></a>
+          <div class="body">
+            <span class="tag">PDF · 11 pages</span>
+            <h3>Project brief</h3>
+            <p>The problem, how Krishok AI works, the Safe-Harvest Lock, the KFP-3 probe, what exists today, the prototype path, CES 2027 and the team.</p>
+            <div class="btns"><a class="btn solid" href="docs/Krishok_AI_Project_Brief_v6.pdf" target="_blank" rel="noopener">Open</a><a class="btn" href="docs/Krishok_AI_Project_Brief_v6.pdf" download>Download</a></div>
+          </div>
+        </article>
+        <article class="card">
+          <a class="thumb" href="docs/Krishok_AI_Prototype_Summary_v6.pdf" target="_blank" rel="noopener"><img src="assets/img/prev_summary-1.jpg" alt="The one-page prototype plan" loading="lazy"></a>
+          <div class="body">
+            <span class="tag">PDF · 1 page</span>
+            <h3>Prototype plan</h3>
+            <p>From the CES demo unit to 3 solar test probes, then 20 probes in Narsingdi, Sitakunda and Bhola: stages, checkpoints, tests and who does what.</p>
+            <div class="btns"><a class="btn solid" href="docs/Krishok_AI_Prototype_Summary_v6.pdf" target="_blank" rel="noopener">Open</a><a class="btn" href="docs/Krishok_AI_Prototype_Summary_v6.pdf" download>Download</a></div>
+          </div>
+        </article>
+        <article class="card">
+          <a class="thumb" href="docs/Krishok_AI_CES2027_Product_Information.pdf" target="_blank" rel="noopener"><img src="assets/img/prev_sheet-1.jpg" alt="First page of the CES 2027 product information sheet" loading="lazy"></a>
+          <div class="body">
+            <span class="tag">PDF · 2 pages</span>
+            <h3>CES 2027 product sheet</h3>
+            <p>The probe and the CES demo unit side by side: specifications, features, display requirements and contacts.</p>
+            <div class="btns"><a class="btn solid" href="docs/Krishok_AI_CES2027_Product_Information.pdf" target="_blank" rel="noopener">Open</a><a class="btn" href="docs/Krishok_AI_CES2027_Product_Information.pdf" download>Download</a></div>
+          </div>
+        </article>
+        <article class="card">
+          <a class="thumb" href="lab/" target="_blank" rel="noopener"><img src="assets/img/prev_lab.jpg" alt="Screenshot of the Krishok AI Virtual Field Lab" loading="lazy"></a>
+          <div class="body">
+            <span class="tag">Interactive · runs in the browser</span>
+            <h3>Virtual Field Lab</h3>
+            <p>Run a simulated tomato field on screen: sensors, the AI camera, a spray that puts the field on HOLD, the lock countdown, the hub screen and the buyer's QR record. All data is simulated.</p>
+            <div class="btns"><a class="btn gold" href="lab/" target="_blank" rel="noopener">Open the lab</a></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="lock">
+    <div class="wrap">
+      <div class="label">The Safe-Harvest Lock</div>
+      <h2>Three layers, because no field sensor can measure residue on its own.</h2>
+      <div class="lock">
+        <div><small>Layer 1 · Record</small><b>Spray log</b>Every spray is logged with a photo of the label. The field is locked until the label's waiting period has passed.</div>
+        <div class="mid"><small>Layer 2 · Detect</small><b>Spray witness</b>Sensors on the probe notice a probable spray that nobody logged and put the field on HOLD. Experimental until field-tested.</div>
+        <div><small>Layer 3 · Verify</small><b>Hub screen</b>Every lot is screened before sale, with laboratory tests on a sample and on every positive result.</div>
+      </div>
+      <p class="note">We never say "pesticide-free", and the probe does not detect pesticides. Results will be published as the pilot runs.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="label">At a glance</div>
+      <h2>Where Krishok AI is today.</h2>
+      <div class="facts">
+        <div class="fact"><b>Design</b><span>KFP-3 Rev G probe design with a built-in spray witness; CES demo unit being built</span></div>
+        <div class="fact"><b>App</b><span>Clickable Krishok AI app prototype with Bangla voice</span></div>
+        <div class="fact"><b>Pilot</b><span>Paid safe-box pilot: 20 vegetables from Narsingdi, Sitakunda and Bhola for families in Dhaka and Chattogram</span></div>
+        <div class="fact"><b>CES 2027</b><span>Selected for the Bangladesh Innovates pavilion; presenting in person at Station 13</span></div>
+        <div class="fact"><b>Probes</b><span>3 solar test probes, one per district, then 20 probes by about May 2027</span></div>
+        <div class="fact"><b>Company</b><span>Birikkhi Agri Tech, a registered proprietorship; private limited company in process</span></div>
+      </div>
+      <div class="partners" aria-label="Programme partners">
+        <img src="assets/img/partner_bsia.png" alt="Bangladesh Semiconductor Industry Association"><img src="assets/img/partner_silicon_river.png" alt="Silicon River"><img src="assets/img/partner_silicon_river_student.png" alt="Silicon River Student Branch"><img src="assets/img/partner_ces2027.png" alt="CES 2027">
+      </div>
+    </div>
+  </section>
+
+  <section id="investors">
+    <div class="wrap">
+      <div class="label">For investors and partners</div>
+      <h2>Detailed materials are shared on request.</h2>
+      <div class="request">
+        <div class="panel">
+          <h3>Available under a short NDA</h3>
+          <ul>
+            <li>Investor deck (version 6), with the round and the terms</li>
+            <li>KFP-3 probe blueprint (Rev G)</li>
+            <li>Safe-Harvest Lock technical specification</li>
+            <li>Detailed budget and bill of materials</li>
+          </ul>
+          <div class="btns"><a class="btn solid" href="mailto:birikkhiagritech@gmail.com?cc=smabdullahfaraby@gmail.com&amp;subject=Request%3A%20Krishok%20AI%20investor%20materials&amp;body=Hello%2C%0A%0AI%20would%20like%20to%20receive%20the%20Krishok%20AI%20investor%20materials.%0A%0AName%3A%0AOrganisation%3A%0APhone%3A%0A%0AThank%20you.">Request the materials</a></div>
+        </div>
+        <div class="panel dark" id="contact">
+          <h3>Contact</h3>
+          <p>S.M. Abdullah<br>Founder &amp; CEO, Birikkhi Agri Tech</p>
+          <p><a href="mailto:birikkhiagritech@gmail.com">birikkhiagritech@gmail.com</a><br><a href="mailto:smabdullahfaraby@gmail.com">smabdullahfaraby@gmail.com</a><br>+880 1711 939 214 · +880 1676 916 533</p>
+          <div class="btns"><a class="btn gold" href="https://www.birikkhiagri.tech/">Back to the main website</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="assets/img/birikkhi_agri_tech_logo.png" alt="Birikkhi Agri Tech">
+    <span>© 2026 S.M. Abdullah / Birikkhi Agri Tech. Prepared with the help of AI tools.</span>
+  </div>
+</footer>
+</body>
+</html>
