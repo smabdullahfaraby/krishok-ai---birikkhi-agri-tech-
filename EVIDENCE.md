@@ -12,7 +12,7 @@ This page separates **what has been built and measured** from **what is designed
 
 | Date | Milestone | Status | Evidence |
 |---|---|---|---|
-| Nov 2026 | KFP-3 probe design and engineering specification (Rev G, spray witness built in) | ✅ Design only | Summary in the [project brief](docs/Krishok_AI_Project_Brief_v6.pdf) and [product sheet](docs/Krishok_AI_CES2027_Product_Information.pdf); full blueprint shared under NDA |
+| Nov 2026 | KFP-3 probe design and engineering specification (Rev G, spray witness built in) | ✅ Design only | Summary in the [project brief](docs/Krishok_AI_Project_Brief_v6.pdf) and [product sheet](docs/Krishok_AI_CES2027_Product_Information_v6.pdf); full blueprint shared under NDA |
 | Nov 2026 | Krishok AI app: clickable prototype with demo data | ✅ Prototype | [Screenshot](photos/Krishok_AI_app_prototype_home.png) |
 | Nov 2026 | Virtual Field Lab v5: software simulator of the system and the Safe-Harvest Lock | ✅ Working software (synthetic data) | [`lab/index.html`](lab/index.html) |
 | Target: before 6 Jan 2027 | **Stage 0:** CES table-top demo unit | ⏳ | Will add photos, video and test results C1–C2 |

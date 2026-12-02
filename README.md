@@ -117,7 +117,7 @@ Everything in the lab is synthetic. Nothing is connected to real equipment.
 | `lab/index.html` | Virtual Field Lab: sensors, AI camera, spray witness, the Safe-Harvest Lock, hub screening and the buyer's QR record, using clearly labelled synthetic data |
 | `docs/Krishok_AI_Project_Brief_v6.pdf` | Project brief, version 6 (11 pages, December 2026) |
 | `docs/Krishok_AI_Prototype_Summary_v6.pdf` | One-page prototype plan, version 6 |
-| `docs/Krishok_AI_CES2027_Product_Information.pdf` | CES 2027 product information sheet (2 pages) |
+| `docs/Krishok_AI_CES2027_Product_Information_v6.pdf` | CES 2027 product information sheet, version 6 (2 pages) |
 | `EVIDENCE.md` | Evidence log: milestones, test plan, measured results and what is not yet verified |
 | `photos/` | Concept render, drawing, screenshots and logos |
 | `assets/` | Fonts and images used by the document room |
