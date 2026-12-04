@@ -78,6 +78,9 @@ h2{font-family:"Montserrat";font-weight:800;font-size:clamp(23px,3vw,30px);line-
 .fact b{display:block;font-family:"Montserrat";font-weight:800;font-size:22px;color:var(--green);line-height:1.1}
 .fact span{font-size:14.5px;color:#41544c}
 #team .fact b{font-size:18px;margin-bottom:4px}
+#team .facts{grid-template-columns:repeat(4,1fr)}
+@media(max-width:900px){#team .facts{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){#team .facts{grid-template-columns:1fr}}
 footer{margin-top:56px;background:#fff;border-top:1px solid var(--line)}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;padding-top:24px;padding-bottom:28px;font-size:14px;color:var(--muted)}
 footer img{height:32px;display:block}
@@ -221,10 +224,8 @@ footer img{height:32px;display:block}
         <div class="fact"><b>Mohammed Towhiduzzaman</b><span>Co-founder &amp; CTO. Leads hardware and the app</span></div>
         <div class="fact"><b>Sharif Ferdous Arko</b><span>Co-founder &amp; CFO. Investors, finance and online presence</span></div>
         <div class="fact"><b>Mohammed Soaibul Haque Chowdhury (Shoyeb)</b><span>Co-founder &amp; COO. Pilot operations: hubs, packing and delivery</span></div>
-        <div class="fact"><b>Kazi Riasat Alvee</b><span>Founding team. Online presence and content</span></div>
-        <div class="fact"><b>Nayeem</b><span>Founding team. Hardware: demo unit and test probes</span></div>
       </div>
-      <p class="note">Also in the founding team: Abir Chowdhury, M K Fahim Sahariar, Md Tasfique Noor, Zahid Hasan and Tonmoy. Manufacturing: working with FactoryNext (Ankon) on hardware, firmware, the app software and the custom KFP-3 probe (agreement in discussion).</p>
+      <p class="note">Founding team · team pool: Kazi Riasat Alvee (online presence and content), Nayeem (hardware: demo unit and test probes), RA Mamun (IT; helps build the probes), Abir Chowdhury, M K Fahim Sahariar, Md Tasfique Noor, Zahid Hasan and Tonmoy. Manufacturing: working with FactoryNext (Ankon) on hardware, firmware, the app software and the custom KFP-3 probe (agreement in discussion).</p>
     </div>
   </section>
 
