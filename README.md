@@ -12,6 +12,7 @@
 <p align="center">
   <a href="https://smabdullahfaraby.github.io/krishok-ai---birikkhi-agri-tech-/"><b>🌐 Document room</b></a> ·
   <a href="https://smabdullahfaraby.github.io/krishok-ai---birikkhi-agri-tech-/lab/"><b>🧪 Virtual Field Lab (live demo)</b></a> ·
+  <a href="https://smabdullahfaraby.github.io/krishok-ai---birikkhi-agri-tech-/story/"><b>📜 The story (scroll page)</b></a> ·
   <a href="https://smabdullahfaraby.github.io/krishok-ai---birikkhi-agri-tech-/#film"><b>🎬 90-second video</b></a> ·
   <a href="https://smabdullahfaraby.github.io/krishok-ai---birikkhi-agri-tech-/#probe-film"><b>🛰️ 3D probe film</b></a> ·
   <a href="docs/Krishok_AI_Project_Brief_v6.pdf"><b>📄 Project brief</b></a>

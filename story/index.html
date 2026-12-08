@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Krishok AI · The story: safe vegetables, ordered before harvest</title>
+  <meta name="description" content="Scroll through Krishok AI: how a family&#x27;s order reaches the farm, how the Safe-Harvest Lock keeps a field locked after a spray, how every lot will be screened at the hub, and how the QR code shows the field behind the box. Bangladesh Innovates at CES 2027." />
+  <meta property="og:title" content="Krishok AI · The story: safe vegetables, ordered before harvest" />
+  <meta property="og:description" content="Scroll through Krishok AI: how a family&#x27;s order reaches the farm, how the Safe-Harvest Lock keeps a field locked after a spray, how every lot will be screened at the hub, and how the QR code shows the field behind the box. Bangladesh Innovates at CES 2027." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&family=Barlow:wght@400;600;800&display=swap" />
+  <style>
+:root {
+  --sc-font-display: 'Montserrat', system-ui, sans-serif;
+  --sc-font-body: 'Barlow', system-ui, sans-serif;
+  --sc-display-weight: 800;
+  --sc-display-tracking: -0.02em;
+  --sc-ink: #ffffff;
+  --sc-ground: #021712;
+  --sc-muted: rgba(255,255,255,0.8);
+  --sc-accent: #006a4e;
+  --sc-accent-text: #ffd67a;
+  --sc-radius: 10px;
+  --sc-heading-size: clamp(2rem,min(5vw,6vh),4rem);
+  --sc-body-size: 1.125rem;
+  --sc-measure: 600px;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: auto; }
+body {
+  background: var(--sc-ground, #000);
+  color: var(--sc-ink, #fff);
+  font-family: var(--sc-font-body, system-ui, sans-serif);
+  overflow-x: hidden;
+}
+.skip-link { position: absolute; left: -9999px; top: 0; z-index: 100; padding: 0.75rem 1.25rem; background: var(--sc-ink, #fff); color: var(--sc-ground, #000); border-radius: 0 0 0.5rem 0; font-weight: 600; text-decoration: none; }
+.skip-link:focus { left: 0; }
+main:focus { outline: none; }
+a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:not([tabindex="-1"]):focus-visible { outline: 3px solid var(--sc-accent-text, #ede9fe); outline-offset: 3px; border-radius: 2px; }
+#scroll-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; }
+#scroll-container { position: relative; z-index: 1; pointer-events: none; }
+.scroll-section { pointer-events: none; }
+.section-sticky { pointer-events: none; }
+.section-content { pointer-events: auto; }
+.section-content.visible { opacity: 1 !important; transform: translateY(0) !important; }
+#scroll-hint {
+  position: fixed; bottom: 2rem; left: 50%; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+  color: rgba(255,255,255,0.4); font-size: 0.75rem; letter-spacing: 0.1em;
+  text-transform: uppercase; z-index: 20; transition: opacity 0.5s;
+}
+.sc-display { font-family: var(--sc-font-display, var(--sc-font-body, system-ui, sans-serif)); }
+#scroll-hint .arrow { width: 1px; height: 40px; background: linear-gradient(to bottom, transparent, rgba(255,255,255,0.4)); }
+#audio-mute {
+  position: fixed; top: 1rem; right: 1rem; z-index: 30;
+  background: rgba(0,0,0,0.5); border: 1px solid rgba(255,255,255,0.15);
+  color: #fff; border-radius: 50%; width: 2.75rem; height: 2.75rem;
+  cursor: pointer; font-size: 1rem; display: flex; align-items: center; justify-content: center;
+  transition: background 0.2s;
+}
+#audio-mute:hover { background: rgba(255,255,255,0.1); }
+@media (prefers-reduced-motion: reduce) {
+  .section-content { transition: none !important; }
+  #scroll-hint { display: none; }
+}
+
+.section-content[data-reveal] { opacity: 0; will-change: opacity, transform; }
+.section-content[data-reveal="rise"] { transform: translateY(32px); }
+.section-content[data-reveal="fade"] { transform: none; }
+.section-content[data-reveal="scale"] { transform: scale(0.94); }
+.section-content[data-reveal="mask"] { clip-path: inset(0 0 100% 0); transform: none; }
+.section-content[data-reveal="none"] { opacity: 1; transform: none; }
+.section-content[data-reveal].visible {
+  opacity: 1;
+  transform: none;
+  clip-path: inset(0 0 0 0);
+}
+.section-content[data-reveal="stagger"] > * {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.55s cubic-bezier(0.25,0.46,0.45,0.94), transform 0.55s cubic-bezier(0.25,0.46,0.45,0.94);
+}
+.section-content[data-reveal="stagger"].visible > * { opacity: 1; transform: none; }
+.section-content[data-reveal="stagger"].visible > *:nth-child(1) { transition-delay: 0ms; }
+.section-content[data-reveal="stagger"].visible > *:nth-child(2) { transition-delay: 90ms; }
+.section-content[data-reveal="stagger"].visible > *:nth-child(3) { transition-delay: 180ms; }
+.section-content[data-reveal="stagger"].visible > *:nth-child(4) { transition-delay: 270ms; }
+.section-content[data-reveal="stagger"].visible > *:nth-child(n+5) { transition-delay: 360ms; }
+
+.sc-statement {
+  font-size: calc(clamp(2.75rem, min(11vw, 13.2vh), 9rem) * var(--sc-fit, 1));
+  font-weight: var(--sc-display-weight, 800);
+  line-height: 0.92;
+  letter-spacing: var(--sc-display-tracking, -0.045em);
+  text-transform: var(--sc-display-case, none);
+  margin: 0;
+}
+
+.sc-visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.sc-signup input::placeholder { color: rgba(255,255,255,0.72); }
+@media (max-width: 480px) { .sc-signup button { flex: 1 1 100% !important; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .section-content[data-reveal],
+  .section-content[data-reveal="stagger"] > * {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+    transition: none !important;
+  }
+}
+
+  </style>
+  <style>
+.section-sticky{padding-top:clamp(4.25rem,9vh,6.5rem);box-sizing:border-box}
+  </style>
+<link rel="icon" href="../assets/img/krishok_ai_mark.png">
+<link rel="canonical" href="https://smabdullahfaraby.github.io/krishok-ai---birikkhi-agri-tech-/story/">
+<meta property="og:image" content="https://smabdullahfaraby.github.io/krishok-ai---birikkhi-agri-tech-/assets/img/og_card.jpg">
+<meta property="og:url" content="https://smabdullahfaraby.github.io/krishok-ai---birikkhi-agri-tech-/story/">
+<meta name="theme-color" content="#021712">
+<style>
+/* Bangla text uses Noto Sans Bengali: declared under the body family so the browser picks it for Bengali letters only */
+@font-face{font-family:"Barlow";font-weight:400;src:url("../assets/fonts/noto-sans-bengali-bengali-400-normal.woff2") format("woff2");font-display:swap;unicode-range:U+0964-0965,U+0980-09FE,U+200C-200D,U+25CC}
+:root{--ks-deep:#021712;--ks-panel:#06271f;--ks-card:#0b362c;--ks-line:rgba(255,255,255,.12);--ks-green:#006a4e;--ks-leaf:#9be07a;--ks-sun:#ffd67a;--ks-red:#f42a41;--ks-ink:#fff;--ks-muted:rgba(255,255,255,.78)}
+.ks-top{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;gap:1rem;padding:.6rem clamp(1rem,4vw,2.5rem);background:linear-gradient(180deg,rgba(2,23,18,.92),rgba(2,23,18,0));font-family:Barlow,system-ui,sans-serif}
+.ks-top .ks-logo{display:inline-flex;background:#fff;border-radius:10px;padding:5px 8px}
+.ks-top .ks-logo img{display:block;height:34px;width:auto}
+.ks-top nav{margin-left:auto;display:flex;gap:.25rem}
+.ks-top nav a{color:#fff;text-decoration:none;font-weight:600;font-size:15px;padding:.55rem .8rem;border-radius:8px;white-space:nowrap}
+.ks-top nav a:hover,.ks-top nav a:focus-visible{background:rgba(255,255,255,.12)}
+@media(max-width:600px){.ks-top nav .ks-hide-s{display:none}.ks-top .ks-logo img{height:28px}}
+
+.ks-after{position:relative;z-index:20;background:var(--ks-deep);color:var(--ks-ink);font-family:Barlow,system-ui,sans-serif;font-size:1.0625rem;line-height:1.6}
+.ks-after *{box-sizing:border-box}
+.ks-sec{padding:clamp(3.5rem,9vw,6.5rem) clamp(1.25rem,5vw,4rem);border-top:1px solid var(--ks-line)}
+.ks-sec.alt{background:var(--ks-panel)}
+.ks-wrap{max-width:1120px;margin:0 auto}
+.ks-eye{font-size:.8125rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ks-sun);margin:0 0 .6rem}
+.ks-h{font-family:Montserrat,system-ui,sans-serif;font-weight:800;letter-spacing:-.02em;line-height:1.08;font-size:clamp(1.75rem,4vw,2.75rem);margin:0 0 1rem;max-width:24ch}
+.ks-lead{color:var(--ks-muted);max-width:62ch;margin:0 0 2rem}
+.ks-note{color:var(--ks-muted);font-size:.875rem;margin:1.5rem 0 0;max-width:80ch}
+.ks-grid{display:grid;gap:1rem}
+.ks-g3{grid-template-columns:repeat(3,1fr)}.ks-g4{grid-template-columns:repeat(4,1fr)}.ks-g2{grid-template-columns:1fr 1.1fr;align-items:center;gap:clamp(1.5rem,4vw,3.5rem)}
+@media(max-width:900px){.ks-g4{grid-template-columns:1fr 1fr}.ks-g2{grid-template-columns:1fr}}
+@media(max-width:640px){.ks-g3{grid-template-columns:1fr 1fr}}
+@media(max-width:420px){.ks-g3,.ks-g4{grid-template-columns:1fr}}
+.ks-card{background:var(--ks-card);border:1px solid var(--ks-line);border-radius:14px;padding:1.25rem 1.25rem 1.1rem}
+.ks-stat b{display:block;font-family:Montserrat,system-ui,sans-serif;font-weight:800;font-size:clamp(1.75rem,3.4vw,2.4rem);line-height:1.1;color:#fff}
+.ks-stat span{display:block;color:var(--ks-muted);font-size:.95rem;margin-top:.25rem}
+.ks-stat i{display:inline-block;margin-top:.6rem;font-style:normal;font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ks-leaf)}
+/* the five field states */
+.ks-states{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:.75rem}
+@media(max-width:900px){.ks-states{grid-template-columns:1fr}}
+.ks-states li{background:var(--ks-card);border:1px solid var(--ks-line);border-radius:14px;padding:1rem 1rem 1.1rem;color:var(--ks-muted);font-size:.98rem}
+.ks-states b{display:inline-block;font-family:Montserrat,system-ui,sans-serif;font-weight:800;font-size:1rem;letter-spacing:.03em;padding:.3rem .65rem;border-radius:8px;margin-bottom:.6rem}
+.st-clear{background:#188b64;color:#fff}.st-hold{background:#f6b92b;color:#2a1d00}.st-locked{background:#f42a41;color:#fff}.st-ready{background:#9be07a;color:#0e2a21}.st-released{background:#f4f8f6;color:#006a4e}
+.ks-states .pick{display:block;margin-top:.5rem;font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.ks-states .yes{color:var(--ks-leaf)}.ks-states .no{color:#ff9aa6}
+/* sample pack record */
+.ks-record{background:#f4f8f6;color:#0e2a21;border-radius:16px;padding:1.4rem 1.5rem;max-width:460px;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.ks-record .tag{font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#4f625a}
+.ks-record h3{font-family:Montserrat,system-ui,sans-serif;font-weight:800;font-size:1.35rem;margin:.25rem 0 .9rem}
+.ks-record dl{display:grid;grid-template-columns:auto 1fr;gap:.45rem 1.25rem;margin:0}
+.ks-record dt{color:#4f625a;font-weight:600}
+.ks-record dd{margin:0;font-weight:600}
+.ks-record .pill{display:inline-block;margin-top:1rem;background:#188b64;color:#fff;font-weight:700;font-size:.85rem;letter-spacing:.06em;padding:.35rem .9rem;border-radius:99px}
+.ks-list{list-style:none;margin:0;padding:0;display:grid;gap:.65rem}
+.ks-list li{display:flex;gap:.75rem;align-items:flex-start;color:var(--ks-muted)}
+.ks-list li b{color:#fff}
+.ks-num{flex:none;display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--ks-green);color:#fff;font-weight:700;font-size:.9rem}
+.ks-fig{margin:0}
+.ks-fig img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--ks-line)}
+.ks-fig figcaption{color:var(--ks-muted);font-size:.875rem;margin-top:.6rem}
+.ks-badge{display:inline-block;min-width:84px;text-align:center;font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:.25rem .5rem;border-radius:6px;margin-right:.75rem;flex:none}
+.ks-done{background:#2e8b3e;color:#fff}.ks-build{background:#ffd67a;color:#21180a}.ks-sel{background:#0d5c52;color:#fff;border:1px solid #2aa58a}.ks-plan{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5)}.ks-not{background:#5a2330;color:#fff}
+.ks-status{list-style:none;margin:0;padding:0;display:grid;gap:.75rem}
+.ks-status li{display:flex;align-items:flex-start;color:var(--ks-muted)}
+.ks-status li b{color:#fff}
+.ks-logos{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;margin-top:1.75rem}
+.ks-logos span{display:inline-flex;background:#fff;border-radius:10px;padding:8px 12px}
+.ks-logos img{height:48px;width:auto;display:block}
+.ks-team .ks-card h3{font-family:Montserrat,system-ui,sans-serif;font-weight:800;font-size:1.1rem;margin:.15rem 0 .35rem;line-height:1.25}
+.ks-team .role{color:var(--ks-sun);font-size:.85rem;font-weight:700;letter-spacing:.04em}
+.ks-team p{color:var(--ks-muted);margin:0;font-size:.98rem}
+.ks-faq details{border-top:1px solid var(--ks-line)}
+.ks-faq details:last-child{border-bottom:1px solid var(--ks-line)}
+.ks-faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:1rem;min-height:56px;padding:.75rem 0;font-weight:600;font-size:1.1rem}
+.ks-faq summary::-webkit-details-marker{display:none}
+.ks-faq summary:after{content:"+";font-size:1.5rem;line-height:1;color:var(--ks-sun)}
+.ks-faq details[open] summary:after{content:"−"}
+.ks-faq p{margin:0 0 1rem;color:var(--ks-muted);max-width:70ch}
+.ks-cta{text-align:center}
+.ks-cta .ks-h,.ks-cta .ks-lead{margin-left:auto;margin-right:auto}
+.ks-btns{display:flex;flex-wrap:wrap;gap:.75rem;justify-content:center;margin:1.75rem 0 0}
+.ks-btns.left{justify-content:flex-start}
+.ks-btn{display:inline-flex;align-items:center;min-height:48px;padding:0 1.25rem;border-radius:10px;font-weight:700;text-decoration:none;color:#fff;border:1px solid rgba(255,255,255,.45)}
+.ks-btn.solid{background:var(--ks-green);border-color:var(--ks-green)}
+.ks-btn.gold{background:#f6b92b;border-color:#f6b92b;color:#0e2a21}
+.ks-btn:hover,.ks-btn:focus-visible{filter:brightness(1.15)}
+.ks-contact{margin-top:2rem;color:var(--ks-muted)}
+.ks-contact a{color:#fff}
+.ks-foot{padding:2.5rem clamp(1.25rem,5vw,4rem);border-top:1px solid var(--ks-line);color:var(--ks-muted);font-size:.875rem}
+.ks-foot a{color:#fff}
+.ks-foot p{margin:.35rem 0;max-width:90ch}
+.ks-after a:focus-visible,.ks-top a:focus-visible,.ks-faq summary:focus-visible{outline:3px solid var(--ks-sun);outline-offset:2px}
+/* each section's text shows only while it is pinned near the top, so it never slides over the drawing */
+.section-sticky{transition:opacity .35s ease}
+.section-sticky.ks-off{opacity:0}
+/* Show the first section on the very first screen instead of ScrollCraft's empty 100vh lead-in.
+   It moves up by one screen and grows by one screen, so every later section keeps its place
+   against the drawing. 1400px is section 1's scrollHeight in scrollcraft.json: keep them equal. */
+#scroll-container>.scroll-section:first-of-type{margin-top:-100vh;height:calc(1400px + 100vh)!important}
+@media (prefers-reduced-motion:reduce){.section-sticky{transition:none}}
+</style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+<header class="ks-top">
+  <a class="ks-logo" href="../" aria-label="Krishok AI home"><img src="../assets/img/krishok_ai_logo.png" alt="Krishok AI by Birikkhi" width="118" height="34"></a>
+  <nav aria-label="Story page">
+    <a href="../">← Krishok AI home</a>
+    <a class="ks-hide-s" href="../lab/">Field Lab</a>
+    <a href="#ks-contact">Contact</a>
+  </nav>
+</header>
+  <main id="main" tabindex="-1">
+    <div id="scroll-container" style="height:13200px;">
+      <div style="height:100vh;"></div>
+    <section class="scroll-section" style="height:1400px; position:relative; z-index:10;">
+      <div class="section-sticky" style="position:sticky; top:0; height:100vh; display:flex; align-items:flex-start; justify-content:center; overflow:hidden;">
+        <div class="section-content" data-reveal="mask" style="text-align:center; padding:2rem; max-width:800px; box-sizing:content-box; transition:opacity 0.6s cubic-bezier(0.25,0.46,0.45,0.94),transform 0.6s cubic-bezier(0.25,0.46,0.45,0.94),clip-path 0.7s cubic-bezier(0.25,0.46,0.45,0.94);">
+          <p class="eyebrow" style="font-size:0.875rem; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:var(--sc-accent-text, #ede9fe); margin-bottom:0.75rem;">Krishok AI · Bangladesh Innovates · CES 2027</p>
+          <h1 class="sc-display" style="font-size:calc(var(--sc-heading-size, clamp(2rem,min(5vw,6vh),4rem)) * var(--sc-fit, 1)); font-weight:var(--sc-display-weight, 900); line-height:1; letter-spacing:var(--sc-display-tracking, -0.03em); text-transform:var(--sc-display-case, none); color:var(--sc-ink, #ffffff); margin-bottom:1rem;">Safe vegetables, ordered before harvest.</h1>
+          <p style="font-size:var(--sc-body-size, 1.125rem); line-height:1.7; color:var(--sc-muted, rgba(255,255,255,0.72)); max-width:var(--sc-measure, 600px); margin:0 auto 1.5rem;">নিরাপদ সবজি, তোলার আগেই অর্ডার। A planned weekly vegetable box for families in Dhaka and Chattogram, by Birikkhi Agri Tech.</p>
+        </div>
+      </div>
+    </section>
+    <section class="scroll-section" style="height:1500px; position:relative; z-index:10;">
+      <div class="section-sticky" style="position:sticky; top:0; height:100vh; display:flex; align-items:flex-start; justify-content:flex-start; overflow:hidden;">
+        <div class="section-content" data-reveal="rise" style="text-align:left; padding:2rem clamp(2rem, 8vw, 8rem); max-width:620px; box-sizing:content-box; transition:opacity 0.6s cubic-bezier(0.25,0.46,0.45,0.94),transform 0.6s cubic-bezier(0.25,0.46,0.45,0.94),clip-path 0.7s cubic-bezier(0.25,0.46,0.45,0.94);">
+          <p class="eyebrow" style="font-size:0.875rem; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:var(--sc-accent-text, #ede9fe); margin-bottom:0.75rem;">The problem</p>
+          <h2 class="sc-display" style="font-size:calc(var(--sc-heading-size, clamp(2rem,min(5vw,6vh),4rem)) * var(--sc-fit, 1)); font-weight:var(--sc-display-weight, 900); line-height:1; letter-spacing:var(--sc-display-tracking, -0.03em); text-transform:var(--sc-display-case, none); color:var(--sc-ink, #ffffff); margin-bottom:1rem;">You cannot see a spray by looking.</h2>
+          <p style="font-size:var(--sc-body-size, 1.125rem); line-height:1.7; color:var(--sc-muted, rgba(255,255,255,0.72)); max-width:var(--sc-measure, 600px); margin:0 0 1.5rem;">29% of vegetable samples carried pesticide residue, and 73% of those were above safe limits (Toxicology Reports, 2023). Nobody records when a field was sprayed.</p>
+        </div>
+      </div>
+    </section>
+    <section class="scroll-section" style="height:1500px; position:relative; z-index:10;">
+      <div class="section-sticky" style="position:sticky; top:0; height:100vh; display:flex; align-items:flex-start; justify-content:flex-end; overflow:hidden;">
+        <div class="section-content" data-reveal="rise" style="text-align:left; padding:2rem clamp(2rem, 8vw, 8rem); max-width:620px; box-sizing:content-box; transition:opacity 0.6s cubic-bezier(0.25,0.46,0.45,0.94),transform 0.6s cubic-bezier(0.25,0.46,0.45,0.94),clip-path 0.7s cubic-bezier(0.25,0.46,0.45,0.94);">
+          <p class="eyebrow" style="font-size:0.875rem; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:var(--sc-accent-text, #ede9fe); margin-bottom:0.75rem;">Step 1 · Order before harvest</p>
+          <h2 class="sc-display" style="font-size:calc(var(--sc-heading-size, clamp(2rem,min(5vw,6vh),4rem)) * var(--sc-fit, 1)); font-weight:var(--sc-display-weight, 900); line-height:1; letter-spacing:var(--sc-display-tracking, -0.03em); text-transform:var(--sc-display-case, none); color:var(--sc-ink, #ffffff); margin-bottom:1rem;">Families order. Farmers pick only that.</h2>
+          <p style="font-size:var(--sc-body-size, 1.125rem); line-height:1.7; color:var(--sc-muted, rgba(255,255,255,0.72)); max-width:var(--sc-measure, 600px); margin:0 0 1.5rem;">Families order the night before. Farmers in Narsingdi, Sitakunda and Bhola pick only what was ordered, at a price agreed before the harvest.</p>
+        </div>
+      </div>
+    </section>
+    <section class="scroll-section" style="height:1500px; position:relative; z-index:10;">
+      <div class="section-sticky" style="position:sticky; top:0; height:100vh; display:flex; align-items:flex-start; justify-content:flex-start; overflow:hidden;">
+        <div class="section-content" data-reveal="rise" style="text-align:left; padding:2rem clamp(2rem, 8vw, 8rem); max-width:620px; box-sizing:content-box; transition:opacity 0.6s cubic-bezier(0.25,0.46,0.45,0.94),transform 0.6s cubic-bezier(0.25,0.46,0.45,0.94),clip-path 0.7s cubic-bezier(0.25,0.46,0.45,0.94);">
+          <p class="eyebrow" style="font-size:0.875rem; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:var(--sc-accent-text, #ede9fe); margin-bottom:0.75rem;">Safe-Harvest Lock · Layer 1 · Record</p>
+          <h2 class="sc-display" style="font-size:calc(var(--sc-heading-size, clamp(2rem,min(5vw,6vh),4rem)) * var(--sc-fit, 1)); font-weight:var(--sc-display-weight, 900); line-height:1; letter-spacing:var(--sc-display-tracking, -0.03em); text-transform:var(--sc-display-case, none); color:var(--sc-ink, #ffffff); margin-bottom:1rem;">Every spray locks the field.</h2>
+          <p style="font-size:var(--sc-body-size, 1.125rem); line-height:1.7; color:var(--sc-muted, rgba(255,255,255,0.72)); max-width:var(--sc-measure, 600px); margin:0 0 1.5rem;">The farmer logs each spray with a photo of the label. The field stays locked until that label&#x27;s waiting period has passed.</p>
+        </div>
+      </div>
+    </section>
+    <section class="scroll-section" style="height:1500px; position:relative; z-index:10;">
+      <div class="section-sticky" style="position:sticky; top:0; height:100vh; display:flex; align-items:flex-start; justify-content:flex-start; overflow:hidden;">
+        <div class="section-content" data-reveal="rise" style="text-align:left; padding:2rem clamp(2rem, 8vw, 8rem); max-width:620px; box-sizing:content-box; transition:opacity 0.6s cubic-bezier(0.25,0.46,0.45,0.94),transform 0.6s cubic-bezier(0.25,0.46,0.45,0.94),clip-path 0.7s cubic-bezier(0.25,0.46,0.45,0.94);">
+          <p class="eyebrow" style="font-size:0.875rem; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:var(--sc-accent-text, #ede9fe); margin-bottom:0.75rem;">Layer 2 · Flag</p>
+          <h2 class="sc-display" style="font-size:calc(var(--sc-heading-size, clamp(2rem,min(5vw,6vh),4rem)) * var(--sc-fit, 1)); font-weight:var(--sc-display-weight, 900); line-height:1; letter-spacing:var(--sc-display-tracking, -0.03em); text-transform:var(--sc-display-case, none); color:var(--sc-ink, #ffffff); margin-bottom:1rem;">A spray nobody logged puts the field on hold.</h2>
+          <p style="font-size:var(--sc-body-size, 1.125rem); line-height:1.7; color:var(--sc-muted, rgba(255,255,255,0.72)); max-width:var(--sc-measure, 600px); margin:0 0 1.5rem;">Sensors on the KFP-3 probe design flag a likely spray. The field cannot be picked until the agronomist checks it. Experimental until field-tested.</p>
+        </div>
+      </div>
+    </section>
+    <section class="scroll-section" style="height:1700px; position:relative; z-index:10;">
+      <div class="section-sticky" style="position:sticky; top:0; height:100vh; display:flex; align-items:flex-start; justify-content:flex-start; overflow:hidden;">
+        <div class="section-content" data-reveal="rise" style="text-align:left; padding:2rem clamp(2rem, 8vw, 8rem); max-width:620px; box-sizing:content-box; transition:opacity 0.6s cubic-bezier(0.25,0.46,0.45,0.94),transform 0.6s cubic-bezier(0.25,0.46,0.45,0.94),clip-path 0.7s cubic-bezier(0.25,0.46,0.45,0.94);">
+          <p class="eyebrow" style="font-size:0.875rem; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:var(--sc-accent-text, #ede9fe); margin-bottom:0.75rem;">Layer 3 · Verify</p>
+          <h2 class="sc-display" style="font-size:calc(var(--sc-heading-size, clamp(2rem,min(5vw,6vh),4rem)) * var(--sc-fit, 1)); font-weight:var(--sc-display-weight, 900); line-height:1; letter-spacing:var(--sc-display-tracking, -0.03em); text-transform:var(--sc-display-case, none); color:var(--sc-ink, #ffffff); margin-bottom:1rem;">Every lot is screened at the hub.</h2>
+          <p style="font-size:var(--sc-body-size, 1.125rem); line-height:1.7; color:var(--sc-muted, rgba(255,255,255,0.72)); max-width:var(--sc-measure, 600px); margin:0 0 1.5rem;">Only fields that are clear or ready go on the pick list. At the hub every lot will be screened before sale, with lab tests on a sample and on every positive. A lot that fails is not sold.</p>
+        </div>
+      </div>
+    </section>
+    <section class="scroll-section" style="height:1600px; position:relative; z-index:10;">
+      <div class="section-sticky" style="position:sticky; top:0; height:100vh; display:flex; align-items:flex-start; justify-content:flex-start; overflow:hidden;">
+        <div class="section-content" data-reveal="rise" style="text-align:left; padding:2rem clamp(2rem, 8vw, 8rem); max-width:620px; box-sizing:content-box; transition:opacity 0.6s cubic-bezier(0.25,0.46,0.45,0.94),transform 0.6s cubic-bezier(0.25,0.46,0.45,0.94),clip-path 0.7s cubic-bezier(0.25,0.46,0.45,0.94);">
+          <p class="eyebrow" style="font-size:0.875rem; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:var(--sc-accent-text, #ede9fe); margin-bottom:0.75rem;">To your door</p>
+          <h2 class="sc-display" style="font-size:calc(var(--sc-heading-size, clamp(2rem,min(5vw,6vh),4rem)) * var(--sc-fit, 1)); font-weight:var(--sc-display-weight, 900); line-height:1; letter-spacing:var(--sc-display-tracking, -0.03em); text-transform:var(--sc-display-case, none); color:var(--sc-ink, #ffffff); margin-bottom:1rem;">See the field behind your box.</h2>
+          <p style="font-size:var(--sc-body-size, 1.125rem); line-height:1.7; color:var(--sc-muted, rgba(255,255,255,0.72)); max-width:var(--sc-measure, 600px); margin:0 0 1.5rem;">Delivered the same morning, building by building. The QR code on every pack shows the field, its sprays, the lock dates and the hub result.</p>
+        </div>
+      </div>
+    </section>
+    <section class="scroll-section" style="height:1500px; position:relative; z-index:10;">
+      <div class="section-sticky" style="position:sticky; top:0; height:100vh; display:flex; align-items:flex-start; justify-content:center; overflow:hidden;">
+        <div class="section-content" data-reveal="fade" style="text-align:center; padding:2rem; max-width:800px; box-sizing:content-box; transition:opacity 0.6s cubic-bezier(0.25,0.46,0.45,0.94),transform 0.6s cubic-bezier(0.25,0.46,0.45,0.94),clip-path 0.7s cubic-bezier(0.25,0.46,0.45,0.94);">
+          <p class="eyebrow" style="font-size:0.875rem; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:var(--sc-accent-text, #ede9fe); margin-bottom:0.75rem;">The plan</p>
+          <h2 class="sc-display" style="font-size:calc(var(--sc-heading-size, clamp(2rem,min(5vw,6vh),4rem)) * var(--sc-fit, 1)); font-weight:var(--sc-display-weight, 900); line-height:1; letter-spacing:var(--sc-display-tracking, -0.03em); text-transform:var(--sc-display-case, none); color:var(--sc-ink, #ffffff); margin-bottom:1rem;">A paid pilot in 2027.</h2>
+          <p style="font-size:var(--sc-body-size, 1.125rem); line-height:1.7; color:var(--sc-muted, rgba(255,255,255,0.72)); max-width:var(--sc-measure, 600px); margin:0 auto 1.5rem;">30 to 40 families in Dhaka and Chattogram, and 6 to 9 farmers in Narsingdi, Sitakunda and Bhola. Sign-ups are not open yet.</p>
+        </div>
+      </div>
+    </section>
+    </div>
+    <canvas id="scroll-canvas" role="img" aria-label="Illustration of the planned Krishok AI service: a family in Dhaka orders at night, the order reaches a farm, a sprayed plot is locked and a plot with an unlogged spray is put on hold by the KFP-3 probe design, the packing hub screens every lot, and a van delivers a box whose QR code shows a sample record."></canvas>
+  <div class="ks-after">
+
+  <section class="ks-sec" aria-labelledby="ks-numbers">
+    <div class="ks-wrap">
+      <p class="ks-eye">Krishok AI in numbers</p>
+      <h2 class="ks-h" id="ks-numbers">What the pilot is designed to do.</h2>
+      <div class="ks-grid ks-g3">
+        <div class="ks-card ks-stat"><b>20</b><span>vegetables by season, 5 to 6 in each week's box</span><i>Plan</i></div>
+        <div class="ks-card ks-stat"><b>3</b><span>layers in the Safe-Harvest Lock: record, flag, verify</span><i>Design</i></div>
+        <div class="ks-card ks-stat"><b>100%</b><span>of lots screened at the hub before sale</span><i>Operating rule</i></div>
+        <div class="ks-card ks-stat"><b>≈ 6 h</b><span>from harvest to the family's door</span><i>Pilot target</i></div>
+        <div class="ks-card ks-stat"><b>+25%</b><span>for farmers over the local bazar price</span><i>Pilot target</i></div>
+        <div class="ks-card ks-stat"><b>7</b><span>field measurements on the KFP-3 probe</span><i>Design</i></div>
+      </div>
+      <p class="ks-note">Nothing has been measured on hardware or in a field yet. Each figure is marked as a plan, design, rule or target. Results will be added to the <a href="https://github.com/smabdullahfaraby/krishok-ai---birikkhi-agri-tech-/blob/main/EVIDENCE.md" style="color:#fff">evidence log</a> as the pilot runs.</p>
+    </div>
+  </section>
+
+  <section class="ks-sec alt" aria-labelledby="ks-lock">
+    <div class="ks-wrap">
+      <p class="ks-eye">The Safe-Harvest Lock</p>
+      <h2 class="ks-h" id="ks-lock">Every field is in one of five states.</h2>
+      <p class="ks-lead">No field sensor can measure residue on its own, so the lock works on records, flags and tests. A label's waiting period is the number of days it says to wait before picking.</p>
+      <ol class="ks-states">
+        <li><b class="st-clear">CLEAR</b><br>No spray inside a waiting period.<span class="pick yes">Can be picked</span></li>
+        <li><b class="st-hold">HOLD</b><br>A likely spray was flagged and nobody logged it. The agronomist checks.<span class="pick no">Cannot be picked</span></li>
+        <li><b class="st-locked">LOCKED</b><br>A spray was logged. The field counts down the label's waiting period.<span class="pick no">Cannot be picked</span></li>
+        <li><b class="st-ready">READY</b><br>The waiting period has passed.<span class="pick yes">Can be picked</span></li>
+        <li><b class="st-released">RELEASED</b><br>The lot passed the hub screen and can be packed.<span class="pick yes">Goes into boxes</span></li>
+      </ol>
+      <p class="ks-note">The probe records likely spray events; it does not test vegetables for residue. Testing happens at the hub: a screen on every lot, with lab tests on a sample and on every positive. Banned products are refused in the spray log.</p>
+    </div>
+  </section>
+
+  <section class="ks-sec" aria-labelledby="ks-pack">
+    <div class="ks-wrap ks-grid ks-g2">
+      <div>
+        <p class="ks-eye">Proof on the pack</p>
+        <h2 class="ks-h" id="ks-pack">Scan the QR code, see the field.</h2>
+        <p class="ks-lead">Every pack will carry a QR code that opens its lot record. Until real lots exist, this is a sample record from the Virtual Field Lab.</p>
+        <ul class="ks-list">
+          <li><span class="ks-num">1</span><span><b>The field</b> the lot came from, and its district.</span></li>
+          <li><span class="ks-num">2</span><span><b>Every spray</b> with the product and the date.</span></li>
+          <li><span class="ks-num">3</span><span><b>The lock dates</b>: when the field locked and when it opened.</span></li>
+          <li><span class="ks-num">4</span><span><b>The hub screen</b> result and any lab sample.</span></li>
+        </ul>
+        <div class="ks-btns left"><a class="ks-btn solid" href="../lab/">Try it in the Virtual Field Lab</a></div>
+      </div>
+      <div class="ks-record" role="img" aria-label="Sample lot record: tomato from Plot A in Narsingdi, spray logged with a label photo, locked for 7 days, hub screen passed, status released.">
+        <span class="tag">Sample record · not a real lot</span>
+        <h3>Tomato · Plot A</h3>
+        <dl>
+          <dt>Field</dt><dd>Plot A, Narsingdi</dd>
+          <dt>Spray</dt><dd>Logged, with a label photo</dd>
+          <dt>Locked</dt><dd>7 days (label waiting period)</dd>
+          <dt>Hub screen</dt><dd>Pass</dd>
+          <dt>Lab sample</dt><dd>Not selected this week</dd>
+        </dl>
+        <span class="pill">RELEASED</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="ks-sec alt" aria-labelledby="ks-probe">
+    <div class="ks-wrap ks-grid ks-g2">
+      <figure class="ks-fig">
+        <img src="../assets/img/hero_probe.jpg" alt="Illustration of the KFP-3 solar field probe among tomato plants, with sample status labels" width="840" height="842" loading="lazy">
+        <figcaption>KFP-3 field probe · design illustration with sample readings, not built yet.</figcaption>
+      </figure>
+      <div>
+        <p class="ks-eye">KFP-3 field probe · revision G</p>
+        <h2 class="ks-h" id="ks-probe">A solar probe in the field, designed by us.</h2>
+        <p class="ks-lead">A design today. A table-top demo unit is being built for CES 2027, then 3 solar test probes, one each in Narsingdi, Sitakunda and Bhola.</p>
+        <ul class="ks-list">
+          <li><span class="ks-num">1</span><span><b>Seven measurements</b>: soil moisture, temperature, EC and pH; air temperature and humidity; light.</span></li>
+          <li><span class="ks-num">2</span><span><b>AI camera</b>: 6 photos a day. The first models will check tomato and brinjal and answer "uncertain" when unsure.</span></li>
+          <li><span class="ks-num">3</span><span><b>Spray witness</b>: a gas sensor and a leaf-wetness sensor flag a likely spray. Experimental until field-tested.</span></li>
+          <li><span class="ks-num">4</span><span><b>Bangla voice alerts</b> for farmers, including those without a smartphone.</span></li>
+        </ul>
+        <div class="ks-btns left"><a class="ks-btn" href="../#how">Watch the 3D probe film</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ks-sec" aria-labelledby="ks-status">
+    <div class="ks-wrap">
+      <p class="ks-eye">Status · updated 8 December 2026</p>
+      <h2 class="ks-h" id="ks-status">Where Krishok AI is today.</h2>
+      <p class="ks-lead">Nothing is signed yet, no investment has arrived, and pilot sign-ups are not open.</p>
+      <ul class="ks-status">
+        <li><span class="ks-badge ks-done">Done</span><span><b>Probe design.</b> KFP-3 revision G, with the spray witness built in. Design only.</span></li>
+        <li><span class="ks-badge ks-done">Done</span><span><b>App prototype.</b> A clickable Krishok AI app with Bangla voice, on demo data.</span></li>
+        <li><span class="ks-badge ks-done">Done</span><span><b>Virtual Field Lab.</b> A browser simulator of a field, the lock and the hub check. All data is simulated.</span></li>
+        <li><span class="ks-badge ks-build">Building</span><span><b>CES demo unit.</b> A table-top unit for the CES 2027 stand.</span></li>
+        <li><span class="ks-badge ks-sel">Selected</span><span><b>CES 2027.</b> Bangladesh Innovates pavilion, Station 13.</span></li>
+        <li><span class="ks-badge ks-plan">Planned</span><span><b>Test probes.</b> 3 solar test probes, then 20 probes by about May 2027.</span></li>
+        <li><span class="ks-badge ks-plan">Planned</span><span><b>Paid pilot, 2027.</b> 30 to 40 families in Dhaka and Chattogram; 6 to 9 farmers in Narsingdi, Sitakunda and Bhola.</span></li>
+        <li><span class="ks-badge ks-plan">In process</span><span><b>Company.</b> Birikkhi Agri Tech is a registered proprietorship; the private limited company is in process.</span></li>
+        <li><span class="ks-badge ks-not">Not yet</span><span><b>Investment and sign-ups.</b> We are raising a first tranche. Sign-ups are not open.</span></li>
+      </ul>
+      <div class="ks-logos" aria-label="Programme logos">
+        <span><img src="../assets/img/partner_bsia.png" alt="Bangladesh Semiconductor Industry Association (BSIA)" loading="lazy"></span>
+        <span><img src="../assets/img/partner_silicon_river.png" alt="Silicon River" loading="lazy"></span>
+        <span><img src="../assets/img/partner_silicon_river_student.png" alt="Silicon River Student Branch" loading="lazy"></span>
+        <span><img src="../assets/img/partner_ces2027.png" alt="CES 2027" loading="lazy"></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="ks-sec alt ks-team" aria-labelledby="ks-team">
+    <div class="ks-wrap">
+      <p class="ks-eye">The team</p>
+      <h2 class="ks-h" id="ks-team">Engineers and builders, led by a founder who has manufactured and exported.</h2>
+      <p class="ks-lead">S.M. Abdullah built and ran an areca-leaf tableware factory in Bhola that exported from 2022 to 2025. Everyone except the founder works part time.</p>
+      <div class="ks-grid ks-g4">
+        <div class="ks-card"><span class="role">Founder &amp; CEO</span><h3>S.M. Abdullah</h3><p>Partnerships, farmers, investors and finance.</p></div>
+        <div class="ks-card"><span class="role">Co-founder &amp; CTO</span><h3>Mohammed Towhiduzzaman</h3><p>Leads hardware and the app.</p></div>
+        <div class="ks-card"><span class="role">Co-founder &amp; CFO</span><h3>Sharif Ferdous Arko</h3><p>Investors, finance and online presence.</p></div>
+        <div class="ks-card"><span class="role">Co-founder &amp; COO</span><h3>Mohammed Soaibul Haque Chowdhury (Shoyeb)</h3><p>Pilot operations: hubs, packing and delivery.</p></div>
+      </div>
+      <p class="ks-note"><b style="color:#fff">Founding team · team pool:</b> Kazi Riasat Alvee, Nayeem, RA Mamun, Abir Chowdhury, M K Fahim Sahariar, Md Tasfique Noor, Zahid Hasan and Tonmoy. <b style="color:#fff">Manufacturing:</b> working with FactoryNext (Ankon) on hardware, firmware and the app software; agreement in discussion.</p>
+    </div>
+  </section>
+
+  <section class="ks-sec" aria-labelledby="ks-faq">
+    <div class="ks-wrap">
+      <p class="ks-eye">Questions</p>
+      <h2 class="ks-h" id="ks-faq">What people ask first.</h2>
+      <div class="ks-faq">
+        <details><summary>Does Krishok AI mean no sprays were used?</summary><p>No. Farmers may still spray when a crop needs it. What changes is the record: every spray is logged, the field stays locked until the label's waiting period has passed, and every lot is screened before sale.</p></details>
+        <details><summary>Does the probe test vegetables for residue?</summary><p>No. The probe records conditions in the field and flags likely spray events. Testing happens at the packing hub.</p></details>
+        <details><summary>What happens to a lot that does not pass?</summary><p>It is not sold. A lot that screens positive is held and sent to a laboratory. Only lots that clear go into boxes.</p></details>
+        <details><summary>When can families order?</summary><p>Not yet. A paid pilot for families in Dhaka and Chattogram is planned for 2027, after the first investment tranche closes.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="ks-sec alt ks-cta" id="ks-contact" aria-labelledby="ks-cta">
+    <div class="ks-wrap">
+      <p class="ks-eye">Las Vegas · 6–9 January 2027 · Station 13</p>
+      <h2 class="ks-h" id="ks-cta">Meet us at CES 2027.</h2>
+      <p class="ks-lead">Find us at the Bangladesh Innovates pavilion, or write to us. Investors receive the deck, the probe blueprint and the budget after a short NDA.</p>
+      <div class="ks-btns">
+        <a class="ks-btn gold" href="../#contact">Request investor materials</a>
+        <a class="ks-btn solid" href="../lab/">Try the Virtual Field Lab</a>
+        <a class="ks-btn" href="../#film">Watch the 90-second film</a>
+      </div>
+      <p class="ks-contact"><a href="mailto:birikkhiagritech@gmail.com">birikkhiagritech@gmail.com</a> · S.M. Abdullah, Founder &amp; CEO · <a href="tel:+8801711939214">+880 1711 939 214</a></p>
+    </div>
+  </section>
+
+  <footer class="ks-foot">
+    <div class="ks-wrap">
+      <p><a href="../">← Back to the Krishok AI home page</a> · <a href="../#documents">Documents</a> · <a href="https://github.com/smabdullahfaraby/krishok-ai---birikkhi-agri-tech-/blob/main/EVIDENCE.md">Evidence log</a> · <a href="https://www.birikkhiagri.tech/">birikkhiagri.tech</a></p>
+      <p>The scroll animation is an illustration of the planned service. The KFP-3 probe is a design and is not built; the spray witness is experimental; the record shown on the phone is a sample. No pilot is running yet.</p>
+      <p>Residue figures: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10497734">Toxicology Reports, 2023</a>. Pilot figures are targets from the pilot plan.</p>
+      <p>© 2026 S.M. Abdullah / Birikkhi Agri Tech. Prepared with the help of AI tools. Updated 8 December 2026.</p>
+    </div>
+  </footer>
+
+  <script>
+  (function () {
+    var secs = [].slice.call(document.querySelectorAll('.scroll-section')).filter(function (s) { return s.querySelector('.section-sticky'); });
+    var queued = false;
+    function update() {
+      queued = false;
+      var vh = window.innerHeight;
+      secs.forEach(function (s) {
+        var r = s.getBoundingClientRect();
+        var on = r.top <= vh * 0.12 && r.bottom >= vh * 0.88;
+        s.querySelector('.section-sticky').classList.toggle('ks-off', !on);
+      });
+    }
+    function queue() { if (!queued) { queued = true; requestAnimationFrame(update); } }
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', queue);
+    update();
+  })();
+  </script>
+</div>
+</main>
+  <div id="scroll-hint" aria-hidden="true">
+    <span>Scroll</span>
+    <div class="arrow"></div>
+  </div>
+  <noscript>
+    <div style="position:relative; z-index:40; padding:2rem; text-align:center;">
+      This site animates a frame sequence as you scroll and needs JavaScript enabled.
+    </div>
+  </noscript>
+  <script>
+(function () {
+  var canvas = document.getElementById('scroll-canvas');
+  if (!canvas) return;
+  var ctx = canvas.getContext('2d');
+
+  var desktopCount = 180;
+  var mobileCount = 120;
+  var hasMobile = true;
+  var totalScrollHeight = 13200;
+  var framesDir = 'frames';
+  var framesMobileDir = 'frames-mobile';
+
+  var mq = window.matchMedia('(max-width: 767px)');
+  var isMobile = hasMobile && mq.matches;
+  var frameCount = isMobile ? mobileCount : desktopCount;
+  var desktopImages = new Array(desktopCount);
+  var mobileImages = hasMobile ? new Array(mobileCount) : null;
+  var currentFrame = 0;
+  var dpr = 1;
+
+  function getImages() {
+    return (isMobile && mobileImages) ? mobileImages : desktopImages;
+  }
+
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var cssW = window.innerWidth;
+    var cssH = window.innerHeight;
+    canvas.width = Math.max(1, Math.round(cssW * dpr));
+    canvas.height = Math.max(1, Math.round(cssH * dpr));
+    canvas.style.width = cssW + 'px';
+    canvas.style.height = cssH + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    drawFrame(currentFrame);
+  }
+
+  // Lighter frame loading (put in by finish.mjs in place of ScrollCraft's own).
+  // Frames load four at a time: first those next to the reader, then coarse to fine across
+  // the whole scroll. Until a frame arrives, the nearest loaded frame is shown.
+  var drawnIdx = -1;
+
+  function nearestLoaded(images, index) {
+    for (var d = 0; d < images.length; d++) {
+      if (images[index - d]) return index - d;
+      if (images[index + d]) return index + d;
+    }
+    return -1;
+  }
+
+  function drawFrame(index) {
+    var images = getImages();
+    var i = nearestLoaded(images, index);
+    if (i < 0) return;
+    var img = images[i];
+    drawnIdx = i;
+    var cssW = window.innerWidth;
+    var cssH = window.innerHeight;
+    var scale = Math.max(cssW / img.naturalWidth, cssH / img.naturalHeight);
+    var w = img.naturalWidth * scale;
+    var h = img.naturalHeight * scale;
+    ctx.clearRect(0, 0, cssW, cssH);
+    ctx.drawImage(img, (cssW - w) / 2, (cssH - h) / 2, w, h);
+  }
+
+  function framePath(dir, idx) {
+    var s = String(idx);
+    while (s.length < 4) s = '0' + s;
+    return dir + '/frame_' + s + '.jpg';
+  }
+
+  function preloadSet(count, dir, target) {
+    if (!count) return;
+    var state = new Array(count);
+    var order = [];
+    [24, 8, 4, 2, 1].forEach(function (step) {
+      for (var i = 0; i < count; i += step) order.push(i);
+    });
+    var pos = 0, active = 0, LIMIT = 4;
+
+    function next() {
+      var c = Math.max(0, Math.min(count - 1, currentFrame));
+      for (var d = 0; d <= 3; d++) {
+        if (c + d < count && !state[c + d]) return c + d;
+        if (c - d >= 0 && !state[c - d]) return c - d;
+      }
+      while (pos < order.length && state[order[pos]]) pos++;
+      return pos < order.length ? order[pos] : -1;
+    }
+
+    function done(idx, img) {
+      active--;
+      state[idx] = 2;
+      if (img) {
+        target[idx] = img;
+        if (target === getImages() && (drawnIdx < 0 || Math.abs(idx - currentFrame) < Math.abs(drawnIdx - currentFrame))) {
+          drawFrame(currentFrame);
+        }
+      }
+      pump();
+    }
+
+    function pump() {
+      while (active < LIMIT) {
+        var idx = next();
+        if (idx < 0) return;
+        state[idx] = 1;
+        active++;
+        (function (idx) {
+          var img = new Image();
+          img.onload = function () { done(idx, img.naturalWidth ? img : null); };
+          img.onerror = function () { done(idx, null); };
+          img.src = framePath(dir, idx);
+        })(idx);
+      }
+    }
+
+    pump();
+  }
+
+  var mobileLoaded = false;
+  var desktopLoaded = false;
+
+  function preload() {
+    if (hasMobile && isMobile) {
+      preloadSet(mobileCount, framesMobileDir, mobileImages);
+      mobileLoaded = true;
+    } else {
+      preloadSet(desktopCount, framesDir, desktopImages);
+      desktopLoaded = true;
+    }
+  }
+
+  var rafId = 0;
+
+  function onScroll() {
+    if (rafId) return;
+    rafId = window.requestAnimationFrame(function () {
+      rafId = 0;
+      var track = totalScrollHeight - window.innerHeight;
+      var progress = track > 0 ? window.scrollY / track : 0;
+      if (progress < 0) progress = 0;
+      if (progress > 1) progress = 1;
+      var last = frameCount - 1;
+      var index = last > 0 ? Math.round(progress * last) : 0;
+      if (index !== currentFrame) {
+        currentFrame = index;
+        drawFrame(index);
+      }
+      var hint = document.getElementById('scroll-hint');
+      if (hint) hint.style.opacity = window.scrollY > 80 ? '0' : '1';
+    });
+  }
+
+  if (hasMobile) {
+    mq.addEventListener('change', function (e) {
+      isMobile = e.matches;
+      frameCount = isMobile ? mobileCount : desktopCount;
+      if (isMobile && !mobileLoaded) {
+        preloadSet(mobileCount, framesMobileDir, mobileImages);
+        mobileLoaded = true;
+      }
+      if (!isMobile && !desktopLoaded) {
+        preloadSet(desktopCount, framesDir, desktopImages);
+        desktopLoaded = true;
+      }
+      currentFrame = -1;
+      onScroll();
+    });
+  }
+
+  var reveal = document.querySelectorAll('.section-content');
+  // A mask reveal starts clipped to nothing, and an observer never reports a zero-area
+  // target as intersecting, so watch its sticky wrapper instead.
+  function watched(el) {
+    return el.getAttribute('data-reveal') === 'mask' && el.parentElement ? el.parentElement : el;
+  }
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        Array.prototype.forEach.call(reveal, function (el) {
+          if (watched(el) === entry.target) el.classList.add('visible');
+        });
+      });
+    }, { threshold: 0.25 });
+    Array.prototype.forEach.call(reveal, function (el) { io.observe(watched(el)); });
+  } else {
+    Array.prototype.forEach.call(reveal, function (el) { el.classList.add('visible'); });
+  }
+
+  // A single word wider than its column runs past the box, and a mask reveal clips it
+  // there. Shrink that heading until it fits.
+  function fitHeadings() {
+    Array.prototype.forEach.call(document.querySelectorAll('.section-content h1, .section-content h2'), function (h) {
+      h.style.setProperty('--sc-fit', '1');
+      var over = h.clientWidth ? h.scrollWidth / h.clientWidth : 1;
+      if (over > 1.005) h.style.setProperty('--sc-fit', Math.max(0.5, 0.98 / over).toFixed(3));
+    });
+  }
+  var fitFrame = 0;
+  function scheduleFit() { cancelAnimationFrame(fitFrame); fitFrame = requestAnimationFrame(fitHeadings); }
+  scheduleFit();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(scheduleFit);
+  window.addEventListener('resize', scheduleFit);
+
+  if (false) {
+    var audio = new Audio('');
+    audio.loop = true;
+    audio.volume = 0.5;
+    var muted = true;
+    audio.muted = true;
+    var btn = document.getElementById('audio-mute');
+    function start() {
+      var p = audio.play();
+      if (p && typeof p.catch === 'function') p.catch(function () {});
+      window.removeEventListener('scroll', start);
+      window.removeEventListener('pointerdown', start);
+    }
+    window.addEventListener('scroll', start, { once: true, passive: true });
+    window.addEventListener('pointerdown', start, { once: true });
+    if (btn) {
+      btn.addEventListener('click', function () {
+        muted = !muted;
+        audio.muted = muted;
+        btn.textContent = muted ? '🔇' : '🔊';
+        btn.setAttribute('aria-label', muted ? 'Unmute background audio' : 'Mute background audio');
+        if (!muted) start();
+      });
+    }
+  }
+
+  window.addEventListener('resize', resize, { passive: true });
+  window.addEventListener('scroll', onScroll, { passive: true });
+  resize();
+  preload();
+  onScroll();
+})();
+
+  </script>
+</body>
+</html>
