@@ -125,6 +125,14 @@ h3{font-family:var(--head);font-weight:800;color:var(--ink)}
 .probe h3{font-size:21px;margin:4px 0 8px}
 .probe p{margin:0 0 12px;color:var(--muted);font-size:16px}
 
+/* farmer help */
+.farmer{margin-top:28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.farmer>div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.farmer .tag{display:block;margin-bottom:4px}
+.farmer h3{font-size:18px;margin:0 0 6px}
+.farmer p{margin:0;font-size:16px;color:var(--muted)}
+@media(max-width:900px){.farmer{grid-template-columns:1fr}}
+
 /* media */
 .film{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 6px 22px rgba(7,62,51,.06)}
 .film video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#06251a}
@@ -328,6 +336,19 @@ footer a{color:var(--green);font-weight:600;display:inline-flex;align-items:cent
           <a class="btn" href="video/Krishok_AI_KFP-3_probe_3D_RevG.mp4" download>Download the 3D film</a>
         </div>
       </div>
+
+      <div class="farmer">
+        <div>
+          <span class="tag">Planned · first field tests</span>
+          <h3>Alerts for the farmer</h3>
+          <p>The probe watches the field when the farmer cannot. It will send alerts in Bangla, by app or voice call: dry soil, heavy rain coming, or a spray that nobody logged.</p>
+        </div>
+        <div>
+          <span class="tag">Planned · after the field tests</span>
+          <h3>A watering switch</h3>
+          <p>A separate switch next to an electric pump or a pipe valve. When the soil is dry and no rain is forecast, it can water the field by itself, but only if the farmer turns on auto mode, and only for a set time. Every run goes into the field record.</p>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -343,6 +364,7 @@ footer a{color:var(--green);font-weight:600;display:inline-flex;align-items:cent
         <li><span class="badge b-done">Selected</span><b>CES 2027</b><span class="d">Bangladesh Innovates pavilion, presenting at Station 13.</span></li>
         <li><span class="badge b-plan">Planned</span><b>Test probes</b><span class="d">3 solar test probes, one each in Narsingdi, Sitakunda and Bhola, then 20 probes by about May 2027.</span></li>
         <li><span class="badge b-plan">Planned</span><b>Paid pilot, 2027</b><span class="d">A box drawn from 20 vegetables, grown in Narsingdi, Sitakunda and Bhola, for families in Dhaka and Chattogram.</span></li>
+        <li><span class="badge b-plan">Planned</span><b>Farmer alerts and watering switch</b><span class="d">Bangla alerts first. Then a separate switch that can water a dry field when the farmer turns on auto mode, tested on one plot before it is offered.</span></li>
         <li><span class="badge b-plan">In process</span><b>Company</b><span class="d">Birikkhi Agri Tech is a registered proprietorship; the private limited company is in process.</span></li>
         <li><span class="badge b-not">Not yet</span><b>Investment and sign-ups</b><span class="d">We are raising a first tranche. No investment has arrived, and pilot sign-ups are not open.</span></li>
       </ul>
@@ -468,6 +490,10 @@ footer a{color:var(--green);font-weight:600;display:inline-flex;align-items:cent
         <details>
           <summary>Which crops does the probe work on?</summary>
           <p>It is designed for vegetable plots first. Rice and other crops come later, each with its own settings and its own field tests. Rice, for example, needs a taller mast and a different way to tell dew from a spray.</p>
+        </details>
+        <details>
+          <summary>Can the probe water the field by itself?</summary>
+          <p>Not the probe itself: it runs on a small solar panel and cannot power a pump. We plan a separate watering switch next to the pump. It would work only with an electric pump or a pipe valve, only when the farmer turns on auto mode, and with a time limit. Diesel pumps and hand watering stay manual. It is not built yet.</p>
         </details>
         <details>
           <summary>What happens to a lot that does not pass?</summary>
