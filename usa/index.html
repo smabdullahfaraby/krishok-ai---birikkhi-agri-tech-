@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Krishok AI for US farms · Every spray on record</title>
+<meta name="description" content="Krishok AI is a solar field probe and app designed for US vegetable and fruit farms: a timed record of every spray, a field lock until the label's pre-harvest interval has passed, and flags for likely spray or drift events. First field tests in Bangladesh in 2027. CES 2027, Station 13.">
+<meta name="theme-color" content="#0a3161">
+<link rel="canonical" href="https://smabdullahfaraby.github.io/krishok-ai---birikkhi-agri-tech-/usa/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Krishok AI by Birikkhi Agri Tech">
+<meta property="og:title" content="Krishok AI for US farms · Every spray on record">
+<meta property="og:description" content="A solar field probe and app designed for US vegetable and fruit farms. Not built yet; first field tests in Bangladesh in 2027. Meet us at CES 2027, Station 13.">
+<meta property="og:url" content="https://smabdullahfaraby.github.io/krishok-ai---birikkhi-agri-tech-/usa/">
+<meta property="og:image" content="https://smabdullahfaraby.github.io/krishok-ai---birikkhi-agri-tech-/assets/img/og_card_usa.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Krishok AI for US farms: every spray on record. CES 2027, Station 13.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/krishok_ai_mark.png">
+<link rel="preload" href="../assets/fonts/montserrat-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Barlow";font-weight:400;src:url("../assets/fonts/barlow-latin-400-normal.woff2") format("woff2");font-display:swap}
+@font-face{font-family:"Barlow";font-weight:600;src:url("../assets/fonts/barlow-latin-600-normal.woff2") format("woff2");font-display:swap}
+@font-face{font-family:"Montserrat";font-weight:700;src:url("../assets/fonts/montserrat-latin-700-normal.woff2") format("woff2");font-display:swap}
+@font-face{font-family:"Montserrat";font-weight:800;src:url("../assets/fonts/montserrat-latin-800-normal.woff2") format("woff2");font-display:swap}
+@font-face{font-family:"Noto Sans Bengali";font-weight:400;src:url("../assets/fonts/noto-sans-bengali-bengali-400-normal.woff2") format("woff2");font-display:swap;unicode-range:U+0964-0965,U+0980-09FE,U+200C-200D,U+25CC}
+:root{--navy:#0a3161;--usred:#b31942;--deep:#073e33;--green:#006a4e;--leaf:#188b64;--sun:#f6b92b;--red:#f42a41;--ink:#0e2a21;--text:#1d2f28;--mist:#eef6f2;--line:#d6e4dc;--muted:#4f625a;--bg:#f7faf8;--on-deep:#d3e6de;--head:"Montserrat",system-ui,sans-serif}
+*{box-sizing:border-box}
+html{scroll-padding-top:84px}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Barlow",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-size:17px;line-height:1.55}
+::selection{background:var(--sun);color:var(--ink)}
+a{color:inherit;text-underline-offset:3px}
+p{text-wrap:pretty}
+h2,h3{text-wrap:balance}
+:focus-visible{outline:3px solid var(--leaf);outline-offset:3px;border-radius:4px}
+header.top :focus-visible,.hero :focus-visible,.panel.dark :focus-visible,.mbar :focus-visible{outline-color:var(--sun)}
+.skip{position:absolute;left:12px;top:-60px;z-index:50;background:var(--sun);color:var(--ink);font-family:"Barlow",system-ui,sans-serif;font-weight:600;font-size:14px;padding:10px 14px;border-radius:8px;text-decoration:none}
+.skip:focus{top:12px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+/* header */
+header.top{position:sticky;top:0;z-index:20;background:rgba(10,49,97,.97);backdrop-filter:saturate(1.4) blur(6px)}
+header.top:after{content:"";display:block;height:3px;background:linear-gradient(90deg,var(--usred) 0 50%,#fff 50% 53%,#8eaedb 53%)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
+header.top .home{display:flex;align-items:center;min-height:44px;padding:4px 0}
+header.top img{height:36px;width:auto;display:block}
+nav ul{display:flex;gap:4px;margin:0;padding:0;list-style:none}
+nav a{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border-radius:8px;font-family:"Barlow",system-ui,sans-serif;font-weight:600;font-size:15px;letter-spacing:.2px;text-decoration:none;color:#dce6f4;white-space:nowrap}
+nav a:hover{background:rgba(255,255,255,.1);color:#fff}
+nav a[aria-current="true"]{background:rgba(255,255,255,.1);color:#fff;box-shadow:inset 0 -2px 0 #5fd3a0}
+nav a.usa{gap:7px;background:#fff;color:var(--navy);font-family:var(--head);font-weight:800;letter-spacing:.6px;margin-right:6px}
+nav a.usa:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--usred)}
+nav a.usa:hover{background:#e8eef8;color:var(--navy)}
+
+/* hero */
+.hero{background:linear-gradient(118deg,#0a3161 0%,#0a2f57 30%,#073e33 72%,#0a4d3d 100%);color:#fff;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.9fr);gap:40px;align-items:center;padding-top:56px;padding-bottom:60px}
+h1{font-family:var(--head);font-weight:800;font-size:clamp(32px,4.6vw,54px);line-height:1.08;margin:0 0 10px;letter-spacing:-.5px}
+.bn{font-family:"Noto Sans Bengali","Barlow",sans-serif;font-size:21px;line-height:1.5;color:var(--sun);margin:0 0 18px}
+.hero .copy{max-width:58ch;color:var(--on-deep);font-size:18px;margin:0 0 14px}
+.stage{display:flex;gap:10px;align-items:baseline;max-width:58ch;margin:0 0 24px;font-size:15.5px;color:var(--on-deep)}
+.stage b{flex:none;font-family:var(--head);font-weight:800;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--ink);background:var(--sun);border-radius:5px;padding:3px 7px}
+.hero .btns{margin-bottom:18px}
+.hero .meta{margin:0;font-size:14.5px;color:#b7d1c7}
+.hero figure{margin:0;position:relative;justify-self:center;width:min(100%,420px)}
+.hero figure:before{content:"";position:absolute;width:78%;aspect-ratio:1;border-radius:50%;background:var(--red);left:-14%;top:9%;z-index:0}
+.hero figure img{position:relative;z-index:1;display:block;width:100%;height:auto;border-radius:18px;box-shadow:0 18px 40px rgba(0,0,0,.28)}
+.hero figcaption{position:relative;z-index:1;margin-top:10px;font-size:13.5px;color:#b7d1c7;text-align:center}
+
+/* buttons */
+.btns{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:"Barlow",system-ui,sans-serif;font-weight:600;font-size:15.5px;text-decoration:none;border-radius:10px;padding:11px 17px;border:1.5px solid var(--green);color:var(--green);background:#fff;min-height:46px;cursor:pointer;transition:background-color .15s,color .15s}
+.btn:hover{background:var(--mist)}
+.btn.solid{background:var(--green);color:#fff}
+.btn.solid:hover{background:#00553f}
+.btn.gold{background:var(--sun);border-color:var(--sun);color:var(--ink)}
+.btn.gold:hover{background:#eaa91a;border-color:#eaa91a}
+.btn.ghost{background:transparent;border-color:rgba(255,255,255,.55);color:#fff}
+.btn.ghost:hover{background:rgba(255,255,255,.1)}
+.btn svg{width:18px;height:18px;flex:none}
+.tlink{font-family:"Barlow",system-ui,sans-serif;font-weight:600;font-size:16px;color:#fff;display:inline-flex;align-items:center;min-height:46px;padding:0 4px}
+
+/* problem */
+.problem{background:#fff;border-bottom:1px solid var(--line)}
+.problem .wrap{padding-top:30px;padding-bottom:30px;display:flex;gap:28px;align-items:center}
+.problem .num{flex:none;font-family:var(--head);font-weight:800;font-size:clamp(44px,6vw,64px);line-height:1;color:var(--red);letter-spacing:-1px}
+.problem p{margin:0;max-width:60ch;font-size:18px}
+.problem small{display:block;margin-top:6px;font-size:14px;color:var(--muted)}
+
+/* sections */
+main section{padding:64px 0 8px}
+h2{font-family:var(--head);font-weight:800;font-size:clamp(25px,3.2vw,34px);line-height:1.15;color:var(--ink);margin:0 0 10px;letter-spacing:-.3px;max-width:26ch}
+h3{font-family:var(--head);font-weight:800;color:var(--ink)}
+.lead{color:var(--muted);max-width:62ch;margin:0 0 26px;font-size:17.5px}
+.note{font-size:15px;color:var(--muted);max-width:64ch;margin:16px 0 0}
+.tag{font-family:"Barlow",system-ui,sans-serif;font-weight:600;font-size:12px;letter-spacing:.9px;text-transform:uppercase;color:var(--muted)}
+
+/* lock */
+.lock{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:0;padding:0;list-style:none}
+.lock li{background:var(--mist);border:1px solid var(--line);border-radius:14px;padding:18px 18px 20px;font-size:16px}
+.lock li.mid{background:var(--deep);border-color:var(--deep);color:var(--on-deep)}
+.lock .step{display:block;font-family:"Barlow",system-ui,sans-serif;font-weight:600;font-size:12px;letter-spacing:.9px;text-transform:uppercase;color:var(--green)}
+.lock .mid .step{color:var(--sun)}
+.lock b{display:block;font-family:var(--head);font-weight:800;font-size:18px;color:var(--ink);margin:6px 0 6px}
+.lock .mid b{color:#fff}
+.lock .exp{display:inline-block;margin-top:10px;font-family:"Barlow",system-ui,sans-serif;font-weight:600;font-size:12px;color:var(--ink);background:var(--sun);border-radius:5px;padding:2px 7px}
+.probe{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;align-items:start;margin-top:40px}
+.probe h3{font-size:21px;margin:4px 0 8px}
+.probe p{margin:0 0 12px;color:var(--muted);font-size:16px}
+
+/* media */
+.film{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 6px 22px rgba(7,62,51,.06)}
+.film video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#06251a}
+.film .body{padding:14px 18px 18px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.film .body p{margin:0;color:var(--muted);font-size:15px;max-width:64ch}
+
+/* status */
+.status{margin:0;padding:0;list-style:none;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.status li{display:grid;grid-template-columns:112px minmax(0,220px) minmax(0,1fr);gap:18px;align-items:baseline;padding:15px 20px;border-top:1px solid var(--line)}
+.status li:first-child{border-top:0}
+.badge{justify-self:start;font-family:var(--head);font-weight:800;font-size:12px;letter-spacing:.6px;text-transform:uppercase;border-radius:6px;padding:4px 8px;line-height:1.2}
+.b-done{background:#dcefe6;color:#0b5a3f}
+.b-build{background:#fdedc4;color:#6b4a00}
+.b-plan{background:#e4ecf2;color:#2f4a5e}
+.b-not{background:#fde2e5;color:#9a1424}
+.status b{font-family:var(--head);font-weight:800;font-size:16px;color:var(--ink)}
+.status span.d{font-size:16px;color:#3b4f47}
+.programme{display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px;margin-top:22px;background:var(--mist);border:1px solid var(--line);border-radius:14px;padding:16px 20px}
+.programme p{margin:0 8px 0 0;font-size:15px;color:var(--muted);flex:1 1 220px}
+.programme img{height:60px;width:auto;display:block;border-radius:6px}
+
+/* documents */
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 6px 22px rgba(7,62,51,.05)}
+.card .thumb{display:block;aspect-ratio:4/3;background:var(--mist);overflow:hidden;border-bottom:1px solid var(--line)}
+.card .thumb img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+@media (prefers-reduced-motion:no-preference){.card .thumb img{transition:transform .35s cubic-bezier(.2,.7,.2,1)}.card:hover .thumb img{transform:scale(1.03)}}
+.card .body{padding:16px 16px 18px;display:flex;flex-direction:column;flex:1}
+.card h3{font-size:18px;margin:6px 0 6px}
+.card p{font-size:15.5px;color:#41544c;margin:0 0 16px;flex:1}
+.card .btn{font-size:15px;padding:9px 14px}
+
+/* team */
+.team{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:0;padding:0;list-style:none}
+.team li{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 16px 18px}
+.team .role{display:block;font-family:"Barlow",system-ui,sans-serif;font-weight:600;font-size:12px;letter-spacing:.8px;text-transform:uppercase;color:var(--green)}
+.team b{display:block;font-family:var(--head);font-weight:800;font-size:17px;line-height:1.25;color:var(--ink);margin:6px 0 6px}
+.team span.d{font-size:15px;color:#41544c}
+.more{margin-top:18px;display:grid;gap:10px}
+.more p{margin:0;font-size:15.5px;color:var(--muted);max-width:62ch}
+.more p b{font-family:"Barlow",system-ui,sans-serif;font-weight:600;color:var(--ink);font-size:14px}
+
+/* faq */
+.faq{max-width:820px}
+.faq details{border-top:1px solid var(--line)}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:56px;padding:12px 2px;font-family:"Barlow",system-ui,sans-serif;font-weight:600;font-size:18.5px;color:var(--ink)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"";flex:none;width:11px;height:11px;border-right:2.5px solid var(--green);border-bottom:2.5px solid var(--green);transform:rotate(45deg) translateY(-3px)}
+.faq details[open] summary:after{transform:rotate(225deg) translateY(-2px)}
+.faq details p{margin:0 0 16px;max-width:68ch;color:#3b4f47}
+
+/* contact */
+.request{display:grid;grid-template-columns:1.25fr 1fr;gap:20px;align-items:stretch;margin-top:20px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:26px}
+.panel h3{font-size:20px;margin:0 0 8px}
+.panel ul{margin:10px 0 18px;padding-left:20px}
+.panel li{margin:6px 0}
+.panel .small{font-size:15px;color:var(--muted);margin:14px 0 0}
+.copyrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px;font-size:15px;color:var(--muted)}
+.copyrow code{font-family:inherit;font-weight:600;color:var(--ink)}
+.copy-btn{font-family:"Barlow",system-ui,sans-serif;font-weight:600;font-size:13px;color:var(--green);background:#fff;border:1.5px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px;cursor:pointer}
+.copy-btn:hover{border-color:var(--green)}
+.panel.dark{background:var(--deep);color:var(--on-deep);border-color:var(--deep)}
+.panel.dark h3{color:#fff}
+.panel.dark ul.clist{list-style:none;margin:12px 0 0;padding:0}
+.clist li{margin:0}
+.clist a{display:flex;align-items:center;gap:10px;min-height:48px;padding:4px 0;color:#fff;font-weight:600;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.14)}
+.clist li:last-child a{border-bottom:0}
+.clist a:hover span{text-decoration:underline}
+.clist svg{width:18px;height:18px;flex:none;color:var(--sun)}
+
+footer{margin-top:64px;background:#fff;border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 24px;padding-top:22px;padding-bottom:26px;font-size:14.5px;color:var(--muted)}
+footer img{height:30px;width:auto;display:block}
+footer .links{display:flex;flex-wrap:wrap;gap:6px 18px}
+footer a{color:var(--green);font-weight:600;display:inline-flex;align-items:center;min-height:44px}
+
+/* mobile bar */
+.mbar{display:none}
+
+@media(max-width:1000px){.cards{grid-template-columns:1fr 1fr}.team{grid-template-columns:1fr 1fr}}
+@media(max-width:900px){
+  .hero .wrap{grid-template-columns:1fr;gap:28px}
+  .hero figure{width:min(100%,360px)}
+  .request{grid-template-columns:1fr}
+  .lock{grid-template-columns:1fr}
+  .probe{grid-template-columns:1fr}
+  .status li{grid-template-columns:100px minmax(0,1fr);gap:4px 14px}
+  .status span.d{grid-column:2}
+}
+@media(max-width:760px){
+  header.top .wrap{flex-direction:column;align-items:stretch;gap:0;min-height:0;padding:0}
+  header.top .home{padding:8px 16px 2px;align-self:flex-start}
+  header.top img{height:30px}
+  nav{overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
+  nav::-webkit-scrollbar{display:none}
+  nav ul{padding:2px 44px 6px 12px;width:max-content}
+  nav a{min-height:44px}
+  html{scroll-padding-top:112px}
+}
+@media(max-width:600px){
+  body{font-size:16.5px;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+  .wrap{padding:0 16px}
+  .hero .wrap{padding-top:34px;padding-bottom:40px}
+  .bn{font-size:19px}
+  .hero .btns .btn{flex:1 1 100%}
+  .problem .wrap{flex-direction:column;align-items:flex-start;gap:8px}
+  main section{padding-top:48px}
+  .cards,.team{grid-template-columns:1fr}
+  .status li{grid-template-columns:1fr;gap:6px;padding:14px 16px}
+  .status span.d{grid-column:1}
+  .programme img{height:50px}
+  .panel{padding:20px}
+  .mbar{display:flex;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--deep);box-shadow:0 -6px 20px rgba(0,0,0,.18)}
+  .mbar .btn{flex:1;min-height:48px}
+  .mbar.hide{transform:translateY(110%)}
+}
+@media(max-width:600px) and (prefers-reduced-motion:no-preference){.mbar{transition:transform .25s cubic-bezier(.2,.7,.2,1)}}
+
+/* ---- USA page palette: navy, white, red ---- */
+:root{--deep:#0a3161;--green:#0a3161;--leaf:#2c5ea8;--red:#b31942;--mist:#eef3fa;--line:#d6dfec;--ink:#0b1f3a;--text:#1c2a3d;--muted:#4d5b6e;--bg:#f7f9fc;--on-deep:#d6e2f2}
+.hero{background:linear-gradient(160deg,#0a3161 0%,#082a54 60%,#0d3a72 100%)}
+.hero .meta,.hero figcaption{color:#b9c9e0}
+.hero .eyebrow{display:inline-flex;align-items:center;gap:8px;margin:0 0 14px;font-family:"Barlow",system-ui,sans-serif;font-weight:600;font-size:13px;letter-spacing:1px;text-transform:uppercase;color:#fff;background:rgba(255,255,255,.1);border-radius:999px;padding:6px 12px}
+.hero .eyebrow:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--red)}
+.hero .name{margin:0 0 18px;font-size:15.5px;color:#d6e2f2}
+.hero .name b{color:#fff}
+.stage b,.lock .exp{background:var(--red);color:#fff}
+.lock .mid .step{color:#ffb3c0}
+.btn.solid:hover{background:#072548}
+.btn.gold{background:var(--red);border-color:var(--red);color:#fff}
+.btn.gold:hover{background:#951434;border-color:#951434}
+.film video{background:#06172e}
+.status span.d,.faq details p{color:#34445a}
+.card p,.team span.d{color:#3c4b60}
+.hero h1{font-size:clamp(30px,3.9vw,48px);max-width:17ch}
+.clist svg{color:#f3a5b5}
+nav a.usa[aria-current="page"]{box-shadow:inset 0 -2px 0 var(--red)}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:0 0 26px;padding:0;list-style:none}
+.stats li{background:#fff;border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:14px;padding:16px 16px 18px}
+.stats li:nth-child(2n){border-top-color:var(--red)}
+.stats b{display:block;font-family:var(--head);font-weight:800;font-size:clamp(26px,3vw,34px);line-height:1.05;color:var(--ink);letter-spacing:-.5px}
+.stats span{display:block;margin-top:6px;font-size:15.5px;color:#3c4b60}
+.src{font-size:13.5px;color:var(--muted);max-width:90ch;margin:-12px 0 24px}
+.src a{color:var(--muted)}
+.callout{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:center;background:var(--navy);color:var(--on-deep);border-radius:16px;padding:28px;box-shadow:inset 0 -5px 0 var(--red)}
+.callout h3{color:#fff;font-size:22px;margin:0 0 8px}
+.callout p{margin:0 0 8px}
+.callout ul{margin:6px 0 0;padding-left:20px}
+.callout .btns{justify-content:flex-start}
+.callout :focus-visible{outline-color:#fff}
+.bdbox{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:center;background:#fff;border:1px solid var(--line);border-left:6px solid #006a4e;border-radius:14px;padding:24px 26px}
+.bdbox .tagline{font-family:var(--head);font-weight:800;font-size:20px;color:#073e33;margin:0}
+.bdbox .bn{color:#006a4e;font-size:19px;margin:2px 0 10px}
+.bdbox p{margin:0 0 10px}
+.bdbox .btn{border-color:#006a4e;color:#006a4e}
+.bdbox .btn.solid{background:#006a4e;color:#fff}
+.bdbox .btn.solid:hover{background:#00553f}
+.teamline{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 22px;max-width:880px}
+.teamline p{margin:0 0 10px}
+@media(max-width:1000px){.stats{grid-template-columns:1fr 1fr}}
+@media(max-width:900px){.callout,.bdbox{grid-template-columns:1fr}}
+@media(max-width:600px){.stats{grid-template-columns:1fr}.callout,.bdbox{padding:20px}}
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="home" href="../" aria-label="Krishok AI home page"><img src="../assets/img/krishok_ai_logo_dark.png" alt="Krishok AI by Birikkhi" width="125" height="36"></a>
+    <nav aria-label="Sections">
+      <ul>
+        <li><a class="usa" href="./" aria-current="page">USA</a></li>
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#status">Status</a></li>
+        <li><a href="#field-tests">Field tests</a></li>
+        <li><a href="#faq">Questions</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="../">Bangladesh pilot</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">For US vegetable and fruit farms</p>
+      <h1>Every spray on record. No harvest before the wait is over.</h1>
+      <p class="copy">Krishok AI is a solar field probe and app for vegetable and fruit farms. It keeps a timed record of every spray, locks the field until the label's waiting period has passed, and flags likely spray or drift events that nobody logged (experimental).</p>
+      <p class="name"><b>Krishok</b> means <i>farmer</i> in Bangla. Krishok AI is AI for the farmer.</p>
+      <p class="stage"><b>Status</b><span>Designed for US farms; first field tests in Bangladesh in 2027. The probe is a design and is not built yet. Nothing is running in the US yet.</span></p>
+      <div class="btns">
+        <a class="btn gold" href="#probe"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/></svg>Watch the 3D probe film</a>
+        <a class="btn ghost" href="#field-tests">Run field tests with us</a>
+        <a class="tlink" href="#contact">Meet us at CES, Station 13 →</a>
+      </div>
+      <p class="meta">Bangladesh Innovates pavilion · CES 2027 · Las Vegas, 6–9 January 2027 · Station 13</p>
+    </div>
+    <figure>
+      <img src="../assets/img/hero_probe.jpg" alt="Illustration of the KFP-3 solar field probe standing among tomato plants, with sample status labels" width="840" height="842">
+      <figcaption>KFP-3 field probe · design illustration with sample readings, not built yet</figcaption>
+    </figure>
+  </div>
+</div>
+
+<div class="problem">
+  <div class="wrap">
+    <div class="num" aria-hidden="true">2,708</div>
+    <p><strong>In 2017 alone, US states investigated 2,708 official complaints of dicamba drift damage, and about 3.6 million acres of soybeans were estimated injured.</strong> EPA estimates that only about 1 in 25 drift incidents is ever reported. When drift hits, most farms have no record of what happened in the field, or when.<small>Sources: University of Missouri Extension, 2017; US EPA, 2021 growing-season summary.</small></p>
+  </div>
+</div>
+
+<main id="main">
+  <section id="how">
+    <div class="wrap">
+      <h2>Three steps: record, flag, share.</h2>
+      <p class="lead">How Krishok AI is designed to work on a US farm. Two terms, in plain words: the <strong>pre-harvest interval (PHI)</strong> is the number of days the label says to wait between the last spray and picking. The <strong>restricted-entry interval (REI)</strong> is the number of hours after a spray before workers may go back into the field.</p>
+      <ol class="lock">
+        <li><span class="step">Step 1 · Record</span><b>Spray log</b>The farmer logs each spray with a photo of the label. The app keeps the field locked until the label's PHI has passed, and shows when the REI ends.</li>
+        <li class="mid"><span class="step">Step 2 · Flag</span><b>Spray and drift witness</b>Sensors on the field probe flag a likely spray or drift event that nobody logged, with the time and the weather at that moment. The field goes on hold until someone checks it.<br><span class="exp">Experimental until field-tested</span></li>
+        <li><span class="step">Step 3 · Share</span><b>Field record</b>A buyer, a market or an insurer scans a QR code and sees the field's record: the sprays, the waiting periods and any flags.</li>
+      </ol>
+      <p class="note"><strong>What is different:</strong> a record kept by the field itself, not only by what someone types in. The probe records likely spray events; it does not test crops for residue, and it does not replace your own records or the label.</p>
+
+      <div class="probe" id="probe">
+        <div class="film">
+          <video controls playsinline preload="none" poster="../assets/img/video_poster_3d_revG.jpg" aria-label="KFP-3 probe 3D film, 36 seconds">
+            <source src="../video/Krishok_AI_KFP-3_probe_3D_RevG.mp4" type="video/mp4">
+            Your browser cannot play this video. <a href="../video/Krishok_AI_KFP-3_probe_3D_RevG.mp4">Download it</a> instead.
+          </video>
+        </div>
+        <div>
+          <span class="tag">3D film · 36 s · 5 MB</span>
+          <h3>The KFP-3 field probe, part by part.</h3>
+          <p>KFP-3 is our solar field probe design (revision G). The film opens it up: camera head, solar wings, air sensors, electronics, battery, spray witness and soil sensor. Then a buyer scans a pack to see the field's record.</p>
+          <p>A 3D design render. The probe is not built yet, and the phone shows a sample record.</p>
+          <a class="btn" href="../video/Krishok_AI_KFP-3_probe_3D_RevG.mp4" download>Download the 3D film</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="status">
+    <div class="wrap">
+      <h2>Where Krishok AI is today.</h2>
+      <p class="lead">Updated 10 December 2026. Nothing is signed yet, and nothing is running in the US yet.</p>
+      <ul class="status">
+        <li><span class="badge b-done">Done</span><b>Probe design</b><span class="d">KFP-3 revision G, with the spray witness built in. Design only.</span></li>
+        <li><span class="badge b-done">Done</span><b>App prototype</b><span class="d">A clickable app prototype with demo data, built first for farmers and families in Bangladesh.</span></li>
+        <li><span class="badge b-done">Done</span><b>Virtual Field Lab</b><span class="d">A browser simulator of a field, the lock and the buyer's record. All data is simulated.</span></li>
+        <li><span class="badge b-build">Building</span><b>CES demo unit</b><span class="d">A table-top demo unit for the CES 2027 stand.</span></li>
+        <li><span class="badge b-done">Selected</span><b>CES 2027</b><span class="d">Bangladesh Innovates pavilion, presenting at Station 13.</span></li>
+        <li><span class="badge b-plan">Planned</span><b>Field tests in Bangladesh, 2027</b><span class="d">3 solar test probes in three districts, then 20 probes by about May 2027.</span></li>
+        <li><span class="badge b-plan">Looking</span><b>Field tests in the US</b><span class="d">After the Bangladesh tests. We are looking for US farms and partners; no date is set yet.</span></li>
+        <li><span class="badge b-not">Not yet</span><b>Investment</b><span class="d">We are raising a first tranche. No investment has arrived.</span></li>
+      </ul>
+      <div class="programme">
+        <p>Selected for Bangladesh Innovates at CES 2027. Programme logos:</p>
+        <img src="../assets/img/partner_bsia.png" alt="Bangladesh Semiconductor Industry Association (BSIA)" width="122" height="60" loading="lazy">
+        <img src="../assets/img/partner_silicon_river.png" alt="Silicon River" width="51" height="60" loading="lazy">
+        <img src="../assets/img/partner_silicon_river_student.png" alt="Silicon River Student Branch" width="69" height="60" loading="lazy">
+        <img src="../assets/img/partner_ces2027.png" alt="CES 2027" width="77" height="60" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <section id="field-tests">
+    <div class="wrap">
+      <h2>Rural America grows a lot of vegetables and fruit.</h2>
+      <p class="lead">Many of these farms are small family businesses that keep their own spray records.</p>
+      <ul class="stats">
+        <li><b>69,452</b><span>US farms growing vegetables for sale, on 4.3 million acres</span></li>
+        <li><b>110,821</b><span>US farms growing fruit, tree nuts and berries, on 6.6 million acres</span></li>
+        <li><b>About 88%</b><span>of US farms are small family farms</span></li>
+        <li><b>116,617</b><span>US farms sell food directly to consumers</span></li>
+      </ul>
+      <p class="src">Sources: <a href="https://data-origin.nass.usda.gov/Publications/Highlights/2024/Census22_HL_Vegetable.pdf">USDA Census of Agriculture 2022, vegetables</a>; <a href="https://data-origin.nass.usda.gov/Publications/Highlights/2024/Census22_HL_FruitNutBerry.pdf">fruit, tree nuts and berries</a>; <a href="https://ers.usda.gov/sites/default/files/_laserfiche/publications/108074/EIB-263.pdf">USDA ERS, America's Farms and Ranches at a Glance, 2023</a>; <a href="https://data.nass.usda.gov/Newsroom/2024/02-13-2024.php">USDA NASS, February 2024</a>. All figures are for 2022.</p>
+      <div class="callout">
+        <div>
+          <h3>Grow vegetables or fruit in the US? Test it with us.</h3>
+          <p>We are looking for partners to run field tests with us, after our Bangladesh tests:</p>
+          <ul>
+            <li>US vegetable and fruit farms</li>
+            <li>Extension services</li>
+            <li>Universities</li>
+          </ul>
+          <p style="margin-top:10px">No date is set yet. We will tell you plainly what the probe can and cannot do.</p>
+        </div>
+        <div class="btns">
+          <a class="btn gold" href="mailto:birikkhiagritech@gmail.com?cc=smabdullahfaraby@gmail.com&amp;subject=US%20field%20tests%3A%20Krishok%20AI&amp;body=Hello%2C%0A%0AI%20am%20interested%20in%20US%20field%20tests%20of%20Krishok%20AI.%0A%0AName%3A%0AFarm%20or%20organisation%3A%0AState%3A%0ACrops%3A%0A%0AThank%20you.">Email us about field tests</a>
+          <a class="btn ghost" href="#contact">Talk to us at CES, Station 13</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="bangladesh">
+    <div class="wrap">
+      <h2>Bangladesh, our first test field.</h2>
+      <div class="bdbox">
+        <div>
+          <p class="tagline">Safe vegetables, ordered before harvest.</p>
+          <p class="bn" lang="bn">নিরাপদ সবজি, তোলার আগেই অর্ডার।</p>
+          <p>Krishok AI started in Bangladesh. The first pilot is a safe vegetable box for families in Dhaka and Chattogram, grown by farmers in Narsingdi, Sitakunda and Bhola. There, every lot is also screened at a packing hub before sale.</p>
+        </div>
+        <div class="btns">
+          <a class="btn solid" href="../">See the Bangladesh pilot</a>
+          <a class="btn" href="../story/">Read the story</a>
+          <a class="btn" href="../#film">Watch the 90-second film</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="team">
+    <div class="wrap">
+      <h2>The team.</h2>
+      <div class="teamline">
+        <p>Founded by <strong>S.M. Abdullah</strong> (Founder &amp; CEO) with co-founders <strong>Mohammed Towhiduzzaman</strong> (CTO), <strong>Sharif Ferdous Arko</strong> (CFO) and <strong>Mohammed Soaibul Haque Chowdhury (Shoyeb)</strong> (COO). We are working with FactoryNext (Ankon) on manufacturing (agreement in discussion).</p>
+        <a class="btn" href="../#team">Full team →</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <h2>Questions from US farmers and buyers.</h2>
+      <div class="faq">
+        <details>
+          <summary>Is this available in the US?</summary>
+          <p>Not yet. We test first in Bangladesh in 2027, then look for US farms to test with.</p>
+        </details>
+        <details>
+          <summary>Does it replace my spray records?</summary>
+          <p>No. It is designed to help keep them. You remain responsible for your records and for following the label.</p>
+        </details>
+        <details>
+          <summary>Does the probe test crops for residue?</summary>
+          <p>No. The probe records conditions in the field and flags likely spray or drift events. It does not measure residue on crops.</p>
+        </details>
+        <details>
+          <summary>Can it prove where drift came from?</summary>
+          <p>No. It records the time, the weather and the signals at the probe. That gives you a record to show, not proof of where the drift came from.</p>
+        </details>
+        <details>
+          <summary>Is the probe built?</summary>
+          <p>Not yet. KFP-3 revision G is a design. A table-top demo unit is being built for CES 2027, then 3 solar test probes for the first field tests.</p>
+        </details>
+        <details>
+          <summary>How do investors get the deck?</summary>
+          <p>Email us. We send a one-page NDA; once it is signed, we share the investor deck, the probe blueprint, the technical specification and the budget.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <h2>Talk to us.</h2>
+      <div class="request">
+        <div class="panel">
+          <h3>Meet us at CES 2027</h3>
+          <p>Bangladesh Innovates pavilion, Station 13. Las Vegas, 6–9 January 2027.</p>
+          <ul>
+            <li>US farms, extension services and universities: ask about field tests</li>
+            <li>Investors: the deck and the probe blueprint are shared under a short NDA</li>
+          </ul>
+          <div class="btns"><a class="btn solid" href="mailto:birikkhiagritech@gmail.com?cc=smabdullahfaraby@gmail.com&amp;subject=Krishok%20AI%20for%20US%20farms&amp;body=Hello%2C%0A%0AName%3A%0AOrganisation%3A%0AWhat%20I%20would%20like%20to%20talk%20about%3A%0A%0AThank%20you.">Email us</a></div>
+          <div class="copyrow">No mail app? Write to <code id="addr">birikkhiagritech@gmail.com</code> <button class="copy-btn" type="button" data-copy="birikkhiagritech@gmail.com">Copy address</button><span class="copied" role="status" aria-live="polite"></span></div>
+        </div>
+        <div class="panel dark">
+          <h3>Contact</h3>
+          <p>S.M. Abdullah<br>Founder &amp; CEO, Birikkhi Agri Tech</p>
+          <ul class="clist">
+            <li><a href="mailto:birikkhiagritech@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M3 6h18v12H3zM3 7l9 6 9-6"/></svg><span>birikkhiagritech@gmail.com</span></a></li>
+            <li><a href="mailto:smabdullahfaraby@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M3 6h18v12H3zM3 7l9 6 9-6"/></svg><span>smabdullahfaraby@gmail.com</span></a></li>
+            <li><a href="tel:+8801711939214"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span>+880 1711 939 214</span></a></li>
+            <li><a href="tel:+8801676916533"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span>+880 1676 916 533</span></a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="../assets/img/birikkhi_agri_tech_logo.png" alt="Birikkhi Agri Tech" width="107" height="30">
+    <div class="links"><a href="../">Bangladesh pilot</a><a href="https://www.birikkhiagri.tech/">Main website: birikkhiagri.tech</a><span>Updated 10 December 2026</span></div>
+    <span>© 2026 S.M. Abdullah / Birikkhi Agri Tech. Prepared with the help of AI tools.</span>
+  </div>
+</footer>
+
+<div class="mbar" id="mbar">
+  <a class="btn gold" href="#field-tests">Field tests</a>
+  <a class="btn ghost" href="#probe">Watch the film</a>
+</div>
+
+<script>
+(function(){
+  var nav=document.querySelector('nav');
+  var links=[].slice.call(nav.querySelectorAll('a[href^="#"]'));
+  var map={};links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a;});
+  var bar=document.getElementById('mbar');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        var a=map[e.target.id];
+        if(e.isIntersecting&&a){
+          links.forEach(function(l){l.removeAttribute('aria-current');});
+          a.setAttribute('aria-current','true');
+          if(nav.scrollWidth>nav.clientWidth){nav.scrollLeft=Math.max(0,a.offsetLeft-24);}
+        }
+      });
+    },{rootMargin:'-45% 0px -50% 0px'});
+    Object.keys(map).forEach(function(id){var s=document.getElementById(id);if(s)io.observe(s);});
+    var c=document.getElementById('contact');
+    if(bar&&c){new IntersectionObserver(function(es){bar.classList.toggle('hide',es[0].isIntersecting);},{threshold:0.05}).observe(c);}
+  }
+  [].forEach.call(document.querySelectorAll('[data-copy]'),function(b){
+    b.addEventListener('click',function(){
+      var t=b.getAttribute('data-copy'),out=b.parentNode.querySelector('.copied');
+      function ok(){b.textContent='Copied';if(out)out.textContent='Address copied';setTimeout(function(){b.textContent='Copy address';},2000);}
+      function fail(){if(out)out.textContent='Select the address to copy it';}
+      if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fail);}else{fail();}
+    });
+  });
+})();
+</script>
+</body>
+</html>

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Krishok AI · Birikkhi Agri Tech · CES 2027</title>
 <meta name="description" content="Krishok AI by Birikkhi Agri Tech: a planned safe vegetable box for Dhaka and Chattogram families, protected by the Safe-Harvest Lock. Project brief, prototype plan, film and the Virtual Field Lab. Selected for Bangladesh Innovates at CES 2027.">
-<meta name="theme-color" content="#073e33">
+<meta name="theme-color" content="#0a3161">
 <link rel="canonical" href="https://smabdullahfaraby.github.io/krishok-ai---birikkhi-agri-tech-/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Krishok AI by Birikkhi Agri Tech">
@@ -25,7 +25,7 @@
 @font-face{font-family:"Montserrat";font-weight:700;src:url("assets/fonts/montserrat-latin-700-normal.woff2") format("woff2");font-display:swap}
 @font-face{font-family:"Montserrat";font-weight:800;src:url("assets/fonts/montserrat-latin-800-normal.woff2") format("woff2");font-display:swap}
 @font-face{font-family:"Noto Sans Bengali";font-weight:400;src:url("assets/fonts/noto-sans-bengali-bengali-400-normal.woff2") format("woff2");font-display:swap;unicode-range:U+0964-0965,U+0980-09FE,U+200C-200D,U+25CC}
-:root{--deep:#073e33;--green:#006a4e;--leaf:#188b64;--sun:#f6b92b;--red:#f42a41;--ink:#0e2a21;--text:#1d2f28;--mist:#eef6f2;--line:#d6e4dc;--muted:#4f625a;--bg:#f7faf8;--on-deep:#d3e6de;--head:"Montserrat",system-ui,sans-serif}
+:root{--navy:#0a3161;--usred:#b31942;--deep:#073e33;--green:#006a4e;--leaf:#188b64;--sun:#f6b92b;--red:#f42a41;--ink:#0e2a21;--text:#1d2f28;--mist:#eef6f2;--line:#d6e4dc;--muted:#4f625a;--bg:#f7faf8;--on-deep:#d3e6de;--head:"Montserrat",system-ui,sans-serif}
 *{box-sizing:border-box}
 html{scroll-padding-top:84px}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
@@ -35,23 +35,27 @@ a{color:inherit;text-underline-offset:3px}
 p{text-wrap:pretty}
 h2,h3{text-wrap:balance}
 :focus-visible{outline:3px solid var(--leaf);outline-offset:3px;border-radius:4px}
-.hero :focus-visible,.panel.dark :focus-visible,.mbar :focus-visible{outline-color:var(--sun)}
+header.top :focus-visible,.hero :focus-visible,.panel.dark :focus-visible,.mbar :focus-visible{outline-color:var(--sun)}
 .skip{position:absolute;left:12px;top:-60px;z-index:50;background:var(--sun);color:var(--ink);font-family:"Barlow",system-ui,sans-serif;font-weight:600;font-size:14px;padding:10px 14px;border-radius:8px;text-decoration:none}
 .skip:focus{top:12px}
 .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
 
 /* header */
-header.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:saturate(1.4) blur(6px);border-bottom:1px solid var(--line)}
+header.top{position:sticky;top:0;z-index:20;background:rgba(10,49,97,.97);backdrop-filter:saturate(1.4) blur(6px)}
+header.top:after{content:"";display:block;height:3px;background:linear-gradient(90deg,var(--green) 0 47%,var(--red) 47% 50%,var(--usred) 50% 53%,#8eaedb 53%)}
 header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
 header.top .home{display:flex;align-items:center;min-height:44px;padding:4px 0}
 header.top img{height:36px;width:auto;display:block}
 nav ul{display:flex;gap:4px;margin:0;padding:0;list-style:none}
-nav a{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border-radius:8px;font-family:"Barlow",system-ui,sans-serif;font-weight:600;font-size:15px;letter-spacing:.2px;text-decoration:none;color:var(--green);white-space:nowrap}
-nav a:hover{background:var(--mist);color:var(--ink)}
-nav a[aria-current="true"]{background:var(--mist);color:var(--ink);box-shadow:inset 0 -2px 0 var(--green)}
+nav a{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border-radius:8px;font-family:"Barlow",system-ui,sans-serif;font-weight:600;font-size:15px;letter-spacing:.2px;text-decoration:none;color:#dce6f4;white-space:nowrap}
+nav a:hover{background:rgba(255,255,255,.1);color:#fff}
+nav a[aria-current="true"]{background:rgba(255,255,255,.1);color:#fff;box-shadow:inset 0 -2px 0 #5fd3a0}
+nav a.usa{gap:7px;background:#fff;color:var(--navy);font-family:var(--head);font-weight:800;letter-spacing:.6px;margin-right:6px}
+nav a.usa:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--usred)}
+nav a.usa:hover{background:#e8eef8;color:var(--navy)}
 
 /* hero */
-.hero{background:linear-gradient(165deg,var(--deep) 0%,#06382e 55%,#0a4d3d 100%);color:#fff;overflow:hidden}
+.hero{background:linear-gradient(118deg,#0a3161 0%,#0a2f57 30%,#073e33 72%,#0a4d3d 100%);color:#fff;overflow:hidden}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.9fr);gap:40px;align-items:center;padding-top:56px;padding-bottom:60px}
 h1{font-family:var(--head);font-weight:800;font-size:clamp(32px,4.6vw,54px);line-height:1.08;margin:0 0 10px;letter-spacing:-.5px}
 .bn{font-family:"Noto Sans Bengali","Barlow",sans-serif;font-size:21px;line-height:1.5;color:var(--sun);margin:0 0 18px}
@@ -77,6 +81,23 @@ h1{font-family:var(--head);font-weight:800;font-size:clamp(32px,4.6vw,54px);line
 .btn.ghost:hover{background:rgba(255,255,255,.1)}
 .btn svg{width:18px;height:18px;flex:none}
 .tlink{font-family:"Barlow",system-ui,sans-serif;font-weight:600;font-size:16px;color:#fff;display:inline-flex;align-items:center;min-height:46px;padding:0 4px}
+
+/* Bangladesh · USA band */
+.duo{background:#fff;border-bottom:1px solid var(--line)}
+.duo .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:stretch;padding-top:22px;padding-bottom:22px}
+.duo h2{font-size:clamp(21px,2.3vw,26px);margin:0;align-self:center;max-width:20ch}
+.duo h2 .bd{color:var(--green)}
+.duo h2 .us{color:var(--navy)}
+.duo a.door{display:flex;flex-direction:column;justify-content:space-between;gap:6px;text-decoration:none;border-radius:14px;padding:16px 18px;min-height:96px;color:#fff;transition:transform .15s}
+.duo a.door:hover{transform:translateY(-2px)}
+.duo a.door small{font-family:"Barlow",system-ui,sans-serif;font-weight:600;font-size:12px;letter-spacing:.9px;text-transform:uppercase;opacity:.85}
+.duo a.door b{font-family:var(--head);font-weight:800;font-size:19px;line-height:1.2}
+.duo a.door span{font-size:15px;opacity:.92}
+.duo a.door.bd{background:var(--green);box-shadow:inset 0 -4px 0 var(--red)}
+.duo a.door.us{background:var(--navy);box-shadow:inset 0 -4px 0 var(--usred)}
+.duo a.door:focus-visible{outline-color:var(--sun)}
+@media(max-width:900px){.duo .wrap{grid-template-columns:1fr 1fr}.duo h2{grid-column:1/-1;max-width:none}}
+@media(max-width:600px){.duo .wrap{grid-template-columns:1fr}}
 
 /* problem */
 .problem{background:#fff;border-bottom:1px solid var(--line)}
@@ -231,9 +252,10 @@ footer a{color:var(--green);font-weight:600;display:inline-flex;align-items:cent
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <div class="wrap">
-    <a class="home" href="#top" aria-label="Krishok AI, back to the top"><img src="assets/img/krishok_ai_logo.png" alt="Krishok AI by Birikkhi" width="125" height="36"></a>
+    <a class="home" href="#top" aria-label="Krishok AI, back to the top"><img src="assets/img/krishok_ai_logo_dark.png" alt="Krishok AI by Birikkhi" width="125" height="36"></a>
     <nav aria-label="Sections">
       <ul>
+        <li><a class="usa" href="usa/">USA</a></li>
         <li><a href="story/">Story</a></li>
         <li><a href="#how">How it works</a></li>
         <li><a href="#status">Status</a></li>
@@ -263,6 +285,14 @@ footer a{color:var(--green);font-weight:600;display:inline-flex;align-items:cent
       <img src="assets/img/hero_probe.jpg" alt="Illustration of the KFP-3 solar field probe standing among tomato plants, with sample status labels" width="840" height="842">
       <figcaption>KFP-3 field probe · design illustration with sample readings, not built yet</figcaption>
     </figure>
+  </div>
+</div>
+
+<div class="duo">
+  <div class="wrap">
+    <h2><span class="bd">Built in Bangladesh.</span> <span class="us">Designed for farms in the USA too.</span></h2>
+    <a class="door bd" href="#status"><small>Bangladesh · first test field</small><b>Bangladesh pilot ↓</b><span>Narsingdi, Sitakunda and Bhola, for families in Dhaka and Chattogram.</span></a>
+    <a class="door us" href="usa/"><small>USA · vegetable and fruit farms</small><b>Krishok AI for US farms →</b><span>A timed spray record and a field lock for rural America.</span></a>
   </div>
 </div>
 
@@ -473,7 +503,7 @@ footer a{color:var(--green);font-weight:600;display:inline-flex;align-items:cent
 <footer>
   <div class="wrap">
     <img src="assets/img/birikkhi_agri_tech_logo.png" alt="Birikkhi Agri Tech" width="107" height="30">
-    <div class="links"><a href="https://www.birikkhiagri.tech/">Main website: birikkhiagri.tech</a><span>Updated 5 December 2026</span></div>
+    <div class="links"><a href="usa/">Krishok AI for US farms</a><a href="https://www.birikkhiagri.tech/">Main website: birikkhiagri.tech</a><span>Updated 10 December 2026</span></div>
     <span>© 2026 S.M. Abdullah / Birikkhi Agri Tech. Prepared with the help of AI tools.</span>
   </div>
 </footer>
