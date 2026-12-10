@@ -15,7 +15,8 @@
   <a href="https://smabdullahfaraby.github.io/krishok-ai---birikkhi-agri-tech-/story/"><b>📜 The story (scroll page)</b></a> ·
   <a href="https://smabdullahfaraby.github.io/krishok-ai---birikkhi-agri-tech-/#film"><b>🎬 90-second video</b></a> ·
   <a href="https://smabdullahfaraby.github.io/krishok-ai---birikkhi-agri-tech-/#probe-film"><b>🛰️ 3D probe film</b></a> ·
-  <a href="docs/Krishok_AI_Project_Brief_v6.pdf"><b>📄 Project brief</b></a>
+  <a href="docs/Krishok_AI_Project_Brief_v6.pdf"><b>📄 Project brief</b></a> ·
+  <a href="https://smabdullahfaraby.github.io/krishok-ai---birikkhi-agri-tech-/usa/"><b>🇺🇸 For US farms</b></a>
 </p>
 
 ![Krishok AI Virtual Field Lab](photos/Virtual_Field_Lab_overview.png)
@@ -108,6 +109,12 @@ Everything in the lab is synthetic. Nothing is connected to real equipment.
 
 **Offline:** click **Code → Download ZIP**, unzip it, and open `index.html` (or `lab/index.html`) in Chrome, Edge or Firefox. No server or build step is needed.
 
+## For US farms
+
+Krishok AI started in Bangladesh, and the probe is designed for US vegetable and fruit farms too. The [USA page](https://smabdullahfaraby.github.io/krishok-ai---birikkhi-agri-tech-/usa/) explains it for US growers: a timed record of every spray, a countdown of the label's pre-harvest interval (PHI) and restricted-entry interval (REI), and flags for likely spray or drift events that nobody logged (experimental). It has no field lock or hold. Nothing is running in the US yet: we test first in Bangladesh in 2027 and are looking for US farms, extension services and universities to run field tests with us later.
+
+Take-away files: the [US flyer](docs/Krishok_AI_US_Farms_Flyer.pdf) (2 pages) and the [US station card](docs/Krishok_AI_Station_Card_A5_US.pdf) (A5).
+
 ## What is in this repository
 
 | Path | What it is |
@@ -115,10 +122,15 @@ Everything in the lab is synthetic. Nothing is connected to real equipment.
 | `index.html` | Document room (published with GitHub Pages) |
 | `video/Krishok_AI_CES2027_film.mp4` | 90-second CES 2027 film (MP4, 720p, 13 MB), English narration with English and Bangla subtitles |
 | `video/Krishok_AI_KFP-3_probe_3D_RevG.mp4` | 36-second 3D film of the KFP-3 Rev G probe design, part by part (MP4, 720p, 5 MB); a render, not a built unit |
+| `usa/index.html` | Page for US vegetable and fruit farms (the USA tab) |
+| `story/index.html` | The story, as a scroll page |
 | `lab/index.html` | Virtual Field Lab: sensors, AI camera, spray witness, the Safe-Harvest Lock, hub screening and the buyer's QR record, using clearly labelled synthetic data |
 | `docs/Krishok_AI_Project_Brief_v6.pdf` | Project brief, version 6 (11 pages, December 2026) |
 | `docs/Krishok_AI_Prototype_Summary_v6.pdf` | One-page prototype plan, version 6 |
 | `docs/Krishok_AI_CES2027_Product_Information_v6.pdf` | CES 2027 product information sheet, version 6 (2 pages) |
+| `docs/Krishok_AI_US_Farms_Flyer.pdf` | Flyer for US vegetable and fruit farms (2 pages, 10 December 2026) |
+| `docs/Krishok_AI_Station_Card_A5_US.pdf` | CES station card for US visitors (A5), with a QR code to the USA page |
+| `docs/Krishok_AI_Station_Card_A5.pdf` | CES station card (A5), Bangladesh pilot |
 | `EVIDENCE.md` | Evidence log: milestones, test plan, measured results and what is not yet verified |
 | `photos/` | Concept render, drawing, screenshots and logos |
 | `assets/` | Fonts and images used by the document room |

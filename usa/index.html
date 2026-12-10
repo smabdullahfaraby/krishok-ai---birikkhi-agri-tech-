@@ -131,6 +131,9 @@ h3{font-family:var(--head);font-weight:800;color:var(--ink)}
 
 /* documents */
 .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.cards.cards3{grid-template-columns:repeat(3,1fr);max-width:1000px}
+@media(max-width:1000px){.cards.cards3{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.cards.cards3{grid-template-columns:1fr}}
 .card{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 6px 22px rgba(7,62,51,.05)}
 .card .thumb{display:block;aspect-ratio:4/3;background:var(--mist);overflow:hidden;border-bottom:1px solid var(--line)}
 .card .thumb img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
@@ -286,7 +289,7 @@ nav a.usa[aria-current="page"]{background:rgba(255,255,255,.1);color:#fff;box-sh
         <li><a href="../story/">Story</a></li>
         <li><a class="usa" href="./" aria-current="page">USA</a></li>
         <li><a href="#status">Status</a></li>
-        <li><a href="../#documents">Documents</a></li>
+        <li><a href="#documents">Documents</a></li>
         <li><a href="#team">Team</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
@@ -305,6 +308,7 @@ nav a.usa[aria-current="page"]{background:rgba(255,255,255,.1);color:#fff;box-sh
       <div class="btns">
         <a class="btn gold" href="#probe"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/></svg>Watch the 3D probe film</a>
         <a class="btn ghost" href="#field-tests">Run field tests with us</a>
+        <a class="tlink" href="#documents">Get the US flyer (PDF) →</a>
         <a class="tlink" href="#contact">Meet us at CES, Station 13 →</a>
       </div>
       <p class="meta">Bangladesh Innovates pavilion · CES 2027 · Las Vegas, January 6–9, 2027 · Station 13</p>
@@ -405,6 +409,42 @@ nav a.usa[aria-current="page"]{background:rgba(255,255,255,.1);color:#fff;box-sh
           <a class="btn gold" href="mailto:birikkhiagritech@gmail.com?cc=smabdullahfaraby@gmail.com&amp;subject=US%20field%20tests%3A%20Krishok%20AI&amp;body=Hello%2C%0A%0AI%20am%20interested%20in%20US%20field%20tests%20of%20Krishok%20AI.%0A%0AName%3A%0AFarm%20or%20organization%3A%0AState%3A%0ACrops%3A%0A%0AThank%20you.">Email us about field tests</a>
           <a class="btn ghost" href="#contact">Talk to us at CES, Station 13</a>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="documents">
+    <div class="wrap">
+      <h2>Take it with you.</h2>
+      <p class="lead">The US flyer and our CES station card. Print them, or pass them to a neighbor, your extension agent or a buyer.</p>
+      <div class="cards cards3">
+        <article class="card">
+          <a class="thumb" href="../docs/Krishok_AI_US_Farms_Flyer.pdf" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="../assets/img/prev_usflyer-1.jpg" alt="" loading="lazy" width="1100" height="1557"></a>
+          <div class="body">
+            <span class="tag">PDF · 2 pages</span>
+            <h3>Flyer for US farms</h3>
+            <p>Record, flag, share: how Krishok AI is designed to work on a US farm, the KFP-3 probe specifications, field tests, your data and where we are today.</p>
+            <div class="btns"><a class="btn solid" href="../docs/Krishok_AI_US_Farms_Flyer.pdf" target="_blank" rel="noopener">Open</a><a class="btn" href="../docs/Krishok_AI_US_Farms_Flyer.pdf" download>Download</a></div>
+          </div>
+        </article>
+        <article class="card">
+          <a class="thumb" href="../docs/Krishok_AI_Station_Card_A5_US.pdf" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="../assets/img/prev_uscard.jpg" alt="" loading="lazy" width="1100" height="1558"></a>
+          <div class="body">
+            <span class="tag">PDF · 1 page · A5</span>
+            <h3>CES station card</h3>
+            <p>One page for Station 13 at CES 2027, with a QR code back to this page.</p>
+            <div class="btns"><a class="btn solid" href="../docs/Krishok_AI_Station_Card_A5_US.pdf" target="_blank" rel="noopener">Open</a><a class="btn" href="../docs/Krishok_AI_Station_Card_A5_US.pdf" download>Download</a></div>
+          </div>
+        </article>
+        <article class="card">
+          <a class="thumb" href="../#documents" tabindex="-1" aria-hidden="true"><img src="../assets/img/prev_brief-1.jpg" alt="" loading="lazy" width="1100" height="1557"></a>
+          <div class="body">
+            <span class="tag">Bangladesh pilot</span>
+            <h3>Project brief and more</h3>
+            <p>The full project brief, the prototype plan, the CES product sheet and the Virtual Field Lab, from our Bangladesh pilot.</p>
+            <div class="btns"><a class="btn solid" href="../#documents">See the documents</a></div>
+          </div>
+        </article>
       </div>
     </div>
   </section>
