@@ -50,9 +50,7 @@ nav ul{display:flex;gap:4px;margin:0;padding:0;list-style:none}
 nav a{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border-radius:8px;font-family:"Barlow",system-ui,sans-serif;font-weight:600;font-size:15px;letter-spacing:.2px;text-decoration:none;color:#dce6f4;white-space:nowrap}
 nav a:hover{background:rgba(255,255,255,.1);color:#fff}
 nav a[aria-current="true"]{background:rgba(255,255,255,.1);color:#fff;box-shadow:inset 0 -2px 0 #5fd3a0}
-nav a.usa{gap:7px;background:#fff;color:var(--navy);font-family:var(--head);font-weight:800;letter-spacing:.6px;margin-right:6px}
-nav a.usa:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--usred)}
-nav a.usa:hover{background:#e8eef8;color:var(--navy)}
+nav a.usa{box-shadow:inset 0 -2px 0 #8eaedb}
 
 /* hero */
 .hero{background:linear-gradient(118deg,#0a3161 0%,#0a2f57 30%,#073e33 72%,#0a4d3d 100%);color:#fff;overflow:hidden}
@@ -255,9 +253,9 @@ footer a{color:var(--green);font-weight:600;display:inline-flex;align-items:cent
     <a class="home" href="#top" aria-label="Krishok AI, back to the top"><img src="assets/img/krishok_ai_logo_dark.png" alt="Krishok AI by Birikkhi" width="125" height="36"></a>
     <nav aria-label="Sections">
       <ul>
-        <li><a class="usa" href="usa/">USA</a></li>
-        <li><a href="story/">Story</a></li>
         <li><a href="#how">How it works</a></li>
+        <li><a href="story/">Story</a></li>
+        <li><a class="usa" href="usa/">USA</a></li>
         <li><a href="#status">Status</a></li>
         <li><a href="#documents">Documents</a></li>
         <li><a href="#team">Team</a></li>
@@ -358,6 +356,20 @@ footer a{color:var(--green);font-weight:600;display:inline-flex;align-items:cent
     </div>
   </section>
 
+  <section id="vision">
+    <div class="wrap">
+      <span class="tag">Our long-term goal · planned</span>
+      <h2>Grow what people will buy.</h2>
+      <p class="lead">Krishok AI starts with safe vegetables. The bigger aim is to plan farming from real demand, so that less is wasted on the way from field to plate.</p>
+      <ol class="lock">
+        <li><span class="step">1 · Demand</span><b>Families order first</b>Families order before the harvest, so we know what people want to eat, and where.</li>
+        <li class="mid"><span class="step">2 · Field data</span><b>Probes record the fields</b>Probes and spray logs show what is growing, how it is grown and when it will be ready.</li>
+        <li><span class="step">3 · Plan</span><b>Plant to match</b>Orders, field data and the weather forecast help farmers choose what to plant, where and when, and help us plan shorter delivery routes.</li>
+      </ol>
+      <p class="note">What we aim for: farmers earn more and families pay less, because fewer middlemen and less waste sit between them. Later, anonymous, combined data could help public planning, such as government crop plans. A farmer's own data is shared only with their consent. None of this is running yet.</p>
+    </div>
+  </section>
+
   <section id="film">
     <div class="wrap">
       <h2>Krishok AI in 90 seconds.</h2>
@@ -452,6 +464,10 @@ footer a{color:var(--green);font-weight:600;display:inline-flex;align-items:cent
         <details>
           <summary>Is the probe built?</summary>
           <p>Not yet. KFP-3 revision G is a design. A table-top demo unit is being built for CES 2027, then 3 solar test probes, one per district.</p>
+        </details>
+        <details>
+          <summary>Which crops does the probe work on?</summary>
+          <p>It is designed for vegetable plots first. Rice and other crops come later, each with its own settings and its own field tests. Rice, for example, needs a taller mast and a different way to tell dew from a spray.</p>
         </details>
         <details>
           <summary>What happens to a lot that does not pass?</summary>

@@ -131,9 +131,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:not([tabi
 .ks-top nav{margin-left:auto;display:flex;gap:.25rem}
 .ks-top nav a{color:#fff;text-decoration:none;font-weight:600;font-size:15px;padding:.55rem .8rem;border-radius:8px;white-space:nowrap}
 .ks-top nav a:hover,.ks-top nav a:focus-visible{background:rgba(255,255,255,.12)}
-.ks-top nav a.ks-usa{display:inline-flex;align-items:center;gap:7px;background:#0a3161;color:#fff;font-family:Montserrat,system-ui,sans-serif;font-weight:800;letter-spacing:.6px;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.35)}
-.ks-top nav a.ks-usa:before{content:"";width:8px;height:8px;border-radius:50%;background:#b31942}
-.ks-top nav a.ks-usa:hover{background:#0d3c77}
+.ks-top nav a.ks-usa{box-shadow:inset 0 -2px 0 #8eaedb}
 @media(max-width:600px){.ks-top nav .ks-hide-s{display:none}.ks-top .ks-logo img{height:28px}}
 
 .ks-after{position:relative;z-index:20;background:var(--ks-deep);color:var(--ks-ink);font-family:Barlow,system-ui,sans-serif;font-size:1.0625rem;line-height:1.6}
@@ -224,8 +222,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:not([tabi
 <header class="ks-top">
   <a class="ks-logo" href="../" aria-label="Krishok AI home"><img src="../assets/img/krishok_ai_logo.png" alt="Krishok AI by Birikkhi" width="118" height="34"></a>
   <nav aria-label="Story page">
-    <a class="ks-usa" href="../usa/">USA</a>
     <a href="../">← Krishok AI home</a>
+    <a class="ks-usa" href="../usa/">USA</a>
     <a class="ks-hide-s" href="../lab/">Field Lab</a>
     <a href="#ks-contact">Contact</a>
   </nav>

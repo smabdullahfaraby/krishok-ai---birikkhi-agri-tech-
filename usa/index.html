@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Krishok AI for US farms · Every spray on record</title>
-<meta name="description" content="Krishok AI is a solar field probe and app designed for US vegetable and fruit farms: a timed record of every spray, a field lock until the label's pre-harvest interval has passed, and flags for likely spray or drift events. First field tests in Bangladesh in 2027. CES 2027, Station 13.">
+<meta name="description" content="Krishok AI is a solar field probe and app designed for US vegetable and fruit farms: a timed record of every spray, a clear view of when each field is ready to harvest under the label, and flags for likely spray or drift events. First field tests in Bangladesh in 2027. CES 2027, Station 13.">
 <meta name="theme-color" content="#0a3161">
 <link rel="canonical" href="https://smabdullahfaraby.github.io/krishok-ai---birikkhi-agri-tech-/usa/">
 <meta property="og:type" content="website">
@@ -50,9 +50,7 @@ nav ul{display:flex;gap:4px;margin:0;padding:0;list-style:none}
 nav a{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border-radius:8px;font-family:"Barlow",system-ui,sans-serif;font-weight:600;font-size:15px;letter-spacing:.2px;text-decoration:none;color:#dce6f4;white-space:nowrap}
 nav a:hover{background:rgba(255,255,255,.1);color:#fff}
 nav a[aria-current="true"]{background:rgba(255,255,255,.1);color:#fff;box-shadow:inset 0 -2px 0 #5fd3a0}
-nav a.usa{gap:7px;background:#fff;color:var(--navy);font-family:var(--head);font-weight:800;letter-spacing:.6px;margin-right:6px}
-nav a.usa:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--usred)}
-nav a.usa:hover{background:#e8eef8;color:var(--navy)}
+nav a.usa{box-shadow:inset 0 -2px 0 #8eaedb}
 
 /* hero */
 .hero{background:linear-gradient(118deg,#0a3161 0%,#0a2f57 30%,#073e33 72%,#0a4d3d 100%);color:#fff;overflow:hidden}
@@ -248,7 +246,7 @@ footer a{color:var(--green);font-weight:600;display:inline-flex;align-items:cent
 .card p,.team span.d{color:#3c4b60}
 .hero h1{font-size:clamp(30px,3.9vw,48px);max-width:17ch}
 .clist svg{color:#f3a5b5}
-nav a.usa[aria-current="page"]{box-shadow:inset 0 -2px 0 var(--red)}
+nav a.usa[aria-current="page"]{background:rgba(255,255,255,.1);color:#fff;box-shadow:inset 0 -2px 0 #e8475f}
 /* stats */
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:0 0 26px;padding:0;list-style:none}
 .stats li{background:#fff;border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:14px;padding:16px 16px 18px}
@@ -284,13 +282,13 @@ nav a.usa[aria-current="page"]{box-shadow:inset 0 -2px 0 var(--red)}
     <a class="home" href="../" aria-label="Krishok AI home page"><img src="../assets/img/krishok_ai_logo_dark.png" alt="Krishok AI by Birikkhi" width="125" height="36"></a>
     <nav aria-label="Sections">
       <ul>
-        <li><a class="usa" href="./" aria-current="page">USA</a></li>
         <li><a href="#how">How it works</a></li>
+        <li><a href="../story/">Story</a></li>
+        <li><a class="usa" href="./" aria-current="page">USA</a></li>
         <li><a href="#status">Status</a></li>
-        <li><a href="#field-tests">Field tests</a></li>
-        <li><a href="#faq">Questions</a></li>
+        <li><a href="../#documents">Documents</a></li>
+        <li><a href="#team">Team</a></li>
         <li><a href="#contact">Contact</a></li>
-        <li><a href="../">Bangladesh pilot</a></li>
       </ul>
     </nav>
   </div>
@@ -300,8 +298,8 @@ nav a.usa[aria-current="page"]{box-shadow:inset 0 -2px 0 var(--red)}
   <div class="wrap">
     <div>
       <p class="eyebrow">For US vegetable and fruit farms</p>
-      <h1>Every spray on record. No harvest before the wait is over.</h1>
-      <p class="copy">Krishok AI is a solar field probe and app for vegetable and fruit farms. It keeps a timed record of every spray, locks the field until the label's waiting period has passed, and flags likely spray or drift events that nobody logged (experimental).</p>
+      <h1>Every spray on record. Know when each field is ready to pick.</h1>
+      <p class="copy">Krishok AI is a solar field probe and app for vegetable and fruit farms. It keeps a timed record of every spray, shows when each field is ready to harvest under the label, and flags likely spray or drift events that nobody logged (experimental).</p>
       <p class="name"><b>Krishok</b> means <i>farmer</i> in Bangla. Krishok AI is AI for the farmer.</p>
       <p class="stage"><b>Status</b><span>Designed for US farms; first field tests in Bangladesh in 2027. The probe is a design and is not built yet. Nothing is running in the US yet.</span></p>
       <div class="btns">
@@ -309,7 +307,7 @@ nav a.usa[aria-current="page"]{box-shadow:inset 0 -2px 0 var(--red)}
         <a class="btn ghost" href="#field-tests">Run field tests with us</a>
         <a class="tlink" href="#contact">Meet us at CES, Station 13 →</a>
       </div>
-      <p class="meta">Bangladesh Innovates pavilion · CES 2027 · Las Vegas, 6–9 January 2027 · Station 13</p>
+      <p class="meta">Bangladesh Innovates pavilion · CES 2027 · Las Vegas, January 6–9, 2027 · Station 13</p>
     </div>
     <figure>
       <img src="../assets/img/hero_probe.jpg" alt="Illustration of the KFP-3 solar field probe standing among tomato plants, with sample status labels" width="840" height="842">
@@ -321,7 +319,7 @@ nav a.usa[aria-current="page"]{box-shadow:inset 0 -2px 0 var(--red)}
 <div class="problem">
   <div class="wrap">
     <div class="num" aria-hidden="true">2,708</div>
-    <p><strong>In 2017 alone, US states investigated 2,708 official complaints of dicamba drift damage, and about 3.6 million acres of soybeans were estimated injured.</strong> EPA estimates that only about 1 in 25 drift incidents is ever reported. When drift hits, most farms have no record of what happened in the field, or when.<small>Sources: University of Missouri Extension, 2017; US EPA, 2021 growing-season summary.</small></p>
+    <p><strong>By October 15, 2017, US state agriculture departments had opened 2,708 investigations into dicamba injury to crops and other plants.</strong> University weed scientists estimated that about 3.6 million acres of soybeans were injured that year, and EPA has estimated that only about 1 in 25 dicamba injury incidents is reported to the agency. When drift damage shows up, it can be hard to show when it happened and what the weather was. Krishok AI is designed to keep that record.<small>Sources: <a href="https://extension.missouri.edu/news/a-final-report-on-dicamba-injured-soybean-acres">University of Missouri Extension, 2017</a>; <a href="https://www.epa.gov/pesticides/epa-releases-summary-dicamba-related-incident-reports-2021-growing-season">US EPA, 2021 growing-season summary</a>.</small></p>
   </div>
 </div>
 
@@ -329,11 +327,11 @@ nav a.usa[aria-current="page"]{box-shadow:inset 0 -2px 0 var(--red)}
   <section id="how">
     <div class="wrap">
       <h2>Three steps: record, flag, share.</h2>
-      <p class="lead">How Krishok AI is designed to work on a US farm. Two terms, in plain words: the <strong>pre-harvest interval (PHI)</strong> is the number of days the label says to wait between the last spray and picking. The <strong>restricted-entry interval (REI)</strong> is the number of hours after a spray before workers may go back into the field.</p>
+      <p class="lead">How Krishok AI is designed to work on a US farm. Two terms, in plain words: the <strong>pre-harvest interval (PHI)</strong> is the minimum number of days the label says to wait between the last spray and harvest. The <strong>restricted-entry interval (REI)</strong> is the time, usually in hours, after a spray ends before workers may enter the treated area, except in limited cases.</p>
       <ol class="lock">
-        <li><span class="step">Step 1 · Record</span><b>Spray log</b>The farmer logs each spray with a photo of the label. The app keeps the field locked until the label's PHI has passed, and shows when the REI ends.</li>
-        <li class="mid"><span class="step">Step 2 · Flag</span><b>Spray and drift witness</b>Sensors on the field probe flag a likely spray or drift event that nobody logged, with the time and the weather at that moment. The field goes on hold until someone checks it.<br><span class="exp">Experimental until field-tested</span></li>
-        <li><span class="step">Step 3 · Share</span><b>Field record</b>A buyer, a market or an insurer scans a QR code and sees the field's record: the sprays, the waiting periods and any flags.</li>
+        <li><span class="step">Step 1 · Record</span><b>Spray log</b>The farmer logs each spray with a photo of the label. The app counts down the PHI and the REI, and shows when the field is ready to harvest and when workers may go back in.</li>
+        <li class="mid"><span class="step">Step 2 · Flag</span><b>Spray and drift witness</b>Sensors on the field probe flag a likely spray or drift event that nobody logged, with the time and the weather at that moment. The app marks the event for the farmer to check.<br><span class="exp">Experimental until field-tested</span></li>
+        <li><span class="step">Step 3 · Share</span><b>Field record</b>If the farmer chooses, a buyer or a market scans a QR code and sees the field's record: the sprays, the waiting periods and any flags.</li>
       </ol>
       <p class="note"><strong>What is different:</strong> a record kept by the field itself, not only by what someone types in. The probe records likely spray events; it does not test crops for residue, and it does not replace your own records or the label.</p>
 
@@ -362,15 +360,16 @@ nav a.usa[aria-current="page"]{box-shadow:inset 0 -2px 0 var(--red)}
       <ul class="status">
         <li><span class="badge b-done">Done</span><b>Probe design</b><span class="d">KFP-3 revision G, with the spray witness built in. Design only.</span></li>
         <li><span class="badge b-done">Done</span><b>App prototype</b><span class="d">A clickable app prototype with demo data, built first for farmers and families in Bangladesh.</span></li>
-        <li><span class="badge b-done">Done</span><b>Virtual Field Lab</b><span class="d">A browser simulator of a field, the lock and the buyer's record. All data is simulated.</span></li>
+        <li><span class="badge b-done">Done</span><b>Virtual Field Lab</b><span class="d">A browser simulator of a field, the spray record and the buyer's record. All data is simulated.</span></li>
         <li><span class="badge b-build">Building</span><b>CES demo unit</b><span class="d">A table-top demo unit for the CES 2027 stand.</span></li>
         <li><span class="badge b-done">Selected</span><b>CES 2027</b><span class="d">Bangladesh Innovates pavilion, presenting at Station 13.</span></li>
         <li><span class="badge b-plan">Planned</span><b>Field tests in Bangladesh, 2027</b><span class="d">3 solar test probes in three districts, then 20 probes by about May 2027.</span></li>
+        <li><span class="badge b-plan">Planned</span><b>US version of the app</b><span class="d">English, acres, US labels and settings for US crops. No date yet.</span></li>
         <li><span class="badge b-plan">Looking</span><b>Field tests in the US</b><span class="d">After the Bangladesh tests. We are looking for US farms and partners; no date is set yet.</span></li>
         <li><span class="badge b-not">Not yet</span><b>Investment</b><span class="d">We are raising a first tranche. No investment has arrived.</span></li>
       </ul>
       <div class="programme">
-        <p>Selected for Bangladesh Innovates at CES 2027. Programme logos:</p>
+        <p>Selected for Bangladesh Innovates at CES 2027. Program logos:</p>
         <img src="../assets/img/partner_bsia.png" alt="Bangladesh Semiconductor Industry Association (BSIA)" width="122" height="60" loading="lazy">
         <img src="../assets/img/partner_silicon_river.png" alt="Silicon River" width="51" height="60" loading="lazy">
         <img src="../assets/img/partner_silicon_river_student.png" alt="Silicon River Student Branch" width="69" height="60" loading="lazy">
@@ -382,12 +381,12 @@ nav a.usa[aria-current="page"]{box-shadow:inset 0 -2px 0 var(--red)}
   <section id="field-tests">
     <div class="wrap">
       <h2>Rural America grows a lot of vegetables and fruit.</h2>
-      <p class="lead">Many of these farms are small family businesses that keep their own spray records.</p>
+      <p class="lead">Most US farms are small family businesses.</p>
       <ul class="stats">
-        <li><b>69,452</b><span>US farms growing vegetables for sale, on 4.3 million acres</span></li>
-        <li><b>110,821</b><span>US farms growing fruit, tree nuts and berries, on 6.6 million acres</span></li>
-        <li><b>About 88%</b><span>of US farms are small family farms</span></li>
-        <li><b>116,617</b><span>US farms sell food directly to consumers</span></li>
+        <li><b>69,452</b><span>US farms harvested vegetables (including melons) for sale, on 4.3 million acres</span></li>
+        <li><b>110,821</b><span>US farms grew fruit, tree nuts and berries, on 6.6 million acres</span></li>
+        <li><b>About 88%</b><span>of all US farms are small family farms (under $350,000 gross cash farm income a year)</span></li>
+        <li><b>116,617</b><span>US farms sold food directly to consumers</span></li>
       </ul>
       <p class="src">Sources: <a href="https://data-origin.nass.usda.gov/Publications/Highlights/2024/Census22_HL_Vegetable.pdf">USDA Census of Agriculture 2022, vegetables</a>; <a href="https://data-origin.nass.usda.gov/Publications/Highlights/2024/Census22_HL_FruitNutBerry.pdf">fruit, tree nuts and berries</a>; <a href="https://ers.usda.gov/sites/default/files/_laserfiche/publications/108074/EIB-263.pdf">USDA ERS, America's Farms and Ranches at a Glance, 2023</a>; <a href="https://data.nass.usda.gov/Newsroom/2024/02-13-2024.php">USDA NASS, February 2024</a>. All figures are for 2022.</p>
       <div class="callout">
@@ -402,9 +401,19 @@ nav a.usa[aria-current="page"]{box-shadow:inset 0 -2px 0 var(--red)}
           <p style="margin-top:10px">No date is set yet. We will tell you plainly what the probe can and cannot do.</p>
         </div>
         <div class="btns">
-          <a class="btn gold" href="mailto:birikkhiagritech@gmail.com?cc=smabdullahfaraby@gmail.com&amp;subject=US%20field%20tests%3A%20Krishok%20AI&amp;body=Hello%2C%0A%0AI%20am%20interested%20in%20US%20field%20tests%20of%20Krishok%20AI.%0A%0AName%3A%0AFarm%20or%20organisation%3A%0AState%3A%0ACrops%3A%0A%0AThank%20you.">Email us about field tests</a>
+          <a class="btn gold" href="mailto:birikkhiagritech@gmail.com?cc=smabdullahfaraby@gmail.com&amp;subject=US%20field%20tests%3A%20Krishok%20AI&amp;body=Hello%2C%0A%0AI%20am%20interested%20in%20US%20field%20tests%20of%20Krishok%20AI.%0A%0AName%3A%0AFarm%20or%20organization%3A%0AState%3A%0ACrops%3A%0A%0AThank%20you.">Email us about field tests</a>
           <a class="btn ghost" href="#contact">Talk to us at CES, Station 13</a>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="data">
+    <div class="wrap">
+      <h2>Your field data is yours.</h2>
+      <p class="lead">You decide who sees your record. Nothing is shared unless you choose to share it.</p>
+      <div class="teamline">
+        <p>In Bangladesh, farmers who share their data help plan planting from real orders, field records and the weather forecast, so less is wasted between field and plate. US farms can share in the same way, or keep their record private and use Krishok AI only for their own spray records. Before any US field test, we will publish a short data policy.</p>
       </div>
     </div>
   </section>
@@ -450,6 +459,10 @@ nav a.usa[aria-current="page"]{box-shadow:inset 0 -2px 0 var(--red)}
           <p>No. It is designed to help keep them. You remain responsible for your records and for following the label.</p>
         </details>
         <details>
+          <summary>Which crops does the probe work on?</summary>
+          <p>It is designed for vegetable plots first. Other crops come later, each with its own settings and its own field tests. Large row-crop fields, such as cotton, are not part of the first design.</p>
+        </details>
+        <details>
           <summary>Does the probe test crops for residue?</summary>
           <p>No. The probe records conditions in the field and flags likely spray or drift events. It does not measure residue on crops.</p>
         </details>
@@ -459,7 +472,7 @@ nav a.usa[aria-current="page"]{box-shadow:inset 0 -2px 0 var(--red)}
         </details>
         <details>
           <summary>Is the probe built?</summary>
-          <p>Not yet. KFP-3 revision G is a design. A table-top demo unit is being built for CES 2027, then 3 solar test probes for the first field tests.</p>
+          <p>Not yet. KFP-3 revision G is a design. A table-top demo unit is being built for CES 2027, then 3 solar test probes for the first field tests in Bangladesh.</p>
         </details>
         <details>
           <summary>How do investors get the deck?</summary>
@@ -475,12 +488,12 @@ nav a.usa[aria-current="page"]{box-shadow:inset 0 -2px 0 var(--red)}
       <div class="request">
         <div class="panel">
           <h3>Meet us at CES 2027</h3>
-          <p>Bangladesh Innovates pavilion, Station 13. Las Vegas, 6–9 January 2027.</p>
+          <p>Bangladesh Innovates pavilion, Station 13. Las Vegas, January 6–9, 2027.</p>
           <ul>
             <li>US farms, extension services and universities: ask about field tests</li>
             <li>Investors: the deck and the probe blueprint are shared under a short NDA</li>
           </ul>
-          <div class="btns"><a class="btn solid" href="mailto:birikkhiagritech@gmail.com?cc=smabdullahfaraby@gmail.com&amp;subject=Krishok%20AI%20for%20US%20farms&amp;body=Hello%2C%0A%0AName%3A%0AOrganisation%3A%0AWhat%20I%20would%20like%20to%20talk%20about%3A%0A%0AThank%20you.">Email us</a></div>
+          <div class="btns"><a class="btn solid" href="mailto:birikkhiagritech@gmail.com?cc=smabdullahfaraby@gmail.com&amp;subject=Krishok%20AI%20for%20US%20farms&amp;body=Hello%2C%0A%0AName%3A%0AOrganization%3A%0AWhat%20I%20would%20like%20to%20talk%20about%3A%0A%0AThank%20you.">Email us</a></div>
           <div class="copyrow">No mail app? Write to <code id="addr">birikkhiagritech@gmail.com</code> <button class="copy-btn" type="button" data-copy="birikkhiagritech@gmail.com">Copy address</button><span class="copied" role="status" aria-live="polite"></span></div>
         </div>
         <div class="panel dark">
@@ -501,7 +514,7 @@ nav a.usa[aria-current="page"]{box-shadow:inset 0 -2px 0 var(--red)}
 <footer>
   <div class="wrap">
     <img src="../assets/img/birikkhi_agri_tech_logo.png" alt="Birikkhi Agri Tech" width="107" height="30">
-    <div class="links"><a href="../">Bangladesh pilot</a><a href="https://www.birikkhiagri.tech/">Main website: birikkhiagri.tech</a><span>Updated 10 December 2026</span></div>
+    <div class="links"><a href="../">Bangladesh pilot (home)</a><a href="https://www.birikkhiagri.tech/">Main website: birikkhiagri.tech</a><span>Updated 10 December 2026</span></div>
     <span>© 2026 S.M. Abdullah / Birikkhi Agri Tech. Prepared with the help of AI tools.</span>
   </div>
 </footer>
