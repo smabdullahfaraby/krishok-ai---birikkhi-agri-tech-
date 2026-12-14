@@ -117,9 +117,9 @@ a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:not([tabi
 .section-sticky{padding-top:clamp(4.25rem,9vh,6.5rem);box-sizing:border-box}
   </style>
 <link rel="icon" href="../assets/img/krishok_ai_mark.png">
-<link rel="canonical" href="https://smabdullahfaraby.github.io/krishok-ai---birikkhi-agri-tech-/story/">
-<meta property="og:image" content="https://smabdullahfaraby.github.io/krishok-ai---birikkhi-agri-tech-/assets/img/og_card.jpg">
-<meta property="og:url" content="https://smabdullahfaraby.github.io/krishok-ai---birikkhi-agri-tech-/story/">
+<link rel="canonical" href="https://www.birikkhiagri.tech/story/">
+<meta property="og:image" content="https://www.birikkhiagri.tech/assets/img/og_card.jpg">
+<meta property="og:url" content="https://www.birikkhiagri.tech/story/">
 <meta name="theme-color" content="#021712">
 <style>
 /* Bangla text uses Baloo Da 2: declared under the body family so the browser picks it for Bengali letters only */
@@ -216,6 +216,67 @@ a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:not([tabi
 #scroll-container>.scroll-section:first-of-type{margin-top:-100vh;height:calc(1400px + 100vh)!important}
 @media (prefers-reduced-motion:reduce){.section-sticky{transition:none}}
 </style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://www.birikkhiagri.tech/#org",
+   "name": "Birikkhi Agri Tech",
+   "alternateName": [
+    "বিরিক্ষি এগ্রি টেক",
+    "Krishok AI by Birikkhi"
+   ],
+   "url": "https://www.birikkhiagri.tech/",
+   "logo": "https://www.birikkhiagri.tech/assets/img/birikkhi_agri_tech_logo.png",
+   "description": "Birikkhi Agri Tech is a registered proprietorship in Bangladesh building Krishok AI: a planned safe vegetable box for families in Dhaka and Chattogram, with a solar field probe design and an app. The private limited company is in process.",
+   "email": "birikkhiagritech@gmail.com",
+   "telephone": "+8801711939214",
+   "address": {
+    "@type": "PostalAddress",
+    "addressCountry": "BD"
+   },
+   "areaServed": [
+    "Dhaka",
+    "Chattogram",
+    "Narsingdi",
+    "Sitakunda",
+    "Bhola"
+   ],
+   "founder": {
+    "@type": "Person",
+    "name": "S.M. Abdullah",
+    "jobTitle": "Founder & CEO"
+   }
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://www.birikkhiagri.tech/#website",
+   "url": "https://www.birikkhiagri.tech/",
+   "name": "Krishok AI by Birikkhi Agri Tech",
+   "inLanguage": [
+    "en",
+    "bn"
+   ],
+   "publisher": {
+    "@id": "https://www.birikkhiagri.tech/#org"
+   }
+  },
+  {
+   "@type": "WebPage",
+   "url": "https://www.birikkhiagri.tech/story/",
+   "inLanguage": "en",
+   "isPartOf": {
+    "@id": "https://www.birikkhiagri.tech/#website"
+   },
+   "about": {
+    "@id": "https://www.birikkhiagri.tech/#org"
+   }
+  }
+ ]
+}
+</script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -224,6 +285,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:not([tabi
   <nav aria-label="Story page">
     <a href="../">← Krishok AI home</a>
     <a class="ks-usa" href="../usa/">USA</a>
+    <a href="../bn/" lang="bn" hreflang="bn" style="font-family:'Baloo Da 2','Noto Sans Bengali',sans-serif">বাংলা</a>
     <a class="ks-hide-s" href="../lab/">Field Lab</a>
     <a href="#ks-contact">Contact</a>
   </nav>
@@ -429,20 +491,63 @@ a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:not([tabi
     </div>
   </section>
 
-  <section class="ks-sec" aria-labelledby="ks-faq">
+  <section class="ks-sec alt" id="ks-farmer" aria-labelledby="ks-farmer-h">
+    <div class="ks-wrap">
+      <p class="ks-eye">Planned · how the probe helps the farmer</p>
+      <h2 class="ks-h" id="ks-farmer-h">Readings that turn into simple advice.</h2>
+      <p class="ks-lead">The probe's sensors are already in the KFP-3 design. The app will turn their readings into short Bangla advice, by app or voice call. Every alert is advice, not an order, and during the pilot an agronomist checks it.</p>
+      <div class="ks-grid ks-g4">
+        <div class="ks-card"><span class="role">Soil moisture</span><h3>Water today, or skip.</h3><p>Steady growth, less fruit cracking and rot.</p></div>
+        <div class="ks-card"><span class="role">Soil temperature</span><h3>When to sow or transplant.</h3><p>Better germination.</p></div>
+        <div class="ks-card"><span class="role">Soil salt level (EC)</span><h3>Salty soil or too much fertilizer.</h3><p>Matters in coastal fields such as Sitakunda and Bhola.</p></div>
+        <div class="ks-card"><span class="role">Soil pH (indicative)</span><h3>When lime may be needed.</h3><p>Checked against a lab test.</p></div>
+        <div class="ks-card"><span class="role">Air, humidity, leaf wetness</span><h3>Disease-risk and heat alerts.</h3><p>For example late blight on tomato. Spray only when needed.</p></div>
+        <div class="ks-card"><span class="role">Light</span><h3>Sunny and cloudy weeks.</h3><p>Better harvest timing.</p></div>
+        <div class="ks-card"><span class="role">AI camera (experimental)</span><h3>Early signs of pests and disease.</h3><p>Trap counts, crop stage, ready to pick.</p></div>
+        <div class="ks-card"><span class="role">Weather forecast</span><h3>No spraying before heavy rain.</h3><p>Less spray and fertilizer washed away.</p></div>
+      </div>
+      <div class="ks-grid ks-g3" style="margin-top:18px">
+        <div class="ks-card"><span class="role">Fertilizer advice</span><h3>From a real soil test.</h3><p>The probe does not measure nitrogen, phosphorus or potassium (NPK); no low-cost field sensor can do that reliably. A soil test each season at a government soil lab, the crop and the government fertilizer guide give doses of urea, TSP and MoP by crop stage. The probe helps with timing.</p></div>
+        <div class="ks-card"><span class="role">Planned · first field tests</span><h3>Alerts for the farmer.</h3><p>Bangla alerts by app or voice call: dry soil, heavy rain coming, or a spray that nobody logged.</p></div>
+        <div class="ks-card"><span class="role">Planned · after the field tests</span><h3>A watering switch.</h3><p>A separate switch next to an electric pump or a pipe valve. It waters a dry field only if the farmer turns on auto mode, and only for a set time. Every run goes into the field record.</p></div>
+      </div>
+      <p class="ks-note">Nothing here is built yet. Results will be published from the field tests.</p>
+    </div>
+  </section>
+
+  <section class="ks-sec" id="ks-vision" aria-labelledby="ks-vision-h">
+    <div class="ks-wrap">
+      <p class="ks-eye">Our long-term goal · planned</p>
+      <h2 class="ks-h" id="ks-vision-h">Grow what people will buy.</h2>
+      <p class="ks-lead">Krishok AI starts with safe vegetables. The bigger aim is to plan farming from real demand, so that less is wasted on the way from field to plate.</p>
+      <ul class="ks-list">
+        <li><span class="ks-num">1</span><span><b>Families order first.</b> Families order before the harvest, so we know what people want to eat, and where.</span></li>
+        <li><span class="ks-num">2</span><span><b>Probes record the fields.</b> Probes and spray logs show what is growing, how it is grown and when it will be ready.</span></li>
+        <li><span class="ks-num">3</span><span><b>Plant to match.</b> Orders, field data and the weather forecast help farmers choose what to plant, where and when, and help us plan shorter delivery routes.</span></li>
+      </ul>
+      <p class="ks-note">What we aim for: farmers earn more and families pay less, because fewer middlemen and less waste sit between them. Later, anonymous, combined data could help public planning, such as government crop plans. A farmer's own data is shared only with their consent. None of this is running yet.</p>
+    </div>
+  </section>
+
+  <section class="ks-sec alt" id="ks-faq" aria-labelledby="ks-faq-h">
     <div class="ks-wrap">
       <p class="ks-eye">Questions</p>
-      <h2 class="ks-h" id="ks-faq">What people ask first.</h2>
+      <h2 class="ks-h" id="ks-faq-h">What people ask first.</h2>
       <div class="ks-faq">
         <details><summary>Does Krishok AI mean no sprays were used?</summary><p>No. Farmers may still spray when a crop needs it. What changes is the record: every spray is logged, the field stays locked until the label's waiting period has passed, and every lot is screened before sale.</p></details>
         <details><summary>Does the probe test vegetables for residue?</summary><p>No. The probe records conditions in the field and flags likely spray events. Testing happens at the packing hub.</p></details>
         <details><summary>What happens to a lot that does not pass?</summary><p>It is not sold. A lot that screens positive is held and sent to a laboratory. Only lots that clear go into boxes.</p></details>
-        <details><summary>When can families order?</summary><p>Not yet. A paid pilot for families in Dhaka and Chattogram is planned for 2027, after the first investment tranche closes.</p></details>
+        <details><summary>When can families order?</summary><p>Not yet. A paid pilot for families in Dhaka and Chattogram is planned for 2027, after the first investment tranche closes. Sign-ups are not open, but you can <a href="../#register" style="color:inherit">register interest</a>.</p></details>
+        <details><summary>Is the probe built?</summary><p>Not yet. KFP-3 revision G is a design. A table-top demo unit is being built for CES 2027, then 3 solar test probes, one per district.</p></details>
+        <details><summary>Which crops does the probe work on?</summary><p>It is designed for vegetable plots first. Rice and other crops come later, each with its own settings and its own field tests. Rice, for example, needs a taller mast and a different way to tell dew from a spray.</p></details>
+        <details><summary>Does the probe measure NPK?</summary><p>No. Low-cost field sensors cannot measure nitrogen, phosphorus and potassium reliably. Fertilizer advice will come from a soil test each season and the government fertilizer guide. The probe helps with timing and warns about salty soil or too much fertilizer.</p></details>
+        <details><summary>Can the probe water the field by itself?</summary><p>Not the probe itself: it runs on a small solar panel and cannot power a pump. We plan a separate watering switch next to the pump. It would work only with an electric pump or a pipe valve, only when the farmer turns on auto mode, and with a time limit. Diesel pumps and hand watering stay manual. It is not built yet.</p></details>
+        <details><summary>How do investors get the deck?</summary><p>Email us. We send a one-page NDA; once it is signed, we share the investor deck, the probe blueprint, the technical specification and the budget.</p></details>
       </div>
     </div>
   </section>
 
-  <section class="ks-sec alt ks-cta" id="ks-contact" aria-labelledby="ks-cta">
+  <section class="ks-sec ks-cta" id="ks-contact" aria-labelledby="ks-cta">
     <div class="ks-wrap">
       <p class="ks-eye">Las Vegas · 6–9 January 2027 · Station 13</p>
       <h2 class="ks-h" id="ks-cta">Meet us at CES 2027.</h2>
@@ -458,10 +563,10 @@ a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:not([tabi
 
   <footer class="ks-foot">
     <div class="ks-wrap">
-      <p><a href="../">← Back to the Krishok AI home page</a> · <a href="../#documents">Documents</a> · <a href="https://github.com/smabdullahfaraby/krishok-ai---birikkhi-agri-tech-/blob/main/EVIDENCE.md">Evidence log</a> · <a href="https://www.birikkhiagri.tech/">birikkhiagri.tech</a></p>
+      <p><a href="../">← Back to the Krishok AI home page</a> · <a href="../#documents">Documents</a> · <a href="https://github.com/smabdullahfaraby/krishok-ai---birikkhi-agri-tech-/blob/main/EVIDENCE.md">Evidence log</a> · <a href="../bn/" lang="bn">বাংলা</a></p>
       <p>The scroll animation is an illustration of the planned service. The KFP-3 probe is a design and is not built; the spray witness is experimental; the record shown on the phone is a sample. No pilot is running yet.</p>
       <p>Residue figures: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10497734">Toxicology Reports, 2023</a>. Pilot figures are targets from the pilot plan.</p>
-      <p>© 2026 S.M. Abdullah / Birikkhi Agri Tech. Prepared with the help of AI tools. Updated 8 December 2026.</p>
+      <p>© 2026 S.M. Abdullah / Birikkhi Agri Tech. Prepared with the help of AI tools. Updated 14 December 2026.</p>
     </div>
   </footer>
 
