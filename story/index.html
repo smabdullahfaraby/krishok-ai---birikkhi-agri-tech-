@@ -566,7 +566,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:not([tabi
       <p><a href="../">← Back to the Krishok AI home page</a> · <a href="../#documents">Documents</a> · <a href="https://github.com/smabdullahfaraby/krishok-ai---birikkhi-agri-tech-/blob/main/EVIDENCE.md">Evidence log</a> · <a href="../bn/" lang="bn">বাংলা</a></p>
       <p>The scroll animation is an illustration of the planned service. The KFP-3 probe is a design and is not built; the spray witness is experimental; the record shown on the phone is a sample. No pilot is running yet.</p>
       <p>Residue figures: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10497734">Toxicology Reports, 2023</a>. Pilot figures are targets from the pilot plan.</p>
-      <p>© 2026 S.M. Abdullah / Birikkhi Agri Tech. Prepared with the help of AI tools. Updated 14 December 2026.</p>
+      <p>© 2026 S.M. Abdullah / Birikkhi Agri Tech. Prepared with the help of AI tools. Updated 14 December 2026. We count visits without cookies and collect no personal data.</p>
     </div>
   </footer>
 
@@ -840,5 +840,12 @@ a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:not([tabi
 })();
 
   </script>
+<!-- Visit counting: GoatCounter, no cookies, no personal data -->
+<script>
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||!window.goatcounter||!window.goatcounter.count)return;var h=a.getAttribute('href'),n=null;
+if(h.indexOf('forms.gle')>-1)n='click-form';else if(h.indexOf('wa.me')>-1)n='click-whatsapp';else if(h.indexOf('mailto:')===0)n='click-email';else if(/(^|\/)docs\/[^\/]+\.pdf$/i.test(h))n='download-'+h.split('/').pop().replace(/\.pdf$/i,'');
+if(n)window.goatcounter.count({path:n,title:location.pathname,event:true});});
+</script>
+<script data-goatcounter="https://birikkhiagri.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

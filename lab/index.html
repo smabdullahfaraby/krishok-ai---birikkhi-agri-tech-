@@ -880,5 +880,12 @@ footer{margin-top:27px;border-top:1px solid #e4ece6;padding:19px 0;display:flex;
   window.KrishokTest={getSnapshot:()=>({scenario:state.scenario,events:state.events.length,counts:state.events.reduce((acc,e)=>(acc[e.kind]=(acc[e.kind]||0)+1,acc),{}),queue:state.queue.length,now:iso(),sensors:state.sensor,vision:state.vision,assessment:state.assessment,lock:state.lock,witness:state.witness,alert:state.alert})};
 })();
 </script>
+<!-- Visit counting: GoatCounter, no cookies, no personal data -->
+<script>
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||!window.goatcounter||!window.goatcounter.count)return;var h=a.getAttribute('href'),n=null;
+if(h.indexOf('forms.gle')>-1)n='click-form';else if(h.indexOf('wa.me')>-1)n='click-whatsapp';else if(h.indexOf('mailto:')===0)n='click-email';else if(/(^|\/)docs\/[^\/]+\.pdf$/i.test(h))n='download-'+h.split('/').pop().replace(/\.pdf$/i,'');
+if(n)window.goatcounter.count({path:n,title:location.pathname,event:true});});
+</script>
+<script data-goatcounter="https://birikkhiagri.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

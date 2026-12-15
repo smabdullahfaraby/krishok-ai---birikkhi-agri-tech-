@@ -633,7 +633,7 @@ h3,.lock b,.status b,.team b,.duo a.door b{font-weight:600}
   <div class="wrap">
     <img src="../assets/img/birikkhi_agri_tech_logo.png" alt="Birikkhi Agri Tech" width="107" height="30">
     <div class="links"><a href="../" lang="en">English</a><a href="../story/">গল্প (ইংরেজিতে)</a><a href="../usa/">US farms (English)</a><span>হালনাগাদ ১৪ ডিসেম্বর ২০২৬</span></div>
-    <span>© ২০২৬ এস.এম. আবদুল্লাহ / বিরিক্ষি এগ্রি টেক। AI টুলের সাহায্যে প্রস্তুত।</span>
+    <span>© ২০২৬ এস.এম. আবদুল্লাহ / বিরিক্ষি এগ্রি টেক। AI টুলের সাহায্যে প্রস্তুত। আমরা কুকি ছাড়া শুধু ভিজিটের সংখ্যা গুনি; কোনো ব্যক্তিগত তথ্য নিই না।</span>
   </div>
 </footer>
 
@@ -673,5 +673,12 @@ h3,.lock b,.status b,.team b,.duo a.door b{font-weight:600}
   });
 })();
 </script>
+<!-- Visit counting: GoatCounter, no cookies, no personal data -->
+<script>
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||!window.goatcounter||!window.goatcounter.count)return;var h=a.getAttribute('href'),n=null;
+if(h.indexOf('forms.gle')>-1)n='click-form';else if(h.indexOf('wa.me')>-1)n='click-whatsapp';else if(h.indexOf('mailto:')===0)n='click-email';else if(/(^|\/)docs\/[^\/]+\.pdf$/i.test(h))n='download-'+h.split('/').pop().replace(/\.pdf$/i,'');
+if(n)window.goatcounter.count({path:n,title:location.pathname,event:true});});
+</script>
+<script data-goatcounter="https://birikkhiagri.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
