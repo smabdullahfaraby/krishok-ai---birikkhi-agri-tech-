@@ -1,0 +1,46 @@
+KRISHOK AI · CES 2027 · BANGLADESH INNOVATES PAVILION · STATION 13
+Texts for the pavilion team. Updated 15 December 2026.
+Online: https://www.birikkhiagri.tech/ces/
+
+PRODUCT NAME AND ORGANISATION
+Krishok AI · Birikkhi Agri Tech
+
+TAGLINE
+Safe vegetables, ordered before harvest.
+নিরাপদ সবজি, তোলার আগেই অর্ডার।
+
+CATEGORY
+Agriculture · food safety · AIoT
+
+VALUE PROPOSITION (1–2 lines)
+Safe vegetables, ordered before harvest. Krishok AI's Safe-Harvest Lock is designed to keep a field from being picked until the spray waiting period has passed, and every lot will be screened before it is sold.
+
+TECHNOLOGY READINESS LEVEL (TRL)
+TRL 3 today (proof of concept: probe design and specification, app prototype and Virtual Field Lab simulator). Target TRL 4 at CES 2027 (table-top demo unit working in the lab).
+
+EXECUTIVE DESCRIPTION (English, about 200 words)
+Krishok AI by Birikkhi Agri Tech is an AI farming assistant and a demand-first fresh food network for Bangladesh, now at the design stage. Families will order vegetables before they are harvested, so farmers pick only what has been ordered, at a price agreed in advance. The planned KFP-3 field probe is designed to measure seven soil, air and light values, take crop photos for an AI model, and speak to farmers in Bangla.
+
+At its heart is the Safe-Harvest Lock. In a 2023 study, about 29% of vegetable samples in Bangladesh carried pesticide residue, often because crops are picked too soon after spraying. The lock keeps a field off the pick list until the waiting period after its last spray has passed. Farmers will log every spray, an experimental spray witness on the probe will watch for unlogged sprays, and every lot will be screened at our hub before sale. A QR code on every pack will show the field, its sprays and the test result.
+
+The probe design, an app prototype and a Virtual Field Lab simulator are complete. At CES we plan to show a table-top demo unit. Next comes a paid pilot with families in Dhaka and Chattogram and farmers in Narsingdi, Sitakunda and Bhola. We never claim produce is "pesticide-free"; we show the evidence.
+
+EXECUTIVE DESCRIPTION (Bangla, প্রায় ২০০ শব্দ)
+বিরিক্ষি এগ্রি টেকের কৃষক এআই বাংলাদেশের জন্য একটি এআই কৃষি সহকারী এবং চাহিদা-ভিত্তিক তাজা খাদ্যের নেটওয়ার্ক, যা এখন নকশা ও প্রোটোটাইপ পর্যায়ে আছে। পরিবারগুলো ফসল তোলার আগেই সবজি অর্ডার করবে, তাই কৃষক শুধু অর্ডার করা পরিমাণই তুলবেন, আগে থেকে ঠিক করা দামে। পরিকল্পিত কেএফপি-৩ মাঠ-প্রোব মাটি, বাতাস ও আলোর সাতটি মান মাপা, এআই মডেলের জন্য ফসলের ছবি তোলা এবং কৃষকের সাথে বাংলায় কথা বলার জন্য নকশা করা হয়েছে।
+
+এর মূল বৈশিষ্ট্য হলো সেফ-হারভেস্ট লক। ২০২৩ সালের একটি গবেষণায় বাংলাদেশে প্রায় ২৯% সবজির নমুনায় কীটনাশকের অবশিষ্টাংশ পাওয়া গেছে, প্রায়ই স্প্রে করার পর খুব তাড়াতাড়ি ফসল তোলার কারণে। শেষ স্প্রের অপেক্ষার সময় শেষ না হওয়া পর্যন্ত এই লক জমিটিকে ফসল তোলার তালিকার বাইরে রাখে। কৃষক প্রতিটি স্প্রে অ্যাপে লিখে রাখবেন, প্রোবের পরীক্ষামূলক স্প্রে-সাক্ষী এমন স্প্রের দিকে নজর রাখবে যা কেউ লেখেনি, এবং বিক্রির আগে প্রতিটি লট আমাদের হাবে পরীক্ষা করা হবে। প্রতিটি প্যাকেটের কিউআর কোডে জমি, স্প্রে এবং পরীক্ষার ফল দেখা যাবে।
+
+বর্তমানে প্রোবের নকশা, অ্যাপের ক্লিকযোগ্য প্রোটোটাইপ এবং ভার্চুয়াল ফিল্ড ল্যাব সিমুলেটর তৈরি হয়েছে। সিইএস ২০২৭-এ আমরা একটি টেবিল-টপ ডেমো ইউনিট দেখানোর পরিকল্পনা করছি। পরবর্তী ধাপ ঢাকা ও চট্টগ্রামের পরিবার এবং নরসিংদী, সীতাকুণ্ড ও ভোলার কৃষকদের নিয়ে একটি পেইড সেফ-বক্স পাইলট। কৃষক এআই কখনো দাবি করে না যে সবজি "কীটনাশকমুক্ত"; বরং প্রমাণ দেখায়।
+
+50-WORD COMMENT (impact, readiness, next step)
+Impact: safer vegetables for families and a fair, agreed price for farmers, every spray and test traced to the field. Readiness: TRL 3; probe design, app prototype and simulator done, demo unit planned for CES. Next: a paid pilot with Dhaka and Chattogram families and Narsingdi, Sitakunda and Bhola farmers in 2027.
+
+TEAM
+S.M. Abdullah (Faraby), Founder & CEO · Mohammed Towhiduzzaman (Towhid), Co-founder & CTO · Sharif Ferdous Al-Islam (Arko), Co-founder & CFO · Mohammed Soaibul Haque Chowdhury (Shoyeb), Co-founder & COO
+
+WEBSITE: https://www.birikkhiagri.tech/
+CONTACT: S.M. Abdullah, Founder & CEO · birikkhiagritech@gmail.com · +880 1711 939 214 (WhatsApp)
+
+WHEN YOU WRITE ABOUT KRISHOK AI
+Please say: "safe vegetables, ordered before harvest", "every spray on record", "screened before sale", "a planned pilot", "the KFP-3 probe (a design, not built yet)".
+Please do not say: "pesticide-free", "residue-free", "organic", "100% safe" or "certified", and do not say that the probe detects pesticides. Nothing is signed yet, and there are no pilot customers yet.
