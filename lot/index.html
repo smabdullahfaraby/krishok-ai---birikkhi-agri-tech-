@@ -38,6 +38,8 @@ ol li:before{content:"";position:absolute;left:-8px;top:3px;width:14px;height:14
 ol li b{display:block}
 ol li span{color:var(--muted);font-size:15px}
 .note{font-size:15px;color:var(--muted)}
+@font-face{font-family:"Noto Sans Bengali";font-weight:400;font-display:swap;src:url("../assets/fonts/noto-sans-bengali-bengali-400-normal.woff2") format("woff2")}
+.bnveg{font-family:"Noto Sans Bengali",sans-serif;font-size:18px;color:var(--green);margin:-2px 0 4px}
 .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
 .btn{display:inline-block;text-decoration:none;font-weight:600;border-radius:10px;padding:11px 16px;border:2px solid var(--green);color:var(--green);background:#fff}
 .btn.solid{background:var(--green);color:#fff}
@@ -50,15 +52,16 @@ footer{text-align:center;font-size:14px;color:var(--muted);padding:6px 16px 26px
 <main>
   <section class="card">
     <div class="kicker">Lot record</div>
-    <h1>Tomato · Plot A</h1>
-    <div class="lotid">Lot LOT-17-SAMPLE · 1 kg pack</div>
+    <h1 id="veg">Tomato · Plot A</h1>
+    <div class="bnveg" id="bn" lang="bn">টমেটো</div>
+    <div class="lotid" id="lotid">Lot LOT-SAMPLE-TOM · 1 kg pack</div>
     <span class="status">RELEASED</span>
   </section>
 
   <section class="card">
     <h2>The field</h2>
     <dl>
-      <dt>Field</dt><dd>Plot A, Narsingdi</dd>
+      <dt>Field</dt><dd id="field">Plot A, Narsingdi</dd>
       <dt>Probe</dt><dd>KFP-3 field probe (a design; not built yet)</dd>
       <dt>Harvest</dt><dd>Picked the morning it was ordered</dd>
     </dl>
@@ -68,9 +71,9 @@ footer{text-align:center;font-size:14px;color:var(--muted);padding:6px 16px 26px
     <h2>Sprays and the lock</h2>
     <ol>
       <li><b>Day 0 · Spray logged</b><span>The farmer logged the spray with a photo of the label: the product, the dose and the time.</span></li>
-      <li><b>Day 0 to 7 · Field LOCKED</b><span>The label's waiting period is 7 days. The field could not be picked during the lock.</span></li>
+      <li><b id="lockh">Day 0 to 7 · Field LOCKED</b><span><span id="lockd">The label's waiting period is 7 days.</span> The field could not be picked during the lock.</span></li>
       <li><b>Spray witness on the probe</b><span>No unlogged spray was flagged (experimental until field-tested).</span></li>
-      <li><b>Day 8 · Field READY</b><span>The waiting period had passed, so the field could be picked.</span></li>
+      <li><b id="readyh">Day 8 · Field READY</b><span>The waiting period had passed, so the field could be picked.</span></li>
     </ol>
   </section>
 
@@ -86,12 +89,30 @@ footer{text-align:center;font-size:14px;color:var(--muted);padding:6px 16px 26px
 
   <section class="card">
     <h2>What this record shows</h2>
-    <p class="note" style="margin:0">Farmers may still spray when a crop needs it. The record shows what was sprayed, how long the field waited, and the hub result. The probe records likely spray events; it does not test vegetables for residue. Until real lots exist, this is a sample.</p>
+    <p class="note" style="margin:0">Farmers may still spray when a crop needs it. The record shows what was sprayed, how long the field waited, and the hub result. The probe records likely spray events; it does not test vegetables for residue. Until real lots exist, this is a sample, and its waiting periods are illustrative: real ones come from each product's label.</p>
     <div class="btns"><a class="btn solid" href="../lab/">Try the Virtual Field Lab</a><a class="btn" href="../#how">How it works</a><a class="btn" href="../#register">Register interest</a></div>
   </section>
 </main>
 <footer>Krishok AI by Birikkhi Agri Tech · <a href="../">www.birikkhiagri.tech</a><br>We count visits without cookies and collect no personal data.</footer>
 <script>
+(function(){
+  // Sample lots for the CES sample packs; each pack label's QR code adds ?v=<vegetable>
+  var L={
+    tomato:{n:'Tomato',bn:'টমেটো',plot:'Plot A, Narsingdi',id:'TOM',pack:'1 kg pack',wait:7},
+    brinjal:{n:'Brinjal',bn:'বেগুন',plot:'Plot B, Narsingdi',id:'BRI',pack:'1 kg pack',wait:10},
+    cauliflower:{n:'Cauliflower',bn:'ফুলকপি',plot:'Plot C, Sitakunda',id:'CAU',pack:'1 head, about 700 g',wait:14},
+    bean:{n:'Country bean',bn:'শিম',plot:'Plot D, Bhola',id:'BEA',pack:'500 g pack',wait:7},
+    chilli:{n:'Green chilli',bn:'কাঁচা মরিচ',plot:'Plot E, Sitakunda',id:'CHI',pack:'250 g pack',wait:5},
+    amaranth:{n:'Red amaranth',bn:'লাল শাক',plot:'Plot F, Bhola',id:'AMA',pack:'1 bunch, about 250 g',wait:7}
+  };
+  var k=(new URLSearchParams(location.search).get('v')||'tomato').toLowerCase(), d=L[k]||L.tomato;
+  var set=function(id,t){var e=document.getElementById(id); if(e) e.textContent=t;};
+  set('veg', d.n+' · '+d.plot.split(',')[0]); set('bn', d.bn);
+  set('lotid','Lot LOT-SAMPLE-'+d.id+' · '+d.pack); set('field', d.plot);
+  set('lockh','Day 0 to '+d.wait+' · Field LOCKED'); set('lockd',"The label's waiting period is "+d.wait+' days.');
+  set('readyh','Day '+(d.wait+1)+' · Field READY');
+  document.title='Sample lot record: '+d.n+' · Krishok AI';
+})();
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||!window.goatcounter||!window.goatcounter.count)return;var h=a.getAttribute('href'),n=null;
 if(h.indexOf('forms.gle')>-1)n='click-form';else if(h.indexOf('wa.me')>-1)n='click-whatsapp';else if(h.indexOf('mailto:')===0)n='click-email';else if(/(^|\/)docs\/[^\/]+\.pdf$/i.test(h))n='download-'+h.split('/').pop().replace(/\.pdf$/i,'');
 if(n)window.goatcounter.count({path:n,title:location.pathname,event:true});});
