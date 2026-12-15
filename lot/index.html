@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sample lot record · Krishok AI</title>
+<meta name="description" content="A sample Krishok AI lot record: the field, every spray, the lock dates and the hub screen. Not a real lot.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://www.birikkhiagri.tech/lot/">
+<link rel="icon" href="../assets/img/krishok_ai_mark.png">
+<meta name="theme-color" content="#073e33">
+<style>
+@font-face{font-family:"Barlow";font-weight:400;font-display:swap;src:url("../assets/fonts/barlow-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:"Barlow";font-weight:600;font-display:swap;src:url("../assets/fonts/barlow-latin-600-normal.woff2") format("woff2")}
+@font-face{font-family:"Montserrat";font-weight:800;font-display:swap;src:url("../assets/fonts/montserrat-latin-800-normal.woff2") format("woff2")}
+:root{--deep:#073e33;--green:#006a4e;--leaf:#188b64;--sun:#e8c06a;--red:#f42a41;--mist:#eef6f2;--ink:#0e2a21;--muted:#41544c;--line:#dfe8e3}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Barlow",Arial,sans-serif;font-size:17px;line-height:1.5;color:var(--ink);background:var(--mist)}
+a{color:var(--green)}
+.top{background:var(--deep);color:#fff;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.top img{height:34px;display:block}
+.top a{color:#fff;font-weight:600;font-size:15px;text-decoration:none;border:1px solid rgba(255,255,255,.35);border-radius:8px;padding:6px 10px}
+.sample{background:var(--red);color:#fff;text-align:center;font-weight:600;font-size:15px;padding:8px 14px;letter-spacing:.3px}
+main{max-width:560px;margin:0 auto;padding:18px 16px 28px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:14px}
+.kicker{font-size:13px;font-weight:600;letter-spacing:1.2px;text-transform:uppercase;color:var(--green)}
+h1{font-family:"Montserrat",Arial,sans-serif;font-weight:800;font-size:26px;line-height:1.15;margin:4px 0 6px}
+.lotid{font-size:15px;color:var(--muted)}
+.status{display:inline-block;margin-top:12px;background:var(--green);color:#fff;font-weight:600;border-radius:999px;padding:5px 14px;font-size:15px;letter-spacing:.5px}
+dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:10px 14px}
+dt{font-weight:600;color:var(--muted);font-size:15px}
+dd{margin:0}
+h2{font-family:"Montserrat",Arial,sans-serif;font-weight:800;font-size:19px;margin:0 0 10px}
+ol{list-style:none;margin:0;padding:0}
+ol li{position:relative;padding:0 0 16px 28px;border-left:2px solid var(--line);margin-left:7px}
+ol li:last-child{border-left-color:transparent;padding-bottom:0}
+ol li:before{content:"";position:absolute;left:-8px;top:3px;width:14px;height:14px;border-radius:50%;background:var(--leaf);border:2px solid #fff;box-shadow:0 0 0 1px var(--leaf)}
+ol li b{display:block}
+ol li span{color:var(--muted);font-size:15px}
+.note{font-size:15px;color:var(--muted)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.btn{display:inline-block;text-decoration:none;font-weight:600;border-radius:10px;padding:11px 16px;border:2px solid var(--green);color:var(--green);background:#fff}
+.btn.solid{background:var(--green);color:#fff}
+footer{text-align:center;font-size:14px;color:var(--muted);padding:6px 16px 26px}
+</style>
+</head>
+<body>
+<header class="top"><a href="../" style="border:0;padding:0"><img src="../assets/img/krishok_ai_logo_dark.png" alt="Krishok AI by Birikkhi"></a><a href="../">Home</a></header>
+<div class="sample" role="note">Sample record · not a real lot · CES 2027 demo</div>
+<main>
+  <section class="card">
+    <div class="kicker">Lot record</div>
+    <h1>Tomato · Plot A</h1>
+    <div class="lotid">Lot LOT-17-SAMPLE · 1 kg pack</div>
+    <span class="status">RELEASED</span>
+  </section>
+
+  <section class="card">
+    <h2>The field</h2>
+    <dl>
+      <dt>Field</dt><dd>Plot A, Narsingdi</dd>
+      <dt>Probe</dt><dd>KFP-3 field probe (a design; not built yet)</dd>
+      <dt>Harvest</dt><dd>Picked the morning it was ordered</dd>
+    </dl>
+  </section>
+
+  <section class="card">
+    <h2>Sprays and the lock</h2>
+    <ol>
+      <li><b>Day 0 · Spray logged</b><span>The farmer logged the spray with a photo of the label: the product, the dose and the time.</span></li>
+      <li><b>Day 0 to 7 · Field LOCKED</b><span>The label's waiting period is 7 days. The field could not be picked during the lock.</span></li>
+      <li><b>Spray witness on the probe</b><span>No unlogged spray was flagged (experimental until field-tested).</span></li>
+      <li><b>Day 8 · Field READY</b><span>The waiting period had passed, so the field could be picked.</span></li>
+    </ol>
+  </section>
+
+  <section class="card">
+    <h2>At the packing hub</h2>
+    <dl>
+      <dt>Hub screen</dt><dd>Pass (rapid screen on every lot)</dd>
+      <dt>Lab sample</dt><dd>Not selected this week</dd>
+      <dt>Status</dt><dd>RELEASED: the lot can be packed</dd>
+    </dl>
+    <p class="note">A lot that does not pass is not sold. It is held and sent to a laboratory.</p>
+  </section>
+
+  <section class="card">
+    <h2>What this record shows</h2>
+    <p class="note" style="margin:0">Farmers may still spray when a crop needs it. The record shows what was sprayed, how long the field waited, and the hub result. The probe records likely spray events; it does not test vegetables for residue. Until real lots exist, this is a sample.</p>
+    <div class="btns"><a class="btn solid" href="../lab/">Try the Virtual Field Lab</a><a class="btn" href="../#how">How it works</a><a class="btn" href="../#register">Register interest</a></div>
+  </section>
+</main>
+<footer>Krishok AI by Birikkhi Agri Tech · <a href="../">www.birikkhiagri.tech</a><br>We count visits without cookies and collect no personal data.</footer>
+<script>
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||!window.goatcounter||!window.goatcounter.count)return;var h=a.getAttribute('href'),n=null;
+if(h.indexOf('forms.gle')>-1)n='click-form';else if(h.indexOf('wa.me')>-1)n='click-whatsapp';else if(h.indexOf('mailto:')===0)n='click-email';else if(/(^|\/)docs\/[^\/]+\.pdf$/i.test(h))n='download-'+h.split('/').pop().replace(/\.pdf$/i,'');
+if(n)window.goatcounter.count({path:n,title:location.pathname,event:true});});
+</script>
+<script data-goatcounter="https://birikkhiagri.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
