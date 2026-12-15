@@ -10,13 +10,14 @@
 </p>
 
 <p align="center">
-  <a href="https://smabdullahfaraby.github.io/krishok-ai---birikkhi-agri-tech-/"><b>🌐 Document room</b></a> ·
-  <a href="https://smabdullahfaraby.github.io/krishok-ai---birikkhi-agri-tech-/lab/"><b>🧪 Virtual Field Lab (live demo)</b></a> ·
-  <a href="https://smabdullahfaraby.github.io/krishok-ai---birikkhi-agri-tech-/story/"><b>📜 The story (scroll page)</b></a> ·
-  <a href="https://smabdullahfaraby.github.io/krishok-ai---birikkhi-agri-tech-/#film"><b>🎬 90-second video</b></a> ·
-  <a href="https://smabdullahfaraby.github.io/krishok-ai---birikkhi-agri-tech-/#probe-film"><b>🛰️ 3D probe film</b></a> ·
+  <a href="https://www.birikkhiagri.tech/"><b>🌐 Document room</b></a> ·
+  <a href="https://www.birikkhiagri.tech/lab/"><b>🧪 Virtual Field Lab (live demo)</b></a> ·
+  <a href="https://www.birikkhiagri.tech/story/"><b>📜 The story (scroll page)</b></a> ·
+  <a href="https://www.birikkhiagri.tech/#film"><b>🎬 90-second video</b></a> ·
+  <a href="https://www.birikkhiagri.tech/#how"><b>🛰️ 3D probe film</b></a> ·
   <a href="docs/Krishok_AI_Project_Brief_v6.pdf"><b>📄 Project brief</b></a> ·
-  <a href="https://smabdullahfaraby.github.io/krishok-ai---birikkhi-agri-tech-/usa/"><b>🇺🇸 For US farms</b></a>
+  <a href="https://www.birikkhiagri.tech/usa/"><b>🇺🇸 For US farms</b></a> ·
+  <a href="https://www.birikkhiagri.tech/bn/"><b>বাংলা</b></a>
 </p>
 
 ![Krishok AI Virtual Field Lab](photos/Virtual_Field_Lab_overview.png)
@@ -94,7 +95,7 @@ Progress, test methods and results are tracked in **[EVIDENCE.md](EVIDENCE.md)**
 
 ## Try it
 
-**Online (nothing to install):** open the [document room](https://smabdullahfaraby.github.io/krishok-ai---birikkhi-agri-tech-/) or go straight to the [Virtual Field Lab](https://smabdullahfaraby.github.io/krishok-ai---birikkhi-agri-tech-/lab/).
+**Online (nothing to install):** open the [document room](https://www.birikkhiagri.tech/) or go straight to the [Virtual Field Lab](https://www.birikkhiagri.tech/lab/).
 
 ### Demo guide (2 minutes)
 
@@ -111,7 +112,7 @@ Everything in the lab is synthetic. Nothing is connected to real equipment.
 
 ## For US farms
 
-Krishok AI started in Bangladesh, and the probe is designed for US vegetable and fruit farms too. The [USA page](https://smabdullahfaraby.github.io/krishok-ai---birikkhi-agri-tech-/usa/) explains it for US growers: a timed record of every spray, a countdown of the label's pre-harvest interval (PHI) and restricted-entry interval (REI), and flags for likely spray or drift events that nobody logged (experimental). It has no field lock or hold. Nothing is running in the US yet: we test first in Bangladesh in 2027 and are looking for US farms, extension services and universities to run field tests with us later.
+Krishok AI started in Bangladesh, and the probe is designed for US vegetable and fruit farms too. The [USA page](https://www.birikkhiagri.tech/usa/) explains it for US growers: a timed record of every spray, a countdown of the label's pre-harvest interval (PHI) and restricted-entry interval (REI), and flags for likely spray or drift events that nobody logged (experimental). It has no field lock or hold. Nothing is running in the US yet: we test first in Bangladesh in 2027 and are looking for US farms, extension services and universities to run field tests with us later.
 
 Take-away files: the [US flyer](docs/Krishok_AI_US_Farms_Flyer.pdf) (2 pages) and the [US station card](docs/Krishok_AI_Station_Card_A5_US.pdf) (A5).
 
@@ -157,7 +158,7 @@ Later: super shops, retail and restaurants, export, a platform for other farms a
 
 ## Investors and partners
 
-The investor deck, the Safe-Harvest Lock technical specification and the detailed budget are shared on request under a short NDA. Use the **Request the materials** button in the [document room](https://smabdullahfaraby.github.io/krishok-ai---birikkhi-agri-tech-/#investors).
+The investor deck, the Safe-Harvest Lock technical specification and the detailed budget are shared on request under a short NDA. Use the **Request the materials** button in the [document room](https://www.birikkhiagri.tech/#investors).
 
 ## Sources
 
