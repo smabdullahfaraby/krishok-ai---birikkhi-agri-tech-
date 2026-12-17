@@ -192,6 +192,8 @@ h3{font-family:var(--head);font-weight:800;color:var(--ink)}
 .team .role{display:block;font-family:"Barlow",system-ui,sans-serif;font-weight:600;font-size:12px;letter-spacing:.8px;text-transform:uppercase;color:var(--green)}
 .team b{display:block;font-family:var(--head);font-weight:800;font-size:17px;line-height:1.25;color:var(--ink);margin:6px 0 6px}
 .team span.d{font-size:15px;color:#41544c}
+.team img.face{display:block;width:56px;height:56px;border-radius:50%;object-fit:cover;border:2px solid var(--leaf);margin:0 0 10px}
+.problem small a{color:inherit}
 .more{margin-top:18px;display:grid;gap:10px}
 .more p{margin:0;font-size:15.5px;color:var(--muted);max-width:62ch}
 .more p b{font-family:"Barlow",system-ui,sans-serif;font-weight:600;color:var(--ink);font-size:14px}
@@ -391,11 +393,10 @@ h3,.lock b,.status b,.team b,.duo a.door b{font-weight:600}
       <h1>নিরাপদ সবজি,<br> তোলার আগেই অর্ডার।</h1>
       <p class="en" lang="en">Safe vegetables, ordered before harvest.</p>
       <p class="copy">কৃষক এআই ঢাকা ও চট্টগ্রামের পরিবারের জন্য একটি পরিকল্পিত নিরাপদ সবজির বাক্স। পরিবারগুলো ফসল তোলার আগেই অর্ডার দেবে। শেষ স্প্রের পর লেবেলে লেখা অপেক্ষার সময় শেষ না হওয়া পর্যন্ত প্রতিটি খেত লক থাকবে, আর বিক্রির আগে প্রতিটি লট পরীক্ষা করা হবে।</p>
-      <p class="stage"><b>এখন</b><span>TRL 3: একটি প্রোবের নকশা, একটি অ্যাপ প্রোটোটাইপ ও একটি সিমুলেটর। CES 2027-এ লক্ষ্য TRL 4, টেবিলে রাখা একটি চালু ডেমো ইউনিট দিয়ে। পাইলট এখনো শুরু হয়নি।</span></p>
+      <p class="stage"><b>এখন</b><span>একটি প্রোবের নকশা, একটি অ্যাপ প্রোটোটাইপ ও একটি চালু সিমুলেটর। CES 2027-এ: টেবিলে রাখা একটি চালু ডেমো ইউনিট। পাইলট এখনো শুরু হয়নি।</span></p>
       <div class="btns">
-        <a class="btn gold" href="../lab/" target="_blank" rel="noopener">চেষ্টা করে দেখুন: ভার্চুয়াল ফিল্ড ল্যাব (নমুনা ডেটা, ইংরেজিতে)</a>
+        <a class="btn gold" href="#register">কৃষক ও পরিবার: আগ্রহ জানান</a>
         <a class="btn ghost" href="#film"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/></svg>৯০ সেকেন্ডের ভিডিও দেখুন</a>
-        <a class="tlink" href="#register">কৃষক ও পরিবার: আগ্রহ জানান →</a>
       </div>
       <p class="meta">বাংলাদেশ ইনোভেটস প্যাভিলিয়ন · CES 2027 · লাস ভেগাস, ৬–৯ জানুয়ারি ২০২৭ · স্টেশন ১৩</p>
     </div>
@@ -417,7 +418,7 @@ h3,.lock b,.status b,.team b,.duo a.door b{font-weight:600}
 <div class="problem">
   <div class="wrap">
     <div class="num" aria-hidden="true">২৯%</div>
-    <p><strong>সবজির ২৯% নমুনায় কীটনাশকের অবশিষ্টাংশ পাওয়া গেছে, আর তার ৭৩% নিরাপদ সীমার ওপরে।</strong> দেখে কেউ বুঝতে পারেন না কোনটা কেমন। তাই কৃষক এআই প্রতিটি লটের পেছনের রেকর্ড দেখাবে।<small>সূত্র: Toxicology Reports, ২০২৩।</small></p>
+    <p><strong>সবজির ২৯% নমুনায় কীটনাশকের অবশিষ্টাংশ পাওয়া গেছে, আর তার ৭৩% নিরাপদ সীমার ওপরে।</strong> দেখে কেউ বুঝতে পারেন না কোনটা কেমন। তাই কৃষক এআই প্রতিটি লটের পেছনের রেকর্ড দেখাবে।<small>সূত্র: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10497734">Toxicology Reports, ২০২৩</a> (১,৫৭৭টি নমুনার পর্যালোচনা)।</small></p>
   </div>
 </div>
 
@@ -584,7 +585,7 @@ h3,.lock b,.status b,.team b,.duo a.door b{font-weight:600}
       <h2>প্রকৌশলী ও নির্মাতাদের দল, নেতৃত্বে এমন একজন প্রতিষ্ঠাতা যিনি কারখানা চালিয়েছেন ও রপ্তানি করেছেন।</h2>
       <p class="lead">এস.এম. আবদুল্লাহ ২০১৯ সালে বিরিক্ষি শুরু করেন, আর ২০২০ থেকে ২০২৪ পর্যন্ত ভোলায় ১৪ জন কর্মীর একটি সুপারি পাতার থালা-বাটির কারখানা চালিয়েছেন, যেখান থেকে কানাডায় রপ্তানি হয়েছে। <a href="../founder/">প্রতিষ্ঠাতার গল্প (ইংরেজিতে) →</a> প্রতিষ্ঠাতা ছাড়া সবাই খণ্ডকালীন কাজ করেন।</p>
       <ul class="team">
-        <li><span class="role">প্রতিষ্ঠাতা ও সিইও</span><b><a href="../founder/">S.M. Abdullah (Faraby)</a></b><span class="d">প্রথম ধাপের বিনিয়োগের পর থেকে পূর্ণকালীন। অংশীদারি, কৃষক, বিনিয়োগকারী ও অর্থ।</span></li>
+        <li><img class="face" src="../assets/img/founder_abdullah.jpg" alt="S.M. Abdullah (Faraby)" width="600" height="600" loading="lazy"><span class="role">প্রতিষ্ঠাতা ও সিইও</span><b><a href="../founder/">S.M. Abdullah (Faraby)</a></b><span class="d">প্রথম ধাপের বিনিয়োগের পর থেকে পূর্ণকালীন। অংশীদারি, কৃষক, বিনিয়োগকারী ও অর্থ।</span></li>
         <li><span class="role">সহ-প্রতিষ্ঠাতা ও সিটিও</span><b>Mohammed Towhiduzzaman (Towhid)</b><span class="d">হার্ডওয়্যার ও অ্যাপের নেতৃত্বে।</span></li>
         <li><span class="role">সহ-প্রতিষ্ঠাতা ও সিএফও</span><b>Sharif Ferdous Al-Islam (Arko)</b><span class="d">বিনিয়োগকারী, অর্থ ও অনলাইন উপস্থিতি।</span></li>
         <li><span class="role">সহ-প্রতিষ্ঠাতা ও সিওও</span><b>Mohammed Soaibul Haque Chowdhury (Shoyeb)</b><span class="d">পাইলট পরিচালনা: হাব, প্যাকিং ও ডেলিভারি।</span></li>

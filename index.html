@@ -192,6 +192,8 @@ h3{font-family:var(--head);font-weight:800;color:var(--ink)}
 .team .role{display:block;font-family:"Barlow",system-ui,sans-serif;font-weight:600;font-size:12px;letter-spacing:.8px;text-transform:uppercase;color:var(--green)}
 .team b{display:block;font-family:var(--head);font-weight:800;font-size:17px;line-height:1.25;color:var(--ink);margin:6px 0 6px}
 .team span.d{font-size:15px;color:#41544c}
+.team img.face{display:block;width:56px;height:56px;border-radius:50%;object-fit:cover;border:2px solid var(--leaf);margin:0 0 10px}
+.problem small a{color:inherit}
 .more{margin-top:18px;display:grid;gap:10px}
 .more p{margin:0;font-size:15.5px;color:var(--muted);max-width:62ch}
 .more p b{font-family:"Barlow",system-ui,sans-serif;font-weight:600;color:var(--ink);font-size:14px}
@@ -377,12 +379,10 @@ header.top .lang:hover{background:rgba(255,255,255,.1)}
       <h1>Safe vegetables,<br> ordered before harvest.</h1>
       <p class="bn" lang="bn">নিরাপদ সবজি, তোলার আগেই অর্ডার।</p>
       <p class="copy">Krishok AI is a planned safe vegetable box for families in Dhaka and Chattogram. Families will order before the harvest. Each field will stay locked until the waiting period after its last spray has passed, and every lot will be screened before it is sold.</p>
-      <p class="stage"><b>Stage</b><span>TRL 3 today: a probe design, an app prototype and a simulator. Target TRL 4 at CES 2027 with a working table-top demo unit. No pilot yet.</span></p>
+      <p class="stage"><b>Today</b><span>A probe design, an app prototype and a working simulator. At CES 2027: a working table-top demo unit. No pilot yet.</span></p>
       <div class="btns">
         <a class="btn gold" href="lab/" target="_blank" rel="noopener">Try it: Virtual Field Lab (simulated data)</a>
         <a class="btn ghost" href="#film"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/></svg>Watch the 90-second film</a>
-        <a class="tlink" href="#register">Farmers and families: register interest →</a>
-        <a class="tlink" href="#contact">Investors: request the materials →</a>
       </div>
       <p class="meta">Bangladesh Innovates pavilion · CES 2027 · Las Vegas, 6–9 January 2027 · Station 13</p>
     </div>
@@ -404,7 +404,7 @@ header.top .lang:hover{background:rgba(255,255,255,.1)}
 <div class="problem">
   <div class="wrap">
     <div class="num" aria-hidden="true">29%</div>
-    <p><strong>29% of vegetable samples carried pesticide residue, and 73% of those were above safe limits.</strong> A shopper cannot tell which is which by looking. Krishok AI will show the record behind every lot instead.<small>Source: Toxicology Reports, 2023.</small></p>
+    <p><strong>29% of vegetable samples carried pesticide residue, and 73% of those were above safe limits.</strong> A shopper cannot tell which is which by looking. Krishok AI will show the record behind every lot instead.<small>Source: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10497734">Pesticides in vegetable production in Bangladesh, Toxicology Reports, 2023</a> (a review of 1,577 samples).</small></p>
   </div>
 </div>
 
@@ -571,7 +571,7 @@ header.top .lang:hover{background:rgba(255,255,255,.1)}
       <h2>Engineers and builders, led by a founder who has manufactured and exported.</h2>
       <p class="lead">S.M. Abdullah started Birikkhi in 2019 and, from 2020 to 2024, ran a 14-employee areca-leaf tableware factory in Bhola that exported to Canada. Everyone except the founder works part time; roles agreed on 4 December 2026. <a href="founder/">Read the founder's story →</a></p>
       <ul class="team">
-        <li><span class="role">Founder &amp; CEO</span><b><a href="founder/">S.M. Abdullah (Faraby)</a></b><span class="d">Full time from the first tranche. Partnerships, farmers, investors and finance.</span></li>
+        <li><img class="face" src="assets/img/founder_abdullah.jpg" alt="S.M. Abdullah (Faraby)" width="600" height="600" loading="lazy"><span class="role">Founder &amp; CEO</span><b><a href="founder/">S.M. Abdullah (Faraby)</a></b><span class="d">Full time from the first tranche. Partnerships, farmers, investors and finance.</span></li>
         <li><span class="role">Co-founder &amp; CTO</span><b>Mohammed Towhiduzzaman (Towhid)</b><span class="d">Leads hardware and the app.</span></li>
         <li><span class="role">Co-founder &amp; CFO</span><b>Sharif Ferdous Al-Islam (Arko)</b><span class="d">Investors, finance and online presence.</span></li>
         <li><span class="role">Co-founder &amp; COO</span><b>Mohammed Soaibul Haque Chowdhury (Shoyeb)</b><span class="d">Pilot operations: hubs, packing and delivery.</span></li>
