@@ -94,24 +94,127 @@ footer{text-align:center;font-size:14px;color:var(--muted);padding:6px 16px 26px
   </section>
 </main>
 <footer>Krishok AI by Birikkhi Agri Tech · <a href="../">www.birikkhiagri.tech</a><br>We count visits without cookies and collect no personal data.</footer>
+<script src="config.js"></script>
 <script>
 (function(){
-  // Sample lots for the CES sample packs; each pack label's QR code adds ?v=<vegetable>
-  var L={
-    tomato:{n:'Tomato',bn:'টমেটো',plot:'Plot A, Narsingdi',id:'TOM',pack:'1 kg pack',wait:7},
-    brinjal:{n:'Brinjal',bn:'বেগুন',plot:'Plot B, Narsingdi',id:'BRI',pack:'1 kg pack',wait:10},
-    cauliflower:{n:'Cauliflower',bn:'ফুলকপি',plot:'Plot C, Sitakunda',id:'CAU',pack:'1 head, about 700 g',wait:14},
-    bean:{n:'Country bean',bn:'শিম',plot:'Plot D, Bhola',id:'BEA',pack:'500 g pack',wait:7},
-    chilli:{n:'Green chilli',bn:'কাঁচা মরিচ',plot:'Plot E, Sitakunda',id:'CHI',pack:'250 g pack',wait:5},
-    amaranth:{n:'Red amaranth',bn:'লাল শাক',plot:'Plot F, Bhola',id:'AMA',pack:'1 bunch, about 250 g',wait:7}
-  };
-  var k=(new URLSearchParams(location.search).get('v')||'tomato').toLowerCase(), d=L[k]||L.tomato;
+  var q=new URLSearchParams(location.search);
   var set=function(id,t){var e=document.getElementById(id); if(e) e.textContent=t;};
-  set('veg', d.n+' · '+d.plot.split(',')[0]); set('bn', d.bn);
+  // Vegetable names (English and Bangla) used by both sample and real lots
+  var V={
+    tomato:{n:'Tomato',bn:'টমেটো'}, brinjal:{n:'Brinjal',bn:'বেগুন'}, cauliflower:{n:'Cauliflower',bn:'ফুলকপি'},
+    bean:{n:'Country bean',bn:'শিম'}, chilli:{n:'Green chilli',bn:'কাঁচা মরিচ'}, amaranth:{n:'Red amaranth',bn:'লাল শাক'}
+  };
+
+  var MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  // ---------- Real lot: ?id=<lot code> ----------
+  var id=(q.get('id')||'').trim();
+  if(id){ showReal(id); return; }
+
+  // ---------- Sample lots for the CES sample packs: ?v=<vegetable> ----------
+  var L={
+    tomato:{plot:'Plot A, Narsingdi',id:'TOM',pack:'1 kg pack',wait:7},
+    brinjal:{plot:'Plot B, Narsingdi',id:'BRI',pack:'1 kg pack',wait:10},
+    cauliflower:{plot:'Plot C, Sitakunda',id:'CAU',pack:'1 head, about 700 g',wait:14},
+    bean:{plot:'Plot D, Bhola',id:'BEA',pack:'500 g pack',wait:7},
+    chilli:{plot:'Plot E, Sitakunda',id:'CHI',pack:'250 g pack',wait:5},
+    amaranth:{plot:'Plot F, Bhola',id:'AMA',pack:'1 bunch, about 250 g',wait:7}
+  };
+  var k=(q.get('v')||'tomato').toLowerCase(); if(!L[k]) k='tomato';
+  var d=L[k], v=V[k];
+  set('veg', v.n+' · '+d.plot.split(',')[0]); set('bn', v.bn);
   set('lotid','Lot LOT-SAMPLE-'+d.id+' · '+d.pack); set('field', d.plot);
   set('lockh','Day 0 to '+d.wait+' · Field LOCKED'); set('lockd',"The label's waiting period is "+d.wait+' days.');
   set('readyh','Day '+(d.wait+1)+' · Field READY');
-  document.title='Sample lot record: '+d.n+' · Krishok AI';
+  document.title='Sample lot record: '+v.n+' · Krishok AI';
+
+  // ---------- helpers ----------
+  function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function csv(text){ // small CSV parser (quotes, commas, new lines)
+    var rows=[],row=[],f='',i=0,inq=false,c;
+    for(;i<text.length;i++){c=text[i];
+      if(inq){ if(c=='"'){ if(text[i+1]=='"'){f+='"';i++;} else inq=false; } else f+=c; }
+      else if(c=='"') inq=true; else if(c==','){row.push(f);f='';}
+      else if(c=='\n'||c=='\r'){ if(c=='\r'&&text[i+1]=='\n') i++; row.push(f);f=''; rows.push(row); row=[]; }
+      else f+=c; }
+    if(f!==''||row.length){row.push(f); rows.push(row);}
+    var h=(rows.shift()||[]).map(function(x){return x.trim().toLowerCase();});
+    return rows.filter(function(r){return r.join('').trim()!=='';}).map(function(r){var o={};h.forEach(function(k,j){o[k]=(r[j]||'').trim();});return o;});
+  }
+  function day(s){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||''); return m?new Date(+m[1],+m[2]-1,+m[3]):null;}
+  function fmt(dt){return dt? dt.getDate()+' '+MON[dt.getMonth()]+' '+dt.getFullYear():'';}
+  function addDays(dt,n){var x=new Date(dt); x.setDate(x.getDate()+n); return x;}
+
+  function page(html,title,banner){
+    var b=document.querySelector('.sample');
+    if(b){ b.textContent=banner; b.style.background=banner.indexOf('Pilot')===0?'#006a4e':'#41544c'; }
+    document.querySelector('main').innerHTML=html; document.title=title;
+    var desc=document.querySelector('meta[name=description]'); if(desc) desc.setAttribute('content',title);
+  }
+  function msg(h,t){
+    page('<section class="card"><div class="kicker">Lot record</div><h1>'+esc(h)+'</h1><p>'+t+'</p>'+
+      '<div class="btns"><a class="btn solid" href="https://wa.me/8801711939214">Ask us on WhatsApp</a><a class="btn" href="./">See a sample record</a></div></section>',
+      h+' · Krishok AI','Lot record');
+  }
+
+  function showReal(id){
+    var C=window.KRISHOK_LOTS||{};
+    if(!C.lotsCsv){ msg('Real lot records start with the pilot','Real lot records will appear here when the Krishok AI pilot begins in late January 2027. Until then, you can see a sample record.'); return; }
+    page('<section class="card"><div class="kicker">Lot record</div><h1>Loading lot '+esc(id)+'…</h1></section>','Lot '+id+' · Krishok AI','Pilot lot record');
+    var get=function(u){return u?fetch(u,{cache:'no-store'}).then(function(r){if(!r.ok) throw 0; return r.text();}).then(csv):Promise.resolve([]);};
+    Promise.all([get(C.lotsCsv),get(C.spraysCsv)]).then(function(res){
+      var key=id.toUpperCase();
+      var lot=res[0].filter(function(r){return (r.lot_id||'').toUpperCase()===key;})[0];
+      if(!lot){ msg('We could not find this lot','No lot with the code <b>'+esc(id)+'</b> is in our records. Please check the code on the pack, or send us a message.'); return; }
+      var sp=res[1].filter(function(r){return (r.lot_id||'').toUpperCase()===key;})
+        .map(function(r){var dt=day(r.spray_date),w=parseInt(r.waiting_days,10); return {r:r,dt:dt,w:isNaN(w)?null:w,until:(dt&&!isNaN(w))?addDays(dt,w):null};})
+        .sort(function(a,b){return (a.dt||0)-(b.dt||0);});
+      render(lot,sp);
+    }).catch(function(e){ console.error(e); msg('This record could not load','Please check your internet connection and try again in a minute.'); });
+  }
+
+  function render(L,sp){
+    var vk=(L.vegetable||'').toLowerCase(), v=V[vk]||{n:L.vegetable||'Vegetable',bn:''};
+    var today=new Date(); today.setHours(0,0,0,0);
+    var lockEnd=null; sp.forEach(function(s){ if(s.until&&(!lockEnd||s.until>lockEnd)) lockEnd=s.until; });
+    var hv=day(L.harvested), ref=hv||today, early=!!(hv&&lockEnd&&hv<lockEnd);
+    var hub=(L.hub_screen||'').toLowerCase(), status=(L.status||'').toUpperCase();
+    if(!status){ status= (early||hub==='fail')?'HELD' : hub==='pass'?'RELEASED' : (lockEnd&&today<lockEnd)?'FIELD LOCKED':'GROWING'; }
+    var colour= status==='RELEASED'?'#006a4e' : status==='HELD'?'#c8102e' : '#8a6a12';
+
+    var steps='';
+    if(!sp.length) steps='<li><b>No sprays logged</b><span>The farmer logged no spray on this field for this lot.</span></li>';
+    sp.forEach(function(s){
+      steps+='<li><b>'+esc(fmt(s.dt)||s.r.spray_date)+' · Spray logged</b><span>'+esc(s.r.product||'Product not named')+
+        (s.r.logged_with?' · logged with '+esc(s.r.logged_with):'')+'</span></li>';
+      if(s.until) steps+='<li><b>Field LOCKED until '+esc(fmt(s.until))+'</b><span>The label\'s waiting period is '+s.w+' days. The field could not be picked during the lock.</span></li>';
+    });
+    if(lockEnd) steps+='<li><b>Field READY from '+esc(fmt(lockEnd))+'</b><span>'+
+      (early?'This lot was picked before the waiting period ended, so it is held and not sold.' :
+       ref>=lockEnd?(hv?'The waiting period had passed before the harvest.':'The waiting period has passed, so the field can be picked.') :
+       'The waiting period has not passed yet. The field cannot be picked before this date.')+'</span></li>';
+
+    var field='<dt>Field</dt><dd>'+esc(L.field||'Not given')+'</dd>';
+    if(L.planted) field+='<dt>Planted</dt><dd>'+esc(fmt(day(L.planted))||L.planted)+'</dd>';
+    field+='<dt>Harvest</dt><dd>'+esc(L.harvested?(fmt(day(L.harvested))||L.harvested):'Not harvested yet')+'</dd>';
+    field+='<dt>Probe</dt><dd>'+esc(L.probe||'No probe on this field yet')+'</dd>';
+
+    var hubtxt= hub==='pass'?'Pass (rapid screen)' : hub==='fail'?'Did not pass: the lot is held and sent to a laboratory' : 'Not screened yet';
+    var html=
+      '<section class="card"><div class="kicker">Lot record · pilot</div><h1>'+esc(v.n)+(L.field?' · '+esc(L.field.split(',')[0]):'')+'</h1>'+
+      (v.bn?'<div class="bnveg" lang="bn">'+esc(v.bn)+'</div>':'')+
+      '<div class="lotid">Lot '+esc(L.lot_id)+(L.pack?' · '+esc(L.pack):'')+'</div>'+
+      '<span class="status" style="background:'+colour+'">'+esc(status)+'</span></section>'+
+      '<section class="card"><h2>The field</h2><dl>'+field+'</dl></section>'+
+      '<section class="card"><h2>Sprays and the lock</h2><ol>'+steps+'</ol></section>'+
+      '<section class="card"><h2>At the packing hub</h2><dl><dt>Hub screen</dt><dd>'+esc(hubtxt)+'</dd>'+
+        '<dt>Lab sample</dt><dd>'+esc(L.lab_sample||'Not selected')+'</dd><dt>Status</dt><dd>'+esc(status)+'</dd></dl>'+
+        (L.notes?'<p class="note">'+esc(L.notes)+'</p>':'')+
+        '<p class="note">A lot that does not pass is not sold. It is held and sent to a laboratory.</p></section>'+
+      '<section class="card"><h2>What this record shows</h2><p class="note" style="margin:0">This is a real lot from the Krishok AI pilot. Farmers may still spray when a crop needs it. The record shows what was sprayed, how long the field waited, and the hub result. Waiting periods come from each product\'s label.</p>'+
+        '<div class="btns"><a class="btn solid" href="../#register">Register interest</a><a class="btn" href="../#how">How it works</a></div></section>'+
+      (L.updated?'<p class="note" style="text-align:center">Record updated '+esc(fmt(day(L.updated))||L.updated)+'</p>':'');
+    page(html,'Lot '+L.lot_id+': '+v.n+' · Krishok AI','Pilot lot record · Krishok AI');
+  }
 })();
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||!window.goatcounter||!window.goatcounter.count)return;var h=a.getAttribute('href'),n=null;
 if(h.indexOf('forms.gle')>-1)n='click-form';else if(h.indexOf('wa.me')>-1)n='click-whatsapp';else if(h.indexOf('mailto:')===0)n='click-email';else if(/(^|\/)docs\/[^\/]+\.pdf$/i.test(h))n='download-'+h.split('/').pop().replace(/\.pdf$/i,'');
