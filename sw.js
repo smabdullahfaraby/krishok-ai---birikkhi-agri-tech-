@@ -1,7 +1,7 @@
 /* Krishok AI app: keeps the app and the lot records working on weak internet.
    It handles only the app, the lot page, their fonts and logos, and the two lot record CSVs.
    Every other page of the website goes to the network as normal. */
-var CACHE = 'krishok-app-v1';
+var CACHE = 'krishok-app-v2'; // bump when any file below changes
 var PRECACHE = [
   '/app/', '/app/app.js', '/app/scan.js', '/app/jsqr.min.js', '/app/manifest.webmanifest',
   '/app/icon-192.png', '/app/icon-512.png', '/app/icon-maskable-512.png', '/app/apple-touch-icon.png',
@@ -31,26 +31,43 @@ function ours(url) {
   return CSV.test(url.href);
 }
 
-// Pages, scripts and CSVs: network first, so an update shows at once; the saved copy when offline.
+var SLOW_MS = 3500;
+
+function save(key, res) {
+  if (res && (res.ok || res.type === 'opaque')) {
+    var copy = res.clone();
+    caches.open(CACHE).then(function (c) { c.put(key, copy); });
+  }
+  return res;
+}
+
+// Pages, scripts and CSVs: network first, so an update shows at once.
+// Offline, or when the wifi is too slow (over SLOW_MS), the saved copy is used
+// and the network answer still updates the cache in the background.
+// Keys are exact: the two CSV links differ only in their query (gid=0, gid=1).
 function networkFirst(req, key) {
-  return fetch(req).then(function (res) {
-    if (res && (res.ok || res.type === 'opaque')) {
-      var copy = res.clone();
-      caches.open(CACHE).then(function (c) { c.put(key, copy); });
+  var net = fetch(req).then(function (res) { return save(key, res); });
+  return new Promise(function (resolve) {
+    var done = false;
+    function useCache(orNet) {
+      caches.match(key).then(function (hit) {
+        if (done) return;
+        if (hit) { done = true; resolve(hit); }
+        else if (orNet) { done = true; resolve(Response.error()); }
+      });
     }
-    return res;
-  }).catch(function () {
-    return caches.match(key, { ignoreSearch: true }).then(function (hit) { return hit || Response.error(); });
+    var timer = setTimeout(function () { useCache(false); }, SLOW_MS);
+    net.then(function (res) { if (!done) { done = true; clearTimeout(timer); resolve(res); } },
+             function () { clearTimeout(timer); useCache(true); });
   });
 }
 
-// Fonts, icons and logos: saved copy first.
-function cacheFirst(req) {
+// Fonts, icons and logos: the saved copy at once, refreshed from the network for next time.
+function staleWhileRevalidate(req) {
+  var net = fetch(req).then(function (res) { return res && res.ok ? save(req, res) : res; });
   return caches.match(req).then(function (hit) {
-    return hit || fetch(req).then(function (res) {
-      if (res && res.ok) { var copy = res.clone(); caches.open(CACHE).then(function (c) { c.put(req, copy); }); }
-      return res;
-    });
+    if (hit) { net.catch(function () {}); return hit; }
+    return net;
   });
 }
 
@@ -61,7 +78,7 @@ self.addEventListener('fetch', function (e) {
   if (!ours(url)) return;
   if (CSV.test(url.href)) { e.respondWith(networkFirst(req, url.href)); return; }
   var stat = /\.(woff2|png)$/.test(url.pathname) && url.pathname.indexOf('/app/manifest') !== 0;
-  if (stat) { e.respondWith(cacheFirst(req)); return; }
+  if (stat) { e.respondWith(staleWhileRevalidate(req)); return; }
   // HTML and scripts: the key drops the query, so /lot/?v=... and /lot/?id=... share one saved page.
   e.respondWith(networkFirst(req, url.origin + url.pathname));
 });

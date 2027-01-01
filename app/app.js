@@ -3,6 +3,7 @@
   var $ = function (id) { return document.getElementById(id); };
   var msg = $('msg'), scanner = $('scanner'), video = $('video');
   var stream = null, timer = null, detector = null, canvas = null, busy = false;
+  var starting = false, run = 0, misses = 0, since = 0;
 
   function count(name) {
     if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: name, title: location.pathname, event: true });
@@ -31,12 +32,13 @@
       busy = true;
       detector.detect(video).then(function (codes) {
         busy = false;
-        if (codes && codes.length) found(codes[0].rawValue);
-      }, function () { busy = false; });
+        if (codes && codes.length) { found(codes[0].rawValue); return; }
+        if (Date.now() - since > 4000) useJsQR();
+      }, function () { busy = false; if (++misses >= 3) useJsQR(); });
       return;
     }
     var w = video.videoWidth, h = video.videoHeight;
-    if (!w || !h) return;
+    if (!w || !h || !window.jsQR) return;
     var scale = Math.min(1, 640 / Math.max(w, h));
     canvas = canvas || document.createElement('canvas');
     canvas.width = Math.round(w * scale); canvas.height = Math.round(h * scale);
@@ -47,6 +49,13 @@
     if (code && code.data) found(code.data);
   }
 
+  // The phone's own reader failed or found nothing for 4 s: switch to jsQR.
+  function useJsQR() {
+    if (!detector) return;
+    detector = null;
+    loadJsQR().catch(function () { say('The scanner could not start. Try a sample pack or type the lot code below.', true); stopCamera(); });
+  }
+
   function found(text) {
     var r = window.KrishokScan.parse(text);
     if (r.ok) { openScan(text); return; }
@@ -55,8 +64,11 @@
   }
 
   function startCamera() {
+    if (starting || stream) return Promise.resolve();
+    starting = true; var mine = ++run; misses = 0;
     say('');
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      starting = false;
       say('This phone cannot open the camera here. Try a sample pack or type the lot code below.', true);
       return Promise.resolve();
     }
@@ -68,12 +80,17 @@
     return ready.then(function () {
       return navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false });
     }).then(function (s) {
+      if (mine !== run) { s.getTracks().forEach(function (t) { t.stop(); }); return; } // cancelled meanwhile
       stream = s; scanner.hidden = false;
       video.srcObject = s;
       return video.play();
     }).then(function () {
+      starting = false;
+      if (mine !== run || !stream) return;
+      since = Date.now();
       timer = setInterval(readFrame, 125);
     }).catch(function (e) {
+      starting = false;
       stopCamera();
       var name = e && e.name;
       if (name === 'NotAllowedError' || name === 'SecurityError') say('The camera is off for this app. Allow the camera in your browser settings, or try a sample pack or type the lot code below.', true);
@@ -82,6 +99,7 @@
   }
 
   function stopCamera() {
+    run++; starting = false;
     if (timer) { clearInterval(timer); timer = null; }
     if (stream) { stream.getTracks().forEach(function (t) { t.stop(); }); stream = null; }
     video.srcObject = null; scanner.hidden = true; busy = false;
