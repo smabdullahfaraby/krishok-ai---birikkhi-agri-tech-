@@ -109,6 +109,7 @@ body.inapp{padding-bottom:76px}
     bar.innerHTML='<a href="/app/?scan=1">Scan another pack</a><a href="/app/" class="home">App home</a>';
     document.body.appendChild(bar); document.body.classList.add('inapp');
   }
+  if(inApp&&'serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js',{scope:'/'}).catch(function(){});
   var set=function(id,t){var e=document.getElementById(id); if(e) e.textContent=t;};
   // Vegetable names (English and Bangla) used by both sample and real lots
   var V={

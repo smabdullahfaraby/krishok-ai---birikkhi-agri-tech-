@@ -100,5 +100,23 @@
   });
 
   if (new URLSearchParams(location.search).get('scan') === '1') startCamera();
+
+  // ---------- Install and offline ----------
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(function () {});
+  var card = $('installcard'), btn = $('install'), ios = $('ios'), prompt = null;
+  var standalone = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+  var apple = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  card.hidden = true;
+  if (!standalone && apple) { ios.hidden = false; card.hidden = false; }
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault(); prompt = e;
+    if (!standalone) { btn.hidden = false; card.hidden = false; }
+  });
+  btn.addEventListener('click', function () {
+    if (!prompt) return;
+    prompt.prompt();
+    prompt.userChoice.then(function () { prompt = null; btn.hidden = true; });
+  });
+  window.addEventListener('appinstalled', function () { count('app-install'); card.hidden = true; });
   window.addEventListener('load', function () { setTimeout(function () { count('app-open'); }, 1500); });
 })();

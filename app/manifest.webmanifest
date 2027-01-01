@@ -1,0 +1,18 @@
+{
+  "name": "Krishok AI",
+  "short_name": "Krishok AI",
+  "description": "Scan a Krishok AI pack and see its field record: where it grew, every spray, and when the field was ready to pick.",
+  "id": "/app/",
+  "start_url": "/app/?ref=app",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#073e33",
+  "theme_color": "#073e33",
+  "lang": "en",
+  "icons": [
+    { "src": "/app/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/app/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/app/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

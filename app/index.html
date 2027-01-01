@@ -41,7 +41,7 @@ h2{font-family:"Montserrat",Arial,sans-serif;font-weight:800;font-size:19px;marg
 #code input{flex:1;min-width:0;font:600 17px "Barlow",Arial,sans-serif;padding:11px 12px;border:2px solid var(--line);border-radius:10px;text-transform:uppercase}
 #code input:focus{outline:none;border-color:var(--leaf)}
 #code button,.btn{font:600 17px "Barlow",Arial,sans-serif;border-radius:10px;padding:11px 16px;border:2px solid var(--green);background:var(--green);color:#fff;cursor:pointer}
-#install[hidden],#ios[hidden]{display:none}
+#install[hidden],#ios[hidden],#installcard[hidden]{display:none}
 #ios{margin:0;color:var(--muted);font-size:15px}
 footer{text-align:center;font-size:14px;color:var(--muted);padding:6px 16px 26px}
 /* scanner */
@@ -90,7 +90,7 @@ footer{text-align:center;font-size:14px;color:var(--muted);padding:6px 16px 26px
     <form id="code" autocomplete="off"><input name="code" aria-label="Lot code" placeholder="KAI-…" autocapitalize="characters" spellcheck="false"><button type="submit">Open</button></form>
   </section>
 
-  <section class="card" id="installcard">
+  <section class="card" id="installcard" hidden>
     <h2>Keep it on your phone</h2>
     <p class="sub">Add the app to your home screen. It opens full screen and works on weak internet.</p>
     <button class="btn" id="install" type="button" hidden>Install app</button>
