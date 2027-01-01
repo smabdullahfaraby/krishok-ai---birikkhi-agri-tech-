@@ -52,6 +52,31 @@ footer{text-align:center;font-size:14px;color:var(--muted);padding:6px 16px 26px
 .bar{background:var(--deep);color:#fff;padding:16px 18px;padding-bottom:max(16px,env(safe-area-inset-bottom));text-align:center}
 .bar p{margin:0 0 12px}
 .bar button{font:600 17px "Barlow",Arial,sans-serif;border-radius:10px;padding:11px 26px;border:2px solid #fff;background:transparent;color:#fff;cursor:pointer}
+/* motion (1 January 2027): transforms only; none when the phone asks for less motion */
+.hero{position:relative;overflow:hidden}
+.veg-row{height:66px;margin:-6px -18px 12px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.veg-track{display:flex;width:max-content;animation:roll 26s linear infinite}
+.veg-track svg{width:50px;height:50px;margin:8px 11px;flex:none;animation:bob 2.8s ease-in-out infinite}
+.veg-track svg:nth-child(3n+1){animation-delay:-.9s}.veg-track svg:nth-child(3n+2){animation-delay:-1.8s}
+.veg-track svg:nth-child(4n){animation-duration:3.4s}
+@keyframes roll{to{transform:translateX(-50%)}}
+@keyframes bob{0%,100%{transform:translateY(3px) rotate(-6deg)}50%{transform:translateY(-5px) rotate(6deg)}}
+.scan{animation:glow 2.6s ease-in-out infinite}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(232,192,106,.55)}50%{box-shadow:0 0 0 9px rgba(232,192,106,0)}}
+.scan:active{transform:scale(.97)}
+#samples a{display:grid;grid-template-columns:38px 1fr;column-gap:8px;align-items:center;animation:pop .45s cubic-bezier(.2,.8,.3,1.2) both}
+#samples a svg{width:38px;height:38px;grid-row:span 2;transition:transform .25s}
+#samples a:hover svg,#samples a:active svg{transform:translateY(-4px) rotate(-10deg) scale(1.08)}
+#samples a:nth-child(2){animation-delay:.06s}#samples a:nth-child(3){animation-delay:.12s}#samples a:nth-child(4){animation-delay:.18s}#samples a:nth-child(5){animation-delay:.24s}#samples a:nth-child(6){animation-delay:.3s}
+main>section{animation:rise .5s ease-out both}main>section:nth-of-type(2){animation-delay:.08s}main>section:nth-of-type(3){animation-delay:.16s}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+@keyframes pop{from{opacity:0;transform:scale(.9)}}
+.guide{transition:border-color .2s}
+.guide::after{content:"";position:absolute;left:50%;top:50%;width:92px;height:92px;margin:-46px 0 0 -46px;border-radius:50%;background:#188b64 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/56px no-repeat;transform:scale(0);opacity:0}
+#scanner.ok .guide{border-color:#2fbf7f}
+#scanner.ok .guide::after{animation:tick .4s cubic-bezier(.2,.8,.3,1.3) forwards}
+@keyframes tick{to{transform:scale(1);opacity:1}}
+@media (prefers-reduced-motion:reduce){.veg-track,.veg-track svg,.scan,#samples a,main>section,#scanner.ok .guide::after{animation:none}#scanner.ok .guide::after{transform:none;opacity:1}#samples a svg{transition:none}}
 </style>
 <link rel="manifest" href="/app/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/app/apple-touch-icon.png">
@@ -61,9 +86,19 @@ footer{text-align:center;font-size:14px;color:var(--muted);padding:6px 16px 26px
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="v-tomato" viewBox="0 0 64 64"><circle cx="32" cy="37" r="21" fill="#f42a41"/><ellipse cx="23" cy="30" rx="6" ry="4" fill="#ff9aa4" opacity=".55"/><path d="M32 16l4 5 7-1-5 5 6 4-8 0-4 6-2-7-8 1 5-5-5-5 7 2z" fill="#188b64"/><rect x="30.5" y="8" width="3" height="9" rx="1.5" fill="#188b64"/></symbol>
+  <symbol id="v-brinjal" viewBox="0 0 64 64"><path d="M41 16c10 5 11 19 5 30S26 62 16 56s-8-19 2-27 14-18 23-13z" fill="#6a2c7a"/><ellipse cx="24" cy="42" rx="4" ry="9" fill="#a968bb" opacity=".5" transform="rotate(35 24 42)"/><path d="M34 13c7-4 14 0 15 7-4-2-8-1-11 2-2-3-6-5-10-4 1-2 3-4 6-5z" fill="#188b64"/><path d="M44 5l2 8" stroke="#188b64" stroke-width="3.2" stroke-linecap="round"/></symbol>
+  <symbol id="v-cauli" viewBox="0 0 64 64"><path d="M8 38c4 15 14 20 24 20s20-5 24-20c-8 7-15 7-24 7S16 45 8 38z" fill="#188b64"/><g fill="#f7efd9" stroke="#e2d3ad" stroke-width="1.5"><circle cx="21" cy="32" r="9"/><circle cx="43" cy="32" r="9"/><circle cx="32" cy="25" r="10"/><circle cx="26" cy="39" r="8"/><circle cx="38" cy="39" r="8"/></g></symbol>
+  <symbol id="v-bean" viewBox="0 0 64 64"><path d="M9 47c11-4 21-14 29-26 4-6 10-11 17-11-2 9-8 15-14 21C31 43 21 51 12 53c-4 1-5-5-3-6z" fill="#6cc46a"/><g fill="#3f9a45"><circle cx="20" cy="44" r="3.2"/><circle cx="29" cy="36" r="3.2"/><circle cx="37" cy="27" r="3.2"/><circle cx="45" cy="19" r="3.2"/></g></symbol>
+  <symbol id="v-chilli" viewBox="0 0 64 64"><path d="M15 19c4 18 14 30 34 38 4 2 7-2 3-5C37 44 29 33 25 17z" fill="#2e9a4a"/><path d="M14 20c2-5 9-6 12-3" stroke="#1d6b33" stroke-width="4.5" fill="none" stroke-linecap="round"/><path d="M13 9c2 3 3 6 4 10" stroke="#1d6b33" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M24 24c4 10 10 18 20 24" stroke="#7ed28f" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".6"/></symbol>
+  <symbol id="v-amaranth" viewBox="0 0 64 64"><path d="M32 58C14 48 10 26 30 8c20 14 22 36 2 50z" fill="#b3264a"/><path d="M32 58V15M32 30l-8-6M32 40l9-7M32 49l-7-5" stroke="#6e1230" stroke-width="2.2" fill="none" stroke-linecap="round"/></symbol>
+  <symbol id="v-leaf" viewBox="0 0 64 64"><path d="M10 54C12 28 30 12 56 10 54 36 38 52 10 54z" fill="#188b64"/><path d="M12 52L46 20" stroke="#0b5a3c" stroke-width="2.5" stroke-linecap="round"/></symbol>
+</svg>
 <header class="top"><a href="/" style="border:0;padding:0"><img src="/assets/img/krishok_ai_logo_dark.png" alt="Krishok AI by Birikkhi"></a><a href="/">Website</a></header>
 <main>
   <section class="hero">
+    <div class="veg-row" aria-hidden="true"><div class="veg-track"><svg><use href="#v-tomato"/></svg><svg><use href="#v-leaf"/></svg><svg><use href="#v-brinjal"/></svg><svg><use href="#v-chilli"/></svg><svg><use href="#v-cauli"/></svg><svg><use href="#v-bean"/></svg><svg><use href="#v-amaranth"/></svg><svg><use href="#v-leaf"/></svg><svg><use href="#v-tomato"/></svg><svg><use href="#v-leaf"/></svg><svg><use href="#v-brinjal"/></svg><svg><use href="#v-chilli"/></svg><svg><use href="#v-cauli"/></svg><svg><use href="#v-bean"/></svg><svg><use href="#v-amaranth"/></svg><svg><use href="#v-leaf"/></svg></div></div>
     <div class="kicker">Krishok AI app</div>
     <h1>Scan a pack. See the field.</h1>
     <p>Every Krishok AI pack has a QR code. Scan it to see where it grew, every spray, and when the field was ready to pick.</p>
@@ -75,12 +110,12 @@ footer{text-align:center;font-size:14px;color:var(--muted);padding:6px 16px 26px
     <h2>Try a sample pack</h2>
     <p class="sub">The CES 2027 sample packs. Sample records, not real lots.</p>
     <div id="samples">
-      <a href="/lot/?v=tomato&from=app">Tomato<span lang="bn">টমেটো</span></a>
-      <a href="/lot/?v=brinjal&from=app">Brinjal<span lang="bn">বেগুন</span></a>
-      <a href="/lot/?v=cauliflower&from=app">Cauliflower<span lang="bn">ফুলকপি</span></a>
-      <a href="/lot/?v=bean&from=app">Country bean<span lang="bn">শিম</span></a>
-      <a href="/lot/?v=chilli&from=app">Green chilli<span lang="bn">কাঁচা মরিচ</span></a>
-      <a href="/lot/?v=amaranth&from=app">Red amaranth<span lang="bn">লাল শাক</span></a>
+      <a href="/lot/?v=tomato&from=app"><svg aria-hidden="true"><use href="#v-tomato"/></svg>Tomato<span lang="bn">টমেটো</span></a>
+      <a href="/lot/?v=brinjal&from=app"><svg aria-hidden="true"><use href="#v-brinjal"/></svg>Brinjal<span lang="bn">বেগুন</span></a>
+      <a href="/lot/?v=cauliflower&from=app"><svg aria-hidden="true"><use href="#v-cauli"/></svg>Cauliflower<span lang="bn">ফুলকপি</span></a>
+      <a href="/lot/?v=bean&from=app"><svg aria-hidden="true"><use href="#v-bean"/></svg>Country bean<span lang="bn">শিম</span></a>
+      <a href="/lot/?v=chilli&from=app"><svg aria-hidden="true"><use href="#v-chilli"/></svg>Green chilli<span lang="bn">কাঁচা মরিচ</span></a>
+      <a href="/lot/?v=amaranth&from=app"><svg aria-hidden="true"><use href="#v-amaranth"/></svg>Red amaranth<span lang="bn">লাল শাক</span></a>
     </div>
   </section>
 

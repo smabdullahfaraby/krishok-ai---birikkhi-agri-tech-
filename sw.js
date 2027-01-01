@@ -1,7 +1,7 @@
 /* Krishok AI app: keeps the app and the lot records working on weak internet.
    It handles only the app, the lot page, their fonts and logos, and the two lot record CSVs.
    Every other page of the website goes to the network as normal. */
-var CACHE = 'krishok-app-v2'; // bump when any file below changes
+var CACHE = 'krishok-app-v3'; // bump when any file below changes
 var PRECACHE = [
   '/app/', '/app/app.js', '/app/scan.js', '/app/jsqr.min.js', '/app/manifest.webmanifest',
   '/app/icon-192.png', '/app/icon-512.png', '/app/icon-maskable-512.png', '/app/apple-touch-icon.png',

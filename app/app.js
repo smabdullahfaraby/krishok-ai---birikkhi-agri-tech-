@@ -56,9 +56,17 @@
     loadJsQR().catch(function () { say('The scanner could not start. Try a sample pack or type the lot code below.', true); stopCamera(); });
   }
 
+  // A pack code: show the green tick for a moment, then open the record.
   function found(text) {
     var r = window.KrishokScan.parse(text);
-    if (r.ok) { openScan(text); return; }
+    if (r.ok) {
+      if (timer) { clearInterval(timer); timer = null; }
+      scanner.classList.add('ok');
+      scanner.querySelector('.bar p').textContent = 'Found it. Opening the record…';
+      var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      setTimeout(function () { openScan(text); }, calm ? 150 : 550);
+      return;
+    }
     stopCamera();
     openScan(text);
   }
@@ -103,6 +111,7 @@
     if (timer) { clearInterval(timer); timer = null; }
     if (stream) { stream.getTracks().forEach(function (t) { t.stop(); }); stream = null; }
     video.srcObject = null; scanner.hidden = true; busy = false;
+    scanner.classList.remove('ok'); scanner.querySelector('.bar p').textContent = 'Point the camera at the QR code on the pack';
   }
   window.startCamera = startCamera; window.stopCamera = stopCamera;
 
