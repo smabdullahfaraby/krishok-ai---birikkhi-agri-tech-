@@ -44,6 +44,10 @@ ol li span{color:var(--muted);font-size:15px}
 .btn{display:inline-block;text-decoration:none;font-weight:600;border-radius:10px;padding:11px 16px;border:2px solid var(--green);color:var(--green);background:#fff}
 .btn.solid{background:var(--green);color:#fff}
 footer{text-align:center;font-size:14px;color:var(--muted);padding:6px 16px 26px}
+#appbar{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;gap:10px;justify-content:center;background:var(--deep);padding:10px 14px;padding-bottom:max(10px,env(safe-area-inset-bottom))}
+#appbar a{flex:1;max-width:280px;text-align:center;text-decoration:none;font-weight:700;border-radius:10px;padding:11px 12px;background:var(--sun);color:var(--deep)}
+#appbar a.home{flex:0 0 auto;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.4);font-weight:600}
+body.inapp{padding-bottom:76px}
 </style>
 </head>
 <body>
@@ -98,6 +102,13 @@ footer{text-align:center;font-size:14px;color:var(--muted);padding:6px 16px 26px
 <script>
 (function(){
   var q=new URLSearchParams(location.search);
+  // ---------- Opened from the Krishok AI app: a bar to scan the next pack ----------
+  var inApp=q.get('from')==='app'||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
+  if(inApp){
+    var bar=document.createElement('nav'); bar.id='appbar'; bar.setAttribute('aria-label','Krishok AI app');
+    bar.innerHTML='<a href="/app/?scan=1">Scan another pack</a><a href="/app/" class="home">App home</a>';
+    document.body.appendChild(bar); document.body.classList.add('inapp');
+  }
   var set=function(id,t){var e=document.getElementById(id); if(e) e.textContent=t;};
   // Vegetable names (English and Bangla) used by both sample and real lots
   var V={

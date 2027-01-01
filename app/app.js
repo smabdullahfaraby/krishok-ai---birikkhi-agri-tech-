@@ -99,5 +99,6 @@
     openScan(v);
   });
 
+  if (new URLSearchParams(location.search).get('scan') === '1') startCamera();
   window.addEventListener('load', function () { setTimeout(function () { count('app-open'); }, 1500); });
 })();
